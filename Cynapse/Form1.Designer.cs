@@ -52,9 +52,9 @@
             this.guna2Panel1.Controls.Add(this.label1);
             this.guna2Panel1.Controls.Add(this.guna2CirclePictureBox1);
             this.guna2Panel1.Controls.Add(this.lblLoginSubtitle);
-            this.guna2Panel1.Location = new System.Drawing.Point(436, 74);
+            this.guna2Panel1.Location = new System.Drawing.Point(435, 74);
             this.guna2Panel1.Name = "guna2Panel1";
-            this.guna2Panel1.Size = new System.Drawing.Size(324, 335);
+            this.guna2Panel1.Size = new System.Drawing.Size(325, 328);
             this.guna2Panel1.TabIndex = 1;
             // 
             // pictureBox1
@@ -80,7 +80,7 @@
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(30, 69);
+            this.label1.Location = new System.Drawing.Point(28, 57);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(269, 47);
             this.label1.TabIndex = 0;
@@ -88,6 +88,7 @@
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.label1.UseCompatibleTextRendering = true;
             this.label1.UseMnemonic = false;
+            this.label1.Click += new System.EventHandler(this.label1_Click_1);
             // 
             // lblLoginSubtitle
             // 
@@ -95,7 +96,7 @@
             this.lblLoginSubtitle.BackColor = System.Drawing.Color.Transparent;
             this.lblLoginSubtitle.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblLoginSubtitle.ForeColor = System.Drawing.Color.DimGray;
-            this.lblLoginSubtitle.Location = new System.Drawing.Point(41, 116);
+            this.lblLoginSubtitle.Location = new System.Drawing.Point(31, 104);
             this.lblLoginSubtitle.Name = "lblLoginSubtitle";
             this.lblLoginSubtitle.Size = new System.Drawing.Size(258, 23);
             this.lblLoginSubtitle.TabIndex = 1;
