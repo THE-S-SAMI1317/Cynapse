@@ -38,6 +38,7 @@
             this.btnLogin = new Guna.UI2.WinForms.Guna2GradientButton();
             this.lblBrandTitle = new System.Windows.Forms.Label();
             this.brandicon = new System.Windows.Forms.PictureBox();
+            this.lblSubtitle = new System.Windows.Forms.Label();
             this.pnllogincard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DoctorAvater)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.brandicon)).BeginInit();
@@ -194,6 +195,19 @@
             this.brandicon.TabIndex = 18;
             this.brandicon.TabStop = false;
             // 
+            // lblSubtitle
+            // 
+            this.lblSubtitle.AutoSize = true;
+            this.lblSubtitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(242)))), ((int)(((byte)(236)))));
+            this.lblSubtitle.Location = new System.Drawing.Point(61, 403);
+            this.lblSubtitle.Name = "lblSubtitle";
+            this.lblSubtitle.Size = new System.Drawing.Size(624, 46);
+            this.lblSubtitle.TabIndex = 19;
+            this.lblSubtitle.Text = "Smart Pharmacy Management System";
+            this.lblSubtitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // Login
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -202,6 +216,7 @@
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1262, 673);
+            this.Controls.Add(this.lblSubtitle);
             this.Controls.Add(this.brandicon);
             this.Controls.Add(this.lblBrandTitle);
             this.Controls.Add(this.pnllogincard);
@@ -231,5 +246,6 @@
         private Guna.UI2.WinForms.Guna2GradientButton btnLogin;
         private System.Windows.Forms.Label lblBrandTitle;
         private System.Windows.Forms.PictureBox brandicon;
+        private System.Windows.Forms.Label lblSubtitle;
     }
 }
