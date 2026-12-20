@@ -17,6 +17,49 @@ namespace Cynapse
             InitializeComponent();
         }
 
+        // One medicine item added to the cart
+        class CartItem
+        {
+            public string Name = "";
+            public decimal UnitPrice = 0;
+            public int Quantity = 0;
+            public decimal Discount = 0;
+        }
+
+        List<CartItem> _cart = new List<CartItem>();
+        int _invoiceSeq = 8840;
+
+        decimal GetFinalPayable()
+        {
+            decimal payable = 0;
+            for (int i = 0; i < _cart.Count; i++)
+            {
+                payable = payable + (_cart[i].UnitPrice * _cart[i].Quantity - _cart[i].Discount);
+            }
+            return payable;
+        }
+
+        decimal ParseAmount(string text)
+        {
+            string cleanedText = text.Replace("৳", "").Replace(",", "").Trim();
+            decimal amount;
+            bool ok = decimal.TryParse(cleanedText, out amount);
+            if (ok == true)
+                return amount;
+            else
+                return 0;
+        }
+
+        void StartNewSale()
+        {
+            _cart.Clear();
+            dgvCart.Rows.Clear();
+            txtAmountReceived.Clear();
+            _invoiceSeq = _invoiceSeq + 1;
+            lblCartTitle.Text = "Current Transaction Cart (Invoice: #INV-2026-" + _invoiceSeq + ")";
+            txtSearchMedicine.Focus();
+        }
+
         private void btnCompleteSale_Click(object sender, EventArgs e)
         {
 
