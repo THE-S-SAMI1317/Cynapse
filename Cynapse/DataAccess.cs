@@ -38,6 +38,7 @@ namespace Cynapse
             get { return this.ds; }
             set { this.ds = value; }
         }
+        //REMOVE COMMENT AND ADD YOUR CONNECTION STRING
 
         /*public DataAccess()
         {
@@ -50,19 +51,29 @@ namespace Cynapse
             this.Sqlcom = new SqlCommand(query, this.Sqlcon);
         }
 
-        /*public DataSet ExecuteQuery(string X)
+        public DataSet ExecuteQuery(string X)
         {
-            return Y;
-        }*/
+            this.Sqlcom = new SqlCommand(sql, this.Sqlcon)
+            this.Sda = new SqlDataAdapter(this.Sqlcom);
+            this.Ds = new DataSet();
+            this.Sda.Fill(this.Ds);
+            return Ds;
+        }
 
-        /*public DataTable ExecutQueryTable()
+        public DataTable ExecutQueryTable()
         {
-            
-        }*/
+            this.Sqlcom = new SqlCommand(sqlcom, this.Sqlcon);
+            this.Sda = new SqlDataAdapter(this.Sqlcom);
+            this.Ds = new DataSet();
+            this.Sda.Fill(this.Ds);
+            return Ds.Tables[0];
+        }
 
-        /*public int ExecuteDmlQuery()
-        { 
-            
-        }*/
+        public int ExecuteDmlQuery()
+        {
+            this.Sqlcom = new SqlCommand(sqlcom, this.Sqlcon);
+            int w = this.Sqlcom.ExecuteNonQuery();
+            return w;
+        }
     }
-}
+} 
