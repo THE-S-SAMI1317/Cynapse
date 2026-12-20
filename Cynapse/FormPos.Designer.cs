@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(pos));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle31 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle32 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle33 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle34 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle35 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle36 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlHeader = new Guna.UI2.WinForms.Guna2Panel();
             this.btnReturnLogin = new Guna.UI2.WinForms.Guna2Button();
             this.btnNotifications = new Guna.UI2.WinForms.Guna2Button();
@@ -58,6 +58,10 @@
             this.pnlSearchCard = new Guna.UI2.WinForms.Guna2Panel();
             this.lblSearchHint = new System.Windows.Forms.Label();
             this.dgvSearchMedicines = new Guna.UI2.WinForms.Guna2DataGridView();
+            this.colSearchMed = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSearchStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSearchPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSearchAdd = new System.Windows.Forms.DataGridViewButtonColumn();
             this.sepCategoryBar = new Guna.UI2.WinForms.Guna2Separator();
             this.btnCatInjections = new Guna.UI2.WinForms.Guna2Button();
             this.btnCatSyrups = new Guna.UI2.WinForms.Guna2Button();
@@ -68,9 +72,18 @@
             this.lblSearchSubtitle = new System.Windows.Forms.Label();
             this.lblSearchTitle = new System.Windows.Forms.Label();
             this.pnlCartCard = new Guna.UI2.WinForms.Guna2Panel();
+            this.btnCartDiscount = new Guna.UI2.WinForms.Guna2Button();
             this.lblCartTotalsSummary = new System.Windows.Forms.Label();
             this.sepCartBottom = new Guna.UI2.WinForms.Guna2Separator();
             this.dgvCart = new Guna.UI2.WinForms.Guna2DataGridView();
+            this.colCartItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCartUnitPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCartMinus = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.colCartQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCartPlus = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.colCartDisc = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCartTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCartRemove = new System.Windows.Forms.DataGridViewImageColumn();
             this.lblCartTitle = new System.Windows.Forms.Label();
             this.pnlBillingCard = new Guna.UI2.WinForms.Guna2Panel();
             this.chkSendSms = new Guna.UI2.WinForms.Guna2CheckBox();
@@ -103,19 +116,6 @@
             this.lblItemsCountLabel = new System.Windows.Forms.Label();
             this.lblCartSummarySub = new System.Windows.Forms.Label();
             this.lblBillingHeader = new System.Windows.Forms.Label();
-            this.colSearchMed = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colSearchStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colSearchPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colSearchAdd = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.colCartItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCartUnitPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCartMinus = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.colCartQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCartPlus = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.colCartDisc = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCartTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCartRemove = new System.Windows.Forms.DataGridViewImageColumn();
-            this.btnCartDiscount = new Guna.UI2.WinForms.Guna2Button();
             this.pnlHeader.SuspendLayout();
             this.pnlTitleBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAppIcon)).BeginInit();
@@ -230,7 +230,7 @@
             this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.lblPageTitle.Location = new System.Drawing.Point(15, 8);
             this.lblPageTitle.Name = "lblPageTitle";
-            this.lblPageTitle.Size = new System.Drawing.Size(246, 46);
+            this.lblPageTitle.Size = new System.Drawing.Size(236, 45);
             this.lblPageTitle.TabIndex = 0;
             this.lblPageTitle.Text = "POS & Billing ";
             this.lblPageTitle.UseMnemonic = false;
@@ -531,32 +531,32 @@
             this.dgvSearchMedicines.AllowUserToAddRows = false;
             this.dgvSearchMedicines.AllowUserToDeleteRows = false;
             this.dgvSearchMedicines.AllowUserToResizeRows = false;
-            dataGridViewCellStyle31.BackColor = System.Drawing.Color.White;
-            this.dgvSearchMedicines.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle31;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.White;
+            this.dgvSearchMedicines.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvSearchMedicines.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
-            dataGridViewCellStyle32.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle32.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle32.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle32.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            dataGridViewCellStyle32.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle32.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            dataGridViewCellStyle32.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvSearchMedicines.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle32;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvSearchMedicines.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvSearchMedicines.ColumnHeadersHeight = 30;
             this.dgvSearchMedicines.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colSearchMed,
             this.colSearchStock,
             this.colSearchPrice,
             this.colSearchAdd});
-            dataGridViewCellStyle33.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle33.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle33.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            dataGridViewCellStyle33.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle33.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(249)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle33.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            dataGridViewCellStyle33.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvSearchMedicines.DefaultCellStyle = dataGridViewCellStyle33;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(249)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvSearchMedicines.DefaultCellStyle = dataGridViewCellStyle3;
             this.dgvSearchMedicines.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.dgvSearchMedicines.Location = new System.Drawing.Point(14, 134);
             this.dgvSearchMedicines.MultiSelect = false;
@@ -580,6 +580,41 @@
             this.dgvSearchMedicines.ThemeStyle.RowsStyle.Height = 66;
             this.dgvSearchMedicines.ThemeStyle.RowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(249)))), ((int)(((byte)(247)))));
             this.dgvSearchMedicines.ThemeStyle.RowsStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            // 
+            // colSearchMed
+            // 
+            this.colSearchMed.FillWeight = 155F;
+            this.colSearchMed.HeaderText = "Medicine / Generic";
+            this.colSearchMed.MinimumWidth = 6;
+            this.colSearchMed.Name = "colSearchMed";
+            this.colSearchMed.ReadOnly = true;
+            // 
+            // colSearchStock
+            // 
+            this.colSearchStock.FillWeight = 46F;
+            this.colSearchStock.HeaderText = "Stock";
+            this.colSearchStock.MinimumWidth = 6;
+            this.colSearchStock.Name = "colSearchStock";
+            this.colSearchStock.ReadOnly = true;
+            // 
+            // colSearchPrice
+            // 
+            this.colSearchPrice.FillWeight = 58F;
+            this.colSearchPrice.HeaderText = "Price";
+            this.colSearchPrice.MinimumWidth = 6;
+            this.colSearchPrice.Name = "colSearchPrice";
+            this.colSearchPrice.ReadOnly = true;
+            // 
+            // colSearchAdd
+            // 
+            this.colSearchAdd.FillWeight = 62F;
+            this.colSearchAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.colSearchAdd.HeaderText = "Action";
+            this.colSearchAdd.MinimumWidth = 6;
+            this.colSearchAdd.Name = "colSearchAdd";
+            this.colSearchAdd.ReadOnly = true;
+            this.colSearchAdd.Text = "+ Add";
+            this.colSearchAdd.UseColumnTextForButtonValue = true;
             // 
             // sepCategoryBar
             // 
@@ -780,6 +815,29 @@
             this.pnlCartCard.Size = new System.Drawing.Size(498, 598);
             this.pnlCartCard.TabIndex = 10;
             // 
+            // btnCartDiscount
+            // 
+            this.btnCartDiscount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnCartDiscount.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.btnCartDiscount.BorderRadius = 5;
+            this.btnCartDiscount.BorderThickness = 1;
+            this.btnCartDiscount.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCartDiscount.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnCartDiscount.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnCartDiscount.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnCartDiscount.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnCartDiscount.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            this.btnCartDiscount.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
+            this.btnCartDiscount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.btnCartDiscount.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(122)))), ((int)(((byte)(111)))));
+            this.btnCartDiscount.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(249)))), ((int)(((byte)(247)))));
+            this.btnCartDiscount.Location = new System.Drawing.Point(374, 552);
+            this.btnCartDiscount.Name = "btnCartDiscount";
+            this.btnCartDiscount.Size = new System.Drawing.Size(112, 32);
+            this.btnCartDiscount.TabIndex = 6;
+            this.btnCartDiscount.Text = "Discount";
+            this.btnCartDiscount.TextFormatNoPrefix = true;
+            // 
             // lblCartTotalsSummary
             // 
             this.lblCartTotalsSummary.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
@@ -808,19 +866,19 @@
             this.dgvCart.AllowUserToAddRows = false;
             this.dgvCart.AllowUserToDeleteRows = false;
             this.dgvCart.AllowUserToResizeRows = false;
-            dataGridViewCellStyle34.BackColor = System.Drawing.Color.White;
-            this.dgvCart.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle34;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.White;
+            this.dgvCart.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvCart.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            dataGridViewCellStyle35.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle35.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle35.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle35.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            dataGridViewCellStyle35.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle35.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            dataGridViewCellStyle35.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvCart.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle35;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvCart.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.dgvCart.ColumnHeadersHeight = 30;
             this.dgvCart.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colCartItem,
@@ -831,14 +889,14 @@
             this.colCartDisc,
             this.colCartTotal,
             this.colCartRemove});
-            dataGridViewCellStyle36.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle36.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle36.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            dataGridViewCellStyle36.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle36.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            dataGridViewCellStyle36.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            dataGridViewCellStyle36.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvCart.DefaultCellStyle = dataGridViewCellStyle36;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvCart.DefaultCellStyle = dataGridViewCellStyle6;
             this.dgvCart.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.dgvCart.Location = new System.Drawing.Point(14, 40);
             this.dgvCart.MultiSelect = false;
@@ -862,6 +920,76 @@
             this.dgvCart.ThemeStyle.RowsStyle.Height = 48;
             this.dgvCart.ThemeStyle.RowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.dgvCart.ThemeStyle.RowsStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            // 
+            // colCartItem
+            // 
+            this.colCartItem.FillWeight = 132F;
+            this.colCartItem.HeaderText = "Item";
+            this.colCartItem.MinimumWidth = 6;
+            this.colCartItem.Name = "colCartItem";
+            this.colCartItem.ReadOnly = true;
+            // 
+            // colCartUnitPrice
+            // 
+            this.colCartUnitPrice.FillWeight = 56F;
+            this.colCartUnitPrice.HeaderText = "Unit Price";
+            this.colCartUnitPrice.MinimumWidth = 6;
+            this.colCartUnitPrice.Name = "colCartUnitPrice";
+            this.colCartUnitPrice.ReadOnly = true;
+            // 
+            // colCartMinus
+            // 
+            this.colCartMinus.FillWeight = 24F;
+            this.colCartMinus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.colCartMinus.HeaderText = "";
+            this.colCartMinus.MinimumWidth = 6;
+            this.colCartMinus.Name = "colCartMinus";
+            this.colCartMinus.ReadOnly = true;
+            this.colCartMinus.Text = "-";
+            this.colCartMinus.UseColumnTextForButtonValue = true;
+            // 
+            // colCartQty
+            // 
+            this.colCartQty.FillWeight = 34F;
+            this.colCartQty.HeaderText = "Qty";
+            this.colCartQty.MinimumWidth = 6;
+            this.colCartQty.Name = "colCartQty";
+            this.colCartQty.ReadOnly = true;
+            // 
+            // colCartPlus
+            // 
+            this.colCartPlus.FillWeight = 24F;
+            this.colCartPlus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.colCartPlus.HeaderText = "";
+            this.colCartPlus.MinimumWidth = 6;
+            this.colCartPlus.Name = "colCartPlus";
+            this.colCartPlus.ReadOnly = true;
+            this.colCartPlus.Text = "+";
+            this.colCartPlus.UseColumnTextForButtonValue = true;
+            // 
+            // colCartDisc
+            // 
+            this.colCartDisc.FillWeight = 46F;
+            this.colCartDisc.HeaderText = "Disc";
+            this.colCartDisc.MinimumWidth = 6;
+            this.colCartDisc.Name = "colCartDisc";
+            this.colCartDisc.ReadOnly = true;
+            // 
+            // colCartTotal
+            // 
+            this.colCartTotal.FillWeight = 62F;
+            this.colCartTotal.HeaderText = "Line Total";
+            this.colCartTotal.MinimumWidth = 6;
+            this.colCartTotal.Name = "colCartTotal";
+            this.colCartTotal.ReadOnly = true;
+            // 
+            // colCartRemove
+            // 
+            this.colCartRemove.FillWeight = 34F;
+            this.colCartRemove.HeaderText = "Del";
+            this.colCartRemove.MinimumWidth = 6;
+            this.colCartRemove.Name = "colCartRemove";
+            this.colCartRemove.ReadOnly = true;
             // 
             // lblCartTitle
             // 
@@ -1002,6 +1130,7 @@
             this.btnCompleteSale.TabIndex = 22;
             this.btnCompleteSale.Text = "Complete Sale & Print [F12]";
             this.btnCompleteSale.TextFormatNoPrefix = true;
+            this.btnCompleteSale.Click += new System.EventHandler(this.btnCompleteSale_Click);
             // 
             // pnlChangeDue
             // 
@@ -1403,134 +1532,6 @@
             this.lblBillingHeader.TabIndex = 0;
             this.lblBillingHeader.Text = "BILLING & PAYMENT SUMMARY";
             this.lblBillingHeader.UseMnemonic = false;
-            // 
-            // colSearchMed
-            // 
-            this.colSearchMed.FillWeight = 155F;
-            this.colSearchMed.HeaderText = "Medicine / Generic";
-            this.colSearchMed.MinimumWidth = 6;
-            this.colSearchMed.Name = "colSearchMed";
-            this.colSearchMed.ReadOnly = true;
-            // 
-            // colSearchStock
-            // 
-            this.colSearchStock.FillWeight = 46F;
-            this.colSearchStock.HeaderText = "Stock";
-            this.colSearchStock.MinimumWidth = 6;
-            this.colSearchStock.Name = "colSearchStock";
-            this.colSearchStock.ReadOnly = true;
-            // 
-            // colSearchPrice
-            // 
-            this.colSearchPrice.FillWeight = 58F;
-            this.colSearchPrice.HeaderText = "Price";
-            this.colSearchPrice.MinimumWidth = 6;
-            this.colSearchPrice.Name = "colSearchPrice";
-            this.colSearchPrice.ReadOnly = true;
-            // 
-            // colSearchAdd
-            // 
-            this.colSearchAdd.FillWeight = 62F;
-            this.colSearchAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.colSearchAdd.HeaderText = "Action";
-            this.colSearchAdd.MinimumWidth = 6;
-            this.colSearchAdd.Name = "colSearchAdd";
-            this.colSearchAdd.ReadOnly = true;
-            this.colSearchAdd.Text = "+ Add";
-            this.colSearchAdd.UseColumnTextForButtonValue = true;
-            // 
-            // colCartItem
-            // 
-            this.colCartItem.FillWeight = 132F;
-            this.colCartItem.HeaderText = "Item";
-            this.colCartItem.MinimumWidth = 6;
-            this.colCartItem.Name = "colCartItem";
-            this.colCartItem.ReadOnly = true;
-            // 
-            // colCartUnitPrice
-            // 
-            this.colCartUnitPrice.FillWeight = 56F;
-            this.colCartUnitPrice.HeaderText = "Unit Price";
-            this.colCartUnitPrice.MinimumWidth = 6;
-            this.colCartUnitPrice.Name = "colCartUnitPrice";
-            this.colCartUnitPrice.ReadOnly = true;
-            // 
-            // colCartMinus
-            // 
-            this.colCartMinus.FillWeight = 24F;
-            this.colCartMinus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.colCartMinus.HeaderText = "";
-            this.colCartMinus.MinimumWidth = 6;
-            this.colCartMinus.Name = "colCartMinus";
-            this.colCartMinus.ReadOnly = true;
-            this.colCartMinus.Text = "-";
-            this.colCartMinus.UseColumnTextForButtonValue = true;
-            // 
-            // colCartQty
-            // 
-            this.colCartQty.FillWeight = 34F;
-            this.colCartQty.HeaderText = "Qty";
-            this.colCartQty.MinimumWidth = 6;
-            this.colCartQty.Name = "colCartQty";
-            this.colCartQty.ReadOnly = true;
-            // 
-            // colCartPlus
-            // 
-            this.colCartPlus.FillWeight = 24F;
-            this.colCartPlus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.colCartPlus.HeaderText = "";
-            this.colCartPlus.MinimumWidth = 6;
-            this.colCartPlus.Name = "colCartPlus";
-            this.colCartPlus.ReadOnly = true;
-            this.colCartPlus.Text = "+";
-            this.colCartPlus.UseColumnTextForButtonValue = true;
-            // 
-            // colCartDisc
-            // 
-            this.colCartDisc.FillWeight = 46F;
-            this.colCartDisc.HeaderText = "Disc";
-            this.colCartDisc.MinimumWidth = 6;
-            this.colCartDisc.Name = "colCartDisc";
-            this.colCartDisc.ReadOnly = true;
-            // 
-            // colCartTotal
-            // 
-            this.colCartTotal.FillWeight = 62F;
-            this.colCartTotal.HeaderText = "Line Total";
-            this.colCartTotal.MinimumWidth = 6;
-            this.colCartTotal.Name = "colCartTotal";
-            this.colCartTotal.ReadOnly = true;
-            // 
-            // colCartRemove
-            // 
-            this.colCartRemove.FillWeight = 34F;
-            this.colCartRemove.HeaderText = "Del";
-            this.colCartRemove.MinimumWidth = 6;
-            this.colCartRemove.Name = "colCartRemove";
-            this.colCartRemove.ReadOnly = true;
-            // 
-            // btnCartDiscount
-            // 
-            this.btnCartDiscount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnCartDiscount.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnCartDiscount.BorderRadius = 5;
-            this.btnCartDiscount.BorderThickness = 1;
-            this.btnCartDiscount.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCartDiscount.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnCartDiscount.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnCartDiscount.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnCartDiscount.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnCartDiscount.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.btnCartDiscount.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
-            this.btnCartDiscount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            this.btnCartDiscount.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(122)))), ((int)(((byte)(111)))));
-            this.btnCartDiscount.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(249)))), ((int)(((byte)(247)))));
-            this.btnCartDiscount.Location = new System.Drawing.Point(374, 552);
-            this.btnCartDiscount.Name = "btnCartDiscount";
-            this.btnCartDiscount.Size = new System.Drawing.Size(112, 32);
-            this.btnCartDiscount.TabIndex = 6;
-            this.btnCartDiscount.Text = "Discount";
-            this.btnCartDiscount.TextFormatNoPrefix = true;
             // 
             // pos
             // 
