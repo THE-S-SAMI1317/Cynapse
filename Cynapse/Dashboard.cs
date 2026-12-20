@@ -10,11 +10,13 @@ using System.Windows.Forms;
 
 namespace Cynapse
 {
-    public partial class Dashboard : Form
+    public partial class FormDashboard : Form
     {
-        public Dashboard()
+        public FormDashboard()
         {
             InitializeComponent();
+            MessageBox.Show($"WinSize {this.Size}\n" +
+                             $"CSize {this.ClientSize}");
         }
 
         private void Dashboard_Load(object sender, EventArgs e)

@@ -6,7 +6,7 @@ namespace Cynapse
     {
         public Login()
         {
-            InitializeComponent();
+            //InitializeComponent();
         }
     }
 }
