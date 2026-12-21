@@ -62,35 +62,88 @@ namespace Cynapse
 
         private void btnCompleteSale_Click(object sender, EventArgs e)
         {
-
+            // Step 1: check cart is not empty
             if (_cart.Count == 0)
             {
                 MessageBox.Show("Add at least one medicine to the cart before completing the sale.", "Cynapse POS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
+            // Step 2: calculate total payable and amount received
             decimal payable = GetFinalPayable();
             decimal received = ParseAmount(txtAmountReceived.Text);
+
+            // Step 3: check amount received is enough
             if (received < payable)
             {
-                MessageBox.Show(string.Format("Amount received (৳{0:0.00}) is less than Final Payable (৳{1:0.00}).", received, payable), "Cynapse POS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Amount received (৳" + received.ToString("0.00") + ") is less than Final Payable (৳" + payable.ToString("0.00") + ").", "Cynapse POS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtAmountReceived.Focus();
                 return;
             }
 
-            string method = btnPayCard.Checked ? "Card" : (btnPayBkash.Checked ? "bKash/MFS" : "Cash");
-            MessageBox.Show(
-                string.Format("Sale completed!\nInvoice: #INV-2026-{0}\nTotal: ৳{1:0.00} ({2})\nChange Due: ৳{3:0.00}{4}",
-                    _invoiceSeq,
-                    payable,
-                    method,
-                    received - payable,
-                    chkAutoPrint.Checked ? "\nReceipt queued for printing." : string.Empty),
-                "Cynapse POS",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            // Step 4: find payment method (Cash / Card / bKash)
+            string method = "Cash";
+            if (btnPayCard.Checked == true)
+            {
+                method = "Card";
+            }
+            else if (btnPayBkash.Checked == true)
+            {
+                method = "bKash/MFS";
+            }
 
+            // Step 5: calculate change amount
+            decimal change = received - payable;
+
+            // Step 6: make the success message line by line
+            // \n means new line in the message
+            string message = "Sale completed!\n" +
+                "Invoice: #INV-2026-" + _invoiceSeq + "\n" +
+                "Total: ৳" + payable.ToString("0.00") + " (" + method + ")\n" +
+                "Change Due: ৳" + change.ToString("0.00");
+
+            if (chkAutoPrint.Checked == true)
+            {
+                message = message + "\nReceipt queued for printing.";
+            }
+
+            MessageBox.Show(message, "Cynapse POS", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            // Step 7: start new sale (clear cart, new invoice number)
             StartNewSale();
+        }
+
+        private void btnClearOrder_Click(object sender, EventArgs e)
+        {
+            // Step 1: ask confirmation first, so order is not cleared by mistake
+            DialogResult answer = MessageBox.Show("Are you sure you want to clear this order?", "Clear Order", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (answer == DialogResult.No)
+            {
+                return;
+            }
+
+            // Step 2: clear the cart list and the cart grid/table
+            _cart.Clear();
+            dgvCart.Rows.Clear();
+
+            // Step 3: clear the amount received box
+            txtAmountReceived.Clear();
+
+            // Step 4: set payment method back to Cash
+            btnPayCash.Checked = true;
+
+            // Step 5: reset all amount labels to zero
+            lblItemsCountValue.Text = "0 Items / 0 Units";
+            lblSubtotalValue.Text = "৳0.00";
+            lblDiscountValue.Text = "-৳0.00";
+            lblVatValue.Text = "৳0.00";
+            lblFinalPayableValue.Text = "৳0.00";
+            lblChangeDueValue.Text = "৳0.00";
+            lblCartTotalsSummary.Text = "Total Items: 0   |   Total Units: 0";
+
+            // Step 6: put cursor back in search box
+            // Note: invoice number is NOT changed, because sale is not completed yet
+            txtSearchMedicine.Focus();
         }
     }
 }
