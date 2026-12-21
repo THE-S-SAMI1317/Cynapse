@@ -30,12 +30,12 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Login));
             this.pnllogincard = new Guna.UI2.WinForms.Guna2Panel();
-            this.DoctorAvater = new Guna.UI2.WinForms.Guna2CirclePictureBox();
-            this.lblloginTitle = new System.Windows.Forms.Label();
-            this.lblLoginSubtitle = new System.Windows.Forms.Label();
-            this.txtUsername = new Guna.UI2.WinForms.Guna2TextBox();
-            this.passwrodBox = new Guna.UI2.WinForms.Guna2TextBox();
             this.btnLogin = new Guna.UI2.WinForms.Guna2GradientButton();
+            this.txtPassword = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtUsername = new Guna.UI2.WinForms.Guna2TextBox();
+            this.lblLoginSubtitle = new System.Windows.Forms.Label();
+            this.lblloginTitle = new System.Windows.Forms.Label();
+            this.DoctorAvater = new Guna.UI2.WinForms.Guna2CirclePictureBox();
             this.lblBrandTitle = new System.Windows.Forms.Label();
             this.brandicon = new System.Windows.Forms.PictureBox();
             this.lblSubtitle = new System.Windows.Forms.Label();
@@ -51,7 +51,7 @@
             this.pnllogincard.BorderRadius = 22;
             this.pnllogincard.BorderThickness = 2;
             this.pnllogincard.Controls.Add(this.btnLogin);
-            this.pnllogincard.Controls.Add(this.passwrodBox);
+            this.pnllogincard.Controls.Add(this.txtPassword);
             this.pnllogincard.Controls.Add(this.txtUsername);
             this.pnllogincard.Controls.Add(this.lblLoginSubtitle);
             this.pnllogincard.Controls.Add(this.lblloginTitle);
@@ -62,40 +62,54 @@
             this.pnllogincard.Size = new System.Drawing.Size(486, 560);
             this.pnllogincard.TabIndex = 17;
             // 
-            // DoctorAvater
+            // btnLogin
             // 
-            this.DoctorAvater.Image = ((System.Drawing.Image)(resources.GetObject("DoctorAvater.Image")));
-            this.DoctorAvater.ImageRotate = 0F;
-            this.DoctorAvater.Location = new System.Drawing.Point(165, 24);
-            this.DoctorAvater.Name = "DoctorAvater";
-            this.DoctorAvater.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
-            this.DoctorAvater.Size = new System.Drawing.Size(162, 163);
-            this.DoctorAvater.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.DoctorAvater.TabIndex = 3;
-            this.DoctorAvater.TabStop = false;
+            this.btnLogin.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(240)))), ((int)(((byte)(188)))));
+            this.btnLogin.BorderRadius = 11;
+            this.btnLogin.BorderThickness = 1;
+            this.btnLogin.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnLogin.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnLogin.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnLogin.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnLogin.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnLogin.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(226)))), ((int)(((byte)(154)))));
+            this.btnLogin.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(165)))), ((int)(((byte)(65)))));
+            this.btnLogin.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
+            this.btnLogin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(15)))), ((int)(((byte)(12)))));
+            this.btnLogin.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
+            this.btnLogin.Location = new System.Drawing.Point(51, 457);
+            this.btnLogin.Name = "btnLogin";
+            this.btnLogin.Size = new System.Drawing.Size(410, 48);
+            this.btnLogin.TabIndex = 5;
+            this.btnLogin.Text = "Login";
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
-            // lblloginTitle
+            // txtPassword
             // 
-            this.lblloginTitle.AutoSize = true;
-            this.lblloginTitle.Font = new System.Drawing.Font("Segoe UI", 21F, System.Drawing.FontStyle.Bold);
-            this.lblloginTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(245)))), ((int)(((byte)(238)))));
-            this.lblloginTitle.Location = new System.Drawing.Point(91, 158);
-            this.lblloginTitle.Name = "lblloginTitle";
-            this.lblloginTitle.Size = new System.Drawing.Size(304, 47);
-            this.lblloginTitle.TabIndex = 1;
-            this.lblloginTitle.Text = "Login to Cynapse";
-            this.lblloginTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lblLoginSubtitle
-            // 
-            this.lblLoginSubtitle.AutoSize = true;
-            this.lblLoginSubtitle.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.lblLoginSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(204)))), ((int)(((byte)(192)))));
-            this.lblLoginSubtitle.Location = new System.Drawing.Point(106, 217);
-            this.lblLoginSubtitle.Name = "lblLoginSubtitle";
-            this.lblLoginSubtitle.Size = new System.Drawing.Size(268, 25);
-            this.lblLoginSubtitle.TabIndex = 2;
-            this.lblLoginSubtitle.Text = "Access your account to continue";
+            this.txtPassword.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(138)))), ((int)(((byte)(86)))));
+            this.txtPassword.BorderRadius = 11;
+            this.txtPassword.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtPassword.DefaultText = "";
+            this.txtPassword.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
+            this.txtPassword.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
+            this.txtPassword.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtPassword.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtPassword.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(21)))), ((int)(((byte)(16)))));
+            this.txtPassword.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.txtPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(242)))), ((int)(((byte)(235)))));
+            this.txtPassword.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtPassword.IconLeft = ((System.Drawing.Image)(resources.GetObject("txtPassword.IconLeft")));
+            this.txtPassword.IconLeftOffset = new System.Drawing.Point(8, 0);
+            this.txtPassword.Location = new System.Drawing.Point(51, 370);
+            this.txtPassword.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
+            this.txtPassword.Name = "txtPassword";
+            this.txtPassword.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(182)))), ((int)(((byte)(178)))), ((int)(((byte)(170)))));
+            this.txtPassword.PlaceholderText = "Password";
+            this.txtPassword.SelectedText = "";
+            this.txtPassword.Size = new System.Drawing.Size(410, 46);
+            this.txtPassword.TabIndex = 4;
+            this.txtPassword.UseSystemPasswordChar = true;
             // 
             // txtUsername
             // 
@@ -123,53 +137,40 @@
             this.txtUsername.Size = new System.Drawing.Size(410, 46);
             this.txtUsername.TabIndex = 3;
             // 
-            // passwrodBox
+            // lblLoginSubtitle
             // 
-            this.passwrodBox.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(138)))), ((int)(((byte)(86)))));
-            this.passwrodBox.BorderRadius = 11;
-            this.passwrodBox.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.passwrodBox.DefaultText = "";
-            this.passwrodBox.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.passwrodBox.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.passwrodBox.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.passwrodBox.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.passwrodBox.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(21)))), ((int)(((byte)(16)))));
-            this.passwrodBox.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.passwrodBox.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.passwrodBox.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(242)))), ((int)(((byte)(235)))));
-            this.passwrodBox.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.passwrodBox.IconLeft = ((System.Drawing.Image)(resources.GetObject("passwrodBox.IconLeft")));
-            this.passwrodBox.IconLeftOffset = new System.Drawing.Point(8, 0);
-            this.passwrodBox.Location = new System.Drawing.Point(51, 370);
-            this.passwrodBox.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
-            this.passwrodBox.Name = "passwrodBox";
-            this.passwrodBox.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(182)))), ((int)(((byte)(178)))), ((int)(((byte)(170)))));
-            this.passwrodBox.PlaceholderText = "Password";
-            this.passwrodBox.SelectedText = "";
-            this.passwrodBox.Size = new System.Drawing.Size(410, 46);
-            this.passwrodBox.TabIndex = 4;
-            this.passwrodBox.UseSystemPasswordChar = true;
+            this.lblLoginSubtitle.AutoSize = true;
+            this.lblLoginSubtitle.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.lblLoginSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(204)))), ((int)(((byte)(192)))));
+            this.lblLoginSubtitle.Location = new System.Drawing.Point(106, 217);
+            this.lblLoginSubtitle.Name = "lblLoginSubtitle";
+            this.lblLoginSubtitle.Size = new System.Drawing.Size(268, 25);
+            this.lblLoginSubtitle.TabIndex = 2;
+            this.lblLoginSubtitle.Text = "Access your account to continue";
             // 
-            // btnLogin
+            // lblloginTitle
             // 
-            this.btnLogin.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(240)))), ((int)(((byte)(188)))));
-            this.btnLogin.BorderRadius = 11;
-            this.btnLogin.BorderThickness = 1;
-            this.btnLogin.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnLogin.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnLogin.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnLogin.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnLogin.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnLogin.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(226)))), ((int)(((byte)(154)))));
-            this.btnLogin.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(165)))), ((int)(((byte)(65)))));
-            this.btnLogin.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
-            this.btnLogin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(15)))), ((int)(((byte)(12)))));
-            this.btnLogin.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
-            this.btnLogin.Location = new System.Drawing.Point(51, 457);
-            this.btnLogin.Name = "btnLogin";
-            this.btnLogin.Size = new System.Drawing.Size(410, 48);
-            this.btnLogin.TabIndex = 5;
-            this.btnLogin.Text = "Login";
+            this.lblloginTitle.AutoSize = true;
+            this.lblloginTitle.Font = new System.Drawing.Font("Segoe UI", 21F, System.Drawing.FontStyle.Bold);
+            this.lblloginTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(245)))), ((int)(((byte)(238)))));
+            this.lblloginTitle.Location = new System.Drawing.Point(91, 158);
+            this.lblloginTitle.Name = "lblloginTitle";
+            this.lblloginTitle.Size = new System.Drawing.Size(304, 47);
+            this.lblloginTitle.TabIndex = 1;
+            this.lblloginTitle.Text = "Login to Cynapse";
+            this.lblloginTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // DoctorAvater
+            // 
+            this.DoctorAvater.Image = ((System.Drawing.Image)(resources.GetObject("DoctorAvater.Image")));
+            this.DoctorAvater.ImageRotate = 0F;
+            this.DoctorAvater.Location = new System.Drawing.Point(165, 24);
+            this.DoctorAvater.Name = "DoctorAvater";
+            this.DoctorAvater.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
+            this.DoctorAvater.Size = new System.Drawing.Size(162, 163);
+            this.DoctorAvater.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.DoctorAvater.TabIndex = 3;
+            this.DoctorAvater.TabStop = false;
             // 
             // lblBrandTitle
             // 
@@ -201,7 +202,7 @@
             this.lblSubtitle.BackColor = System.Drawing.Color.Transparent;
             this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold);
             this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(242)))), ((int)(((byte)(236)))));
-            this.lblSubtitle.Location = new System.Drawing.Point(61, 403);
+            this.lblSubtitle.Location = new System.Drawing.Point(19, 403);
             this.lblSubtitle.Name = "lblSubtitle";
             this.lblSubtitle.Size = new System.Drawing.Size(624, 46);
             this.lblSubtitle.TabIndex = 19;
@@ -242,7 +243,7 @@
         private System.Windows.Forms.Label lblloginTitle;
         private System.Windows.Forms.Label lblLoginSubtitle;
         private Guna.UI2.WinForms.Guna2TextBox txtUsername;
-        private Guna.UI2.WinForms.Guna2TextBox passwrodBox;
+        private Guna.UI2.WinForms.Guna2TextBox txtPassword;
         private Guna.UI2.WinForms.Guna2GradientButton btnLogin;
         private System.Windows.Forms.Label lblBrandTitle;
         private System.Windows.Forms.PictureBox brandicon;
