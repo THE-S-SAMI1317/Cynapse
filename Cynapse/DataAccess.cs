@@ -51,16 +51,16 @@ namespace Cynapse
             this.Sqlcom = new SqlCommand(query, this.Sqlcon);
         }
 
-        public DataSet ExecuteQuery(string X)
+        /*public DataSet ExecuteQuery(string X)
         {
-            this.Sqlcom = new SqlCommand(sql, this.Sqlcon)
+            this.Sqlcom = new SqlCommand(sql, this.Sqlcon);
             this.Sda = new SqlDataAdapter(this.Sqlcom);
             this.Ds = new DataSet();
             this.Sda.Fill(this.Ds);
             return Ds;
-        }
+        }*/
 
-        public DataTable ExecutQueryTable()
+       /* public DataTable ExecutQueryTable()
         {
             this.Sqlcom = new SqlCommand(sqlcom, this.Sqlcon);
             this.Sda = new SqlDataAdapter(this.Sqlcom);
@@ -74,6 +74,6 @@ namespace Cynapse
             this.Sqlcom = new SqlCommand(sqlcom, this.Sqlcon);
             int w = this.Sqlcom.ExecuteNonQuery();
             return w;
-        }
+        }*/
     }
 } 

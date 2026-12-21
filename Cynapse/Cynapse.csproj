@@ -59,11 +59,41 @@
       <DependentUpon>Dashboard.cs</DependentUpon>
     </Compile>
     <Compile Include="DataAccess.cs" />
+    <Compile Include="FormInventory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormInventory.Designer.cs">
+      <DependentUpon>FormInventory.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormPos.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FormPos.Designer.cs">
       <DependentUpon>FormPos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormPurchase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormPurchase.Designer.cs">
+      <DependentUpon>FormPurchase.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormSales.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormSales.Designer.cs">
+      <DependentUpon>FormSales.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormSupplier.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormSupplier.Designer.cs">
+      <DependentUpon>FormSupplier.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormUserManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormUserManagement.Designer.cs">
+      <DependentUpon>FormUserManagement.cs</DependentUpon>
     </Compile>
     <Compile Include="Login.cs">
       <SubType>Form</SubType>
@@ -90,6 +120,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
@@ -104,6 +135,54 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dashboard_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\admin_panel_settings_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dashboard_icon1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\edit_document_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\edit_square_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\inventory_2_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\inventory_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\local_shipping_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\login_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logout_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\manage_accounts_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\payments_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\pill_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\point_of_sale_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\shopping_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\history_icon.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

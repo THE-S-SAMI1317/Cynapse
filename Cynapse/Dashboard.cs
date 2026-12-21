@@ -18,10 +18,5 @@ namespace Cynapse
             MessageBox.Show($"WinSize {this.Size}\n" +
                              $"CSize {this.ClientSize}");
         }
-
-        private void Dashboard_Load(object sender, EventArgs e)
-        {
-
-        }
     }
 }
