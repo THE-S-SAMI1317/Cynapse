@@ -192,5 +192,12 @@ namespace Cynapse
             login.Show();
             this.Close();
         }
+
+        private void btnSupplier_Click(object sender, EventArgs e)
+        {
+            FormSupplier suppliers = new FormSupplier();
+            suppliers.Show();
+            this.Close();
+        }
     }
 }

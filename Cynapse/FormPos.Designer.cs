@@ -50,7 +50,6 @@
             this.pnlActiveIndicator = new Guna.UI2.WinForms.Guna2Panel();
             this.pnlDivider2 = new Guna.UI2.WinForms.Guna2Panel();
             this.btnLogout = new Guna.UI2.WinForms.Guna2Button();
-            this.btnNavQuickAdd = new Guna.UI2.WinForms.Guna2Button();
             this.btnNavCustomers = new Guna.UI2.WinForms.Guna2Button();
             this.btnNavPurchases = new Guna.UI2.WinForms.Guna2Button();
             this.btnNavInventory = new Guna.UI2.WinForms.Guna2Button();
@@ -122,6 +121,7 @@
             this.lblItemsCountLabel = new System.Windows.Forms.Label();
             this.lblCartSummarySub = new System.Windows.Forms.Label();
             this.lblBillingHeader = new System.Windows.Forms.Label();
+            this.btnSupplier = new Guna.UI2.WinForms.Guna2Button();
             this.pnlHeader.SuspendLayout();
             this.pnlTitleBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAppIcon)).BeginInit();
@@ -303,10 +303,10 @@
             // 
             // pnlSidebar
             // 
+            this.pnlSidebar.Controls.Add(this.btnSupplier);
             this.pnlSidebar.Controls.Add(this.pnlActiveIndicator);
             this.pnlSidebar.Controls.Add(this.pnlDivider2);
             this.pnlSidebar.Controls.Add(this.btnLogout);
-            this.pnlSidebar.Controls.Add(this.btnNavQuickAdd);
             this.pnlSidebar.Controls.Add(this.btnNavCustomers);
             this.pnlSidebar.Controls.Add(this.btnNavPurchases);
             this.pnlSidebar.Controls.Add(this.btnNavInventory);
@@ -364,31 +364,6 @@
             this.btnLogout.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnLogout.TextOffset = new System.Drawing.Point(20, 0);
             this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
-            // 
-            // btnNavQuickAdd
-            // 
-            this.btnNavQuickAdd.AccessibleName = "";
-            this.btnNavQuickAdd.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnNavQuickAdd.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnNavQuickAdd.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnNavQuickAdd.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnNavQuickAdd.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnNavQuickAdd.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnNavQuickAdd.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnNavQuickAdd.ForeColor = System.Drawing.Color.White;
-            this.btnNavQuickAdd.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnNavQuickAdd.Image = global::Cynapse.Properties.Resources.pill_icon;
-            this.btnNavQuickAdd.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnNavQuickAdd.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnNavQuickAdd.Location = new System.Drawing.Point(10, 370);
-            this.btnNavQuickAdd.Name = "btnNavQuickAdd";
-            this.btnNavQuickAdd.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnNavQuickAdd.Size = new System.Drawing.Size(230, 44);
-            this.btnNavQuickAdd.TabIndex = 7;
-            this.btnNavQuickAdd.Text = "Quick Add";
-            this.btnNavQuickAdd.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnNavQuickAdd.TextOffset = new System.Drawing.Point(20, 0);
-            this.btnNavQuickAdd.Click += new System.EventHandler(this.btnNavQuickAdd_Click);
             // 
             // btnNavCustomers
             // 
@@ -1624,6 +1599,31 @@
             this.lblBillingHeader.Text = "BILLING & PAYMENT SUMMARY";
             this.lblBillingHeader.UseMnemonic = false;
             // 
+            // btnSupplier
+            // 
+            this.btnSupplier.AccessibleName = "";
+            this.btnSupplier.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSupplier.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnSupplier.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnSupplier.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnSupplier.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnSupplier.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
+            this.btnSupplier.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSupplier.ForeColor = System.Drawing.Color.White;
+            this.btnSupplier.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnSupplier.Image = global::Cynapse.Properties.Resources.local_shipping_icon;
+            this.btnSupplier.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnSupplier.ImageOffset = new System.Drawing.Point(14, 0);
+            this.btnSupplier.Location = new System.Drawing.Point(10, 368);
+            this.btnSupplier.Name = "btnSupplier";
+            this.btnSupplier.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnSupplier.Size = new System.Drawing.Size(230, 44);
+            this.btnSupplier.TabIndex = 13;
+            this.btnSupplier.Text = "Suppliers";
+            this.btnSupplier.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnSupplier.TextOffset = new System.Drawing.Point(20, 0);
+            this.btnSupplier.Click += new System.EventHandler(this.btnSupplier_Click);
+            // 
             // pos
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -1684,7 +1684,6 @@
         private Guna.UI2.WinForms.Guna2Button btnNavInventory;
         private Guna.UI2.WinForms.Guna2Button btnNavPos;
         private Guna.UI2.WinForms.Guna2Button btnNavDashboard;
-        private Guna.UI2.WinForms.Guna2Button btnNavQuickAdd;
         private Guna.UI2.WinForms.Guna2Panel pnlSearchCard;
         private System.Windows.Forms.Label lblSearchHint;
         private Guna.UI2.WinForms.Guna2DataGridView dgvSearchMedicines;
@@ -1754,5 +1753,6 @@
         private Guna.UI2.WinForms.Guna2Panel pnlActiveIndicator;
         private Guna.UI2.WinForms.Guna2Panel pnlDivider2;
         private Guna.UI2.WinForms.Guna2Button btnLogout;
+        private Guna.UI2.WinForms.Guna2Button btnSupplier;
     }
 }

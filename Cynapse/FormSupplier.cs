@@ -15,8 +15,18 @@ namespace Cynapse
         public FormSupplier()
         {
             InitializeComponent();
+            this.Da = new DataAccess();
+            this.PopulateGridView();
+            
         }
+        private DataAccess Da { get; set; }
 
+        private void PopulateGridView(string sql = "select * from SupplierTbl;")
+        {
+            var ds = this.Da.ExecuteQuery(sql);
+            this.dgvSupplier.AutoGenerateColumns = false;
+            this.dgvSupplier.DataSource = ds.Tables[0];
+        }
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             FormDashboard dashboard = new FormDashboard();
@@ -65,5 +75,7 @@ namespace Cynapse
             login.Show();
             this.Close();
         }
+
+        
     }
 }

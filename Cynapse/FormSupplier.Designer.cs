@@ -38,22 +38,7 @@
             this.pnlHeaderDivider = new Guna.UI2.WinForms.Guna2Panel();
             this.lblUserStatus = new System.Windows.Forms.Label();
             this.lblUserName = new System.Windows.Forms.Label();
-            this.picCardIcon = new Guna.UI2.WinForms.Guna2PictureBox();
-            this.pnlLowStock = new Guna.UI2.WinForms.Guna2Panel();
-            this.guna2Panel5 = new Guna.UI2.WinForms.Guna2Panel();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.guna2PictureBox2 = new Guna.UI2.WinForms.Guna2PictureBox();
-            this.guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
-            this.lblCardValue = new System.Windows.Forms.Label();
-            this.lblCardTitle = new System.Windows.Forms.Label();
             this.picProfile = new Guna.UI2.WinForms.Guna2CirclePictureBox();
-            this.pnlTotalProducts = new Guna.UI2.WinForms.Guna2Panel();
-            this.guna2Panel3 = new Guna.UI2.WinForms.Guna2Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
-            this.pnlTodaySales = new Guna.UI2.WinForms.Guna2Panel();
             this.lblDate = new System.Windows.Forms.Label();
             this.pnlDashboardContentAdn = new System.Windows.Forms.Panel();
             this.pnlControl = new Guna.UI2.WinForms.Guna2Panel();
@@ -63,12 +48,7 @@
             this.pnl = new Guna.UI2.WinForms.Guna2Panel();
             this.lblTotalUserGrid = new System.Windows.Forms.Label();
             this.lblGridHeadingPnl = new System.Windows.Forms.Label();
-            this.dgvUser = new System.Windows.Forms.DataGridView();
-            this.UserId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.UserName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Role = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Phone = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.IsActive = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvSupplier = new System.Windows.Forms.DataGridView();
             this.pnlActiveIndicator = new Guna.UI2.WinForms.Guna2Panel();
             this.pnlDivider2 = new Guna.UI2.WinForms.Guna2Panel();
             this.btnLogout = new Guna.UI2.WinForms.Guna2Button();
@@ -89,19 +69,18 @@
             this.lblAppName = new System.Windows.Forms.Label();
             this.picLogo = new Guna.UI2.WinForms.Guna2PictureBox();
             this.pnlStatusBarAdn = new Guna.UI2.WinForms.Guna2Panel();
+            this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
+            this.SupplierId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.SupplierName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Address = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Phone = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlTitleBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAppIcon)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picCardIcon)).BeginInit();
-            this.pnlLowStock.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picProfile)).BeginInit();
-            this.pnlTotalProducts.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox1)).BeginInit();
-            this.pnlTodaySales.SuspendLayout();
             this.pnlDashboardContentAdn.SuspendLayout();
             this.pnlControl.SuspendLayout();
             this.pnl.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvUser)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSupplier)).BeginInit();
             this.pnlMainWorkspaceAdn.SuspendLayout();
             this.pnlHeaderAdn.SuspendLayout();
             this.pnlSidebarAdn.SuspendLayout();
@@ -222,107 +201,6 @@
             this.lblUserName.TabIndex = 4;
             this.lblUserName.Text = "label1";
             // 
-            // picCardIcon
-            // 
-            this.picCardIcon.ImageRotate = 0F;
-            this.picCardIcon.Location = new System.Drawing.Point(18, 17);
-            this.picCardIcon.Name = "picCardIcon";
-            this.picCardIcon.Size = new System.Drawing.Size(22, 22);
-            this.picCardIcon.TabIndex = 0;
-            this.picCardIcon.TabStop = false;
-            // 
-            // pnlLowStock
-            // 
-            this.pnlLowStock.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.pnlLowStock.BackColor = System.Drawing.Color.Transparent;
-            this.pnlLowStock.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(230)))), ((int)(((byte)(235)))));
-            this.pnlLowStock.BorderRadius = 10;
-            this.pnlLowStock.BorderThickness = 1;
-            this.pnlLowStock.Controls.Add(this.guna2Panel5);
-            this.pnlLowStock.Controls.Add(this.label3);
-            this.pnlLowStock.Controls.Add(this.label4);
-            this.pnlLowStock.Controls.Add(this.guna2PictureBox2);
-            this.pnlLowStock.FillColor = System.Drawing.Color.White;
-            this.pnlLowStock.Location = new System.Drawing.Point(754, 20);
-            this.pnlLowStock.Name = "pnlLowStock";
-            this.pnlLowStock.ShadowDecoration.Depth = 2;
-            this.pnlLowStock.ShadowDecoration.Enabled = true;
-            this.pnlLowStock.Size = new System.Drawing.Size(351, 160);
-            this.pnlLowStock.TabIndex = 6;
-            // 
-            // guna2Panel5
-            // 
-            this.guna2Panel5.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.guna2Panel5.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(240)))));
-            this.guna2Panel5.Location = new System.Drawing.Point(18, 126);
-            this.guna2Panel5.Name = "guna2Panel5";
-            this.guna2Panel5.Size = new System.Drawing.Size(315, 1);
-            this.guna2Panel5.TabIndex = 3;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI Semibold", 17.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
-            this.label3.Location = new System.Drawing.Point(18, 48);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(96, 40);
-            this.label3.TabIndex = 2;
-            this.label3.Text = "label2";
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(101)))), ((int)(((byte)(116)))));
-            this.label4.Location = new System.Drawing.Point(48, 16);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(48, 20);
-            this.label4.TabIndex = 1;
-            this.label4.Text = "label1";
-            // 
-            // guna2PictureBox2
-            // 
-            this.guna2PictureBox2.ImageRotate = 0F;
-            this.guna2PictureBox2.Location = new System.Drawing.Point(18, 17);
-            this.guna2PictureBox2.Name = "guna2PictureBox2";
-            this.guna2PictureBox2.Size = new System.Drawing.Size(22, 22);
-            this.guna2PictureBox2.TabIndex = 0;
-            this.guna2PictureBox2.TabStop = false;
-            // 
-            // guna2Panel1
-            // 
-            this.guna2Panel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.guna2Panel1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(240)))));
-            this.guna2Panel1.Location = new System.Drawing.Point(18, 126);
-            this.guna2Panel1.Name = "guna2Panel1";
-            this.guna2Panel1.Size = new System.Drawing.Size(315, 1);
-            this.guna2Panel1.TabIndex = 3;
-            // 
-            // lblCardValue
-            // 
-            this.lblCardValue.AutoSize = true;
-            this.lblCardValue.Font = new System.Drawing.Font("Segoe UI Semibold", 17.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCardValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
-            this.lblCardValue.Location = new System.Drawing.Point(18, 48);
-            this.lblCardValue.Name = "lblCardValue";
-            this.lblCardValue.Size = new System.Drawing.Size(96, 40);
-            this.lblCardValue.TabIndex = 2;
-            this.lblCardValue.Text = "label2";
-            // 
-            // lblCardTitle
-            // 
-            this.lblCardTitle.AutoSize = true;
-            this.lblCardTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCardTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(101)))), ((int)(((byte)(116)))));
-            this.lblCardTitle.Location = new System.Drawing.Point(48, 16);
-            this.lblCardTitle.Name = "lblCardTitle";
-            this.lblCardTitle.Size = new System.Drawing.Size(48, 20);
-            this.lblCardTitle.TabIndex = 1;
-            this.lblCardTitle.Text = "label1";
-            // 
             // picProfile
             // 
             this.picProfile.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -334,85 +212,6 @@
             this.picProfile.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picProfile.TabIndex = 3;
             this.picProfile.TabStop = false;
-            // 
-            // pnlTotalProducts
-            // 
-            this.pnlTotalProducts.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.pnlTotalProducts.BackColor = System.Drawing.Color.Transparent;
-            this.pnlTotalProducts.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(230)))), ((int)(((byte)(235)))));
-            this.pnlTotalProducts.BorderRadius = 10;
-            this.pnlTotalProducts.BorderThickness = 1;
-            this.pnlTotalProducts.Controls.Add(this.guna2Panel3);
-            this.pnlTotalProducts.Controls.Add(this.label1);
-            this.pnlTotalProducts.Controls.Add(this.label2);
-            this.pnlTotalProducts.Controls.Add(this.guna2PictureBox1);
-            this.pnlTotalProducts.FillColor = System.Drawing.Color.White;
-            this.pnlTotalProducts.Location = new System.Drawing.Point(387, 20);
-            this.pnlTotalProducts.Name = "pnlTotalProducts";
-            this.pnlTotalProducts.ShadowDecoration.Depth = 2;
-            this.pnlTotalProducts.ShadowDecoration.Enabled = true;
-            this.pnlTotalProducts.Size = new System.Drawing.Size(351, 160);
-            this.pnlTotalProducts.TabIndex = 5;
-            // 
-            // guna2Panel3
-            // 
-            this.guna2Panel3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.guna2Panel3.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(240)))));
-            this.guna2Panel3.Location = new System.Drawing.Point(18, 126);
-            this.guna2Panel3.Name = "guna2Panel3";
-            this.guna2Panel3.Size = new System.Drawing.Size(315, 1);
-            this.guna2Panel3.TabIndex = 3;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI Semibold", 17.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
-            this.label1.Location = new System.Drawing.Point(18, 48);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(96, 40);
-            this.label1.TabIndex = 2;
-            this.label1.Text = "label2";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(101)))), ((int)(((byte)(116)))));
-            this.label2.Location = new System.Drawing.Point(48, 16);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(48, 20);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "label1";
-            // 
-            // guna2PictureBox1
-            // 
-            this.guna2PictureBox1.ImageRotate = 0F;
-            this.guna2PictureBox1.Location = new System.Drawing.Point(18, 17);
-            this.guna2PictureBox1.Name = "guna2PictureBox1";
-            this.guna2PictureBox1.Size = new System.Drawing.Size(22, 22);
-            this.guna2PictureBox1.TabIndex = 0;
-            this.guna2PictureBox1.TabStop = false;
-            // 
-            // pnlTodaySales
-            // 
-            this.pnlTodaySales.BackColor = System.Drawing.Color.Transparent;
-            this.pnlTodaySales.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(230)))), ((int)(((byte)(235)))));
-            this.pnlTodaySales.BorderRadius = 10;
-            this.pnlTodaySales.BorderThickness = 1;
-            this.pnlTodaySales.Controls.Add(this.guna2Panel1);
-            this.pnlTodaySales.Controls.Add(this.lblCardValue);
-            this.pnlTodaySales.Controls.Add(this.lblCardTitle);
-            this.pnlTodaySales.Controls.Add(this.picCardIcon);
-            this.pnlTodaySales.FillColor = System.Drawing.Color.White;
-            this.pnlTodaySales.Location = new System.Drawing.Point(20, 20);
-            this.pnlTodaySales.Name = "pnlTodaySales";
-            this.pnlTodaySales.ShadowDecoration.Depth = 2;
-            this.pnlTodaySales.ShadowDecoration.Enabled = true;
-            this.pnlTodaySales.Size = new System.Drawing.Size(351, 160);
-            this.pnlTodaySales.TabIndex = 4;
             // 
             // lblDate
             // 
@@ -431,9 +230,6 @@
             // 
             this.pnlDashboardContentAdn.Controls.Add(this.pnlControl);
             this.pnlDashboardContentAdn.Controls.Add(this.pnl);
-            this.pnlDashboardContentAdn.Controls.Add(this.pnlLowStock);
-            this.pnlDashboardContentAdn.Controls.Add(this.pnlTotalProducts);
-            this.pnlDashboardContentAdn.Controls.Add(this.pnlTodaySales);
             this.pnlDashboardContentAdn.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlDashboardContentAdn.Location = new System.Drawing.Point(0, 76);
             this.pnlDashboardContentAdn.Name = "pnlDashboardContentAdn";
@@ -448,11 +244,12 @@
             this.pnlControl.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(230)))), ((int)(((byte)(235)))));
             this.pnlControl.BorderRadius = 10;
             this.pnlControl.BorderThickness = 1;
+            this.pnlControl.Controls.Add(this.guna2Button1);
             this.pnlControl.Controls.Add(this.btnRefresh);
             this.pnlControl.Controls.Add(this.btnAddUser);
             this.pnlControl.Controls.Add(this.txtSearchUser);
             this.pnlControl.FillColor = System.Drawing.Color.White;
-            this.pnlControl.Location = new System.Drawing.Point(20, 194);
+            this.pnlControl.Location = new System.Drawing.Point(20, 6);
             this.pnlControl.Name = "pnlControl";
             this.pnlControl.Size = new System.Drawing.Size(1086, 75);
             this.pnlControl.TabIndex = 10;
@@ -488,7 +285,7 @@
             this.btnAddUser.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(142)))), ((int)(((byte)(142)))));
             this.btnAddUser.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.btnAddUser.ForeColor = System.Drawing.Color.White;
-            this.btnAddUser.Location = new System.Drawing.Point(825, 20);
+            this.btnAddUser.Location = new System.Drawing.Point(641, 20);
             this.btnAddUser.Name = "btnAddUser";
             this.btnAddUser.Size = new System.Drawing.Size(158, 38);
             this.btnAddUser.TabIndex = 1;
@@ -530,11 +327,11 @@
             this.pnl.BorderThickness = 1;
             this.pnl.Controls.Add(this.lblTotalUserGrid);
             this.pnl.Controls.Add(this.lblGridHeadingPnl);
-            this.pnl.Controls.Add(this.dgvUser);
+            this.pnl.Controls.Add(this.dgvSupplier);
             this.pnl.FillColor = System.Drawing.Color.White;
-            this.pnl.Location = new System.Drawing.Point(20, 280);
+            this.pnl.Location = new System.Drawing.Point(20, 133);
             this.pnl.Name = "pnl";
-            this.pnl.Size = new System.Drawing.Size(1086, 316);
+            this.pnl.Size = new System.Drawing.Size(1086, 465);
             this.pnl.TabIndex = 9;
             // 
             // lblTotalUserGrid
@@ -561,79 +358,33 @@
             this.lblGridHeadingPnl.TabIndex = 1;
             this.lblGridHeadingPnl.Text = "User Directory";
             // 
-            // dgvUser
+            // dgvSupplier
             // 
-            this.dgvUser.AllowUserToAddRows = false;
-            this.dgvUser.AllowUserToDeleteRows = false;
-            this.dgvUser.AllowUserToResizeColumns = false;
-            this.dgvUser.AllowUserToResizeRows = false;
-            this.dgvUser.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.dgvSupplier.AllowUserToAddRows = false;
+            this.dgvSupplier.AllowUserToDeleteRows = false;
+            this.dgvSupplier.AllowUserToResizeColumns = false;
+            this.dgvSupplier.AllowUserToResizeRows = false;
+            this.dgvSupplier.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.dgvUser.BackgroundColor = System.Drawing.Color.White;
-            this.dgvUser.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvUser.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvUser.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.UserId,
-            this.UserName,
-            this.Role,
-            this.Phone,
-            this.IsActive});
-            this.dgvUser.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(240)))));
-            this.dgvUser.Location = new System.Drawing.Point(18, 48);
-            this.dgvUser.MultiSelect = false;
-            this.dgvUser.Name = "dgvUser";
-            this.dgvUser.ReadOnly = true;
-            this.dgvUser.RowHeadersVisible = false;
-            this.dgvUser.RowHeadersWidth = 51;
-            this.dgvUser.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvUser.Size = new System.Drawing.Size(1050, 250);
-            this.dgvUser.TabIndex = 0;
-            // 
-            // UserId
-            // 
-            this.UserId.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.UserId.DataPropertyName = "UserId";
-            this.UserId.HeaderText = "User Id";
-            this.UserId.MinimumWidth = 6;
-            this.UserId.Name = "UserId";
-            this.UserId.ReadOnly = true;
-            // 
-            // UserName
-            // 
-            this.UserName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.UserName.DataPropertyName = "UserName";
-            this.UserName.HeaderText = "Name";
-            this.UserName.MinimumWidth = 6;
-            this.UserName.Name = "UserName";
-            this.UserName.ReadOnly = true;
-            // 
-            // Role
-            // 
-            this.Role.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.Role.DataPropertyName = "Role";
-            this.Role.HeaderText = "Role";
-            this.Role.MinimumWidth = 6;
-            this.Role.Name = "Role";
-            this.Role.ReadOnly = true;
-            // 
-            // Phone
-            // 
-            this.Phone.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.Phone.DataPropertyName = "Phone";
-            this.Phone.HeaderText = "Phone no.";
-            this.Phone.MinimumWidth = 6;
-            this.Phone.Name = "Phone";
-            this.Phone.ReadOnly = true;
-            // 
-            // IsActive
-            // 
-            this.IsActive.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.IsActive.DataPropertyName = "IsActive";
-            this.IsActive.HeaderText = "Status";
-            this.IsActive.MinimumWidth = 6;
-            this.IsActive.Name = "IsActive";
-            this.IsActive.ReadOnly = true;
+            this.dgvSupplier.BackgroundColor = System.Drawing.Color.White;
+            this.dgvSupplier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvSupplier.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvSupplier.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.SupplierId,
+            this.SupplierName,
+            this.Address,
+            this.Phone});
+            this.dgvSupplier.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(240)))));
+            this.dgvSupplier.Location = new System.Drawing.Point(18, 48);
+            this.dgvSupplier.MultiSelect = false;
+            this.dgvSupplier.Name = "dgvSupplier";
+            this.dgvSupplier.ReadOnly = true;
+            this.dgvSupplier.RowHeadersVisible = false;
+            this.dgvSupplier.RowHeadersWidth = 51;
+            this.dgvSupplier.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvSupplier.Size = new System.Drawing.Size(1050, 403);
+            this.dgvSupplier.TabIndex = 0;
             // 
             // pnlActiveIndicator
             // 
@@ -966,6 +717,61 @@
             this.pnlStatusBarAdn.Size = new System.Drawing.Size(1376, 28);
             this.pnlStatusBarAdn.TabIndex = 5;
             // 
+            // guna2Button1
+            // 
+            this.guna2Button1.Animated = true;
+            this.guna2Button1.BackColor = System.Drawing.Color.Transparent;
+            this.guna2Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.guna2Button1.BorderRadius = 10;
+            this.guna2Button1.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.guna2Button1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.guna2Button1.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.guna2Button1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.guna2Button1.FillColor = System.Drawing.Color.LightCoral;
+            this.guna2Button1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.guna2Button1.ForeColor = System.Drawing.Color.White;
+            this.guna2Button1.Location = new System.Drawing.Point(825, 20);
+            this.guna2Button1.Name = "guna2Button1";
+            this.guna2Button1.Size = new System.Drawing.Size(158, 38);
+            this.guna2Button1.TabIndex = 3;
+            this.guna2Button1.Text = "- Delete";
+            // 
+            // SupplierId
+            // 
+            this.SupplierId.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.SupplierId.DataPropertyName = "SupplierId";
+            this.SupplierId.HeaderText = "Supplier Id";
+            this.SupplierId.MinimumWidth = 6;
+            this.SupplierId.Name = "SupplierId";
+            this.SupplierId.ReadOnly = true;
+            // 
+            // SupplierName
+            // 
+            this.SupplierName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.SupplierName.DataPropertyName = "SupplierName";
+            this.SupplierName.HeaderText = "Supplier Name";
+            this.SupplierName.MinimumWidth = 6;
+            this.SupplierName.Name = "SupplierName";
+            this.SupplierName.ReadOnly = true;
+            // 
+            // Address
+            // 
+            this.Address.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Address.DataPropertyName = "Address";
+            this.Address.HeaderText = "Address";
+            this.Address.MinimumWidth = 6;
+            this.Address.Name = "Address";
+            this.Address.ReadOnly = true;
+            // 
+            // Phone
+            // 
+            this.Phone.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Phone.DataPropertyName = "Phone";
+            this.Phone.HeaderText = "Phone no.";
+            this.Phone.MinimumWidth = 6;
+            this.Phone.Name = "Phone";
+            this.Phone.ReadOnly = true;
+            // 
             // FormSupplier
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -983,21 +789,12 @@
             this.pnlTitleBar.ResumeLayout(false);
             this.pnlTitleBar.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAppIcon)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picCardIcon)).EndInit();
-            this.pnlLowStock.ResumeLayout(false);
-            this.pnlLowStock.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picProfile)).EndInit();
-            this.pnlTotalProducts.ResumeLayout(false);
-            this.pnlTotalProducts.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox1)).EndInit();
-            this.pnlTodaySales.ResumeLayout(false);
-            this.pnlTodaySales.PerformLayout();
             this.pnlDashboardContentAdn.ResumeLayout(false);
             this.pnlControl.ResumeLayout(false);
             this.pnl.ResumeLayout(false);
             this.pnl.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvUser)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSupplier)).EndInit();
             this.pnlMainWorkspaceAdn.ResumeLayout(false);
             this.pnlHeaderAdn.ResumeLayout(false);
             this.pnlHeaderAdn.PerformLayout();
@@ -1013,22 +810,7 @@
         private Guna.UI2.WinForms.Guna2Panel pnlHeaderDivider;
         private System.Windows.Forms.Label lblUserStatus;
         private System.Windows.Forms.Label lblUserName;
-        private Guna.UI2.WinForms.Guna2PictureBox picCardIcon;
-        private Guna.UI2.WinForms.Guna2Panel pnlLowStock;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel5;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label4;
-        private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox2;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel1;
-        private System.Windows.Forms.Label lblCardValue;
-        private System.Windows.Forms.Label lblCardTitle;
         private Guna.UI2.WinForms.Guna2CirclePictureBox picProfile;
-        private Guna.UI2.WinForms.Guna2Panel pnlTotalProducts;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel3;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
-        private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox1;
-        private Guna.UI2.WinForms.Guna2Panel pnlTodaySales;
         private System.Windows.Forms.Label lblDate;
         private System.Windows.Forms.Panel pnlDashboardContentAdn;
         private Guna.UI2.WinForms.Guna2Panel pnlActiveIndicator;
@@ -1064,11 +846,11 @@
         private Guna.UI2.WinForms.Guna2Panel pnl;
         private System.Windows.Forms.Label lblTotalUserGrid;
         private System.Windows.Forms.Label lblGridHeadingPnl;
-        private System.Windows.Forms.DataGridView dgvUser;
-        private System.Windows.Forms.DataGridViewTextBoxColumn UserId;
-        private System.Windows.Forms.DataGridViewTextBoxColumn UserName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Role;
+        private System.Windows.Forms.DataGridView dgvSupplier;
+        private Guna.UI2.WinForms.Guna2Button guna2Button1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn SupplierId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn SupplierName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Address;
         private System.Windows.Forms.DataGridViewTextBoxColumn Phone;
-        private System.Windows.Forms.DataGridViewTextBoxColumn IsActive;
     }
 }
