@@ -59,6 +59,7 @@
       <DependentUpon>Dashboard.cs</DependentUpon>
     </Compile>
     <Compile Include="DataAccess.cs" />
+    <Compile Include="DateCls.cs" />
     <Compile Include="FormInventory.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -198,6 +199,36 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\history_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\search_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\sync_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\group_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\group_icon1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\person_check_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\person_off_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\account_circle_27dIcon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\package_2_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\trending_up_icon2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\warning_icon.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

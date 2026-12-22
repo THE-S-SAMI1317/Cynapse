@@ -40,40 +40,40 @@ namespace Cynapse
         }
         //REMOVE COMMENT AND ADD YOUR CONNECTION STRING
 
-        /*public DataAccess()
+        public DataAccess()
         {
-            this.Sqlcon = new SqlConnection (@"Data Source = Connection String to be added");
+            this.Sqlcon = new SqlConnection (@"Data Source=DESKTOP-MP7PK8Q\SQLEXPKURO;Initial Catalog=CynapseDB;Persist Security Info=True;User ID=sa;Password=Server141;Encrypt=True;TrustServerCertificate=True");
             Sqlcon.Open();
-        }*/
+        }
 
         private void SqlQuery(string query)
         {
             this.Sqlcom = new SqlCommand(query, this.Sqlcon);
         }
 
-        /*public DataSet ExecuteQuery(string X)
+        public DataSet ExecuteQuery(string sql)
         {
             this.Sqlcom = new SqlCommand(sql, this.Sqlcon);
             this.Sda = new SqlDataAdapter(this.Sqlcom);
             this.Ds = new DataSet();
             this.Sda.Fill(this.Ds);
             return Ds;
-        }*/
+        }
 
-       /* public DataTable ExecutQueryTable()
+       public DataTable ExecutQueryTable(string sql)
         {
-            this.Sqlcom = new SqlCommand(sqlcom, this.Sqlcon);
+            this.Sqlcom = new SqlCommand(sql, this.Sqlcon);
             this.Sda = new SqlDataAdapter(this.Sqlcom);
             this.Ds = new DataSet();
             this.Sda.Fill(this.Ds);
             return Ds.Tables[0];
         }
 
-        public int ExecuteDmlQuery()
+        public int ExecuteDmlQuery(string sql)
         {
-            this.Sqlcom = new SqlCommand(sqlcom, this.Sqlcon);
+            this.Sqlcom = new SqlCommand(sql, this.Sqlcon);
             int w = this.Sqlcom.ExecuteNonQuery();
             return w;
-        }*/
+        }
     }
 } 
