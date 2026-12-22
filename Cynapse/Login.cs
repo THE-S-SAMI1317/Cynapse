@@ -12,7 +12,7 @@ namespace Cynapse
         public Login()
         {
             InitializeComponent();
-<<<<<<< Updated upstream
+
 
             txtPassword.IconRightClick += txtPassword_IconRightClick;
             txtUsername.KeyDown += Input_KeyDown;
@@ -67,7 +67,7 @@ namespace Cynapse
                 return;
             }
 
-<<<<<<< Updated upstream
+
             // Connect to database and check username + password
             // Table: UserTbl   Columns: 0 = UserId, 1 = Name, 3 = Password, 5 = IsActive
             try
@@ -116,15 +116,15 @@ namespace Cynapse
             {
                 MessageBox.Show("Database connection failed.\n" + ex.Message, "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-=======
+
             MessageBox.Show("Signed in as '" + username + "'", "Cynapse", MessageBoxButtons.OK, MessageBoxIcon.Information);
 /*
             this.Hide();
             pos posForm = new pos();
             posForm.Show();*/
-=======
->>>>>>> Stashed changes
->>>>>>> Stashed changes
+
+
+
         }
     }
 }
