@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Data;
+using System.Data.SqlClient;
 using System.Windows.Forms;
 
 namespace Cynapse
@@ -64,11 +66,54 @@ namespace Cynapse
                 return;
             }
 
-            MessageBox.Show("Signed in as '" + username + "'", "Cynapse", MessageBoxButtons.OK, MessageBoxIcon.Information);
-/*
-            this.Hide();
-            pos posForm = new pos();
-            posForm.Show();*/
+            // Connect to database and check username + password
+            // Table: UserTbl   Columns: 0 = UserId, 1 = Name, 3 = Password, 5 = IsActive
+            try
+            {
+                SqlConnection sqlcon = new SqlConnection(@"Data Source=SAMI-TUF\SAMISSERVER;Initial Catalog=CynapseDB;Integrated Security=True");
+                sqlcon.Open();
+
+                SqlCommand sqlcom = new SqlCommand("SELECT * FROM UserTbl", sqlcon);
+                SqlDataAdapter sda = new SqlDataAdapter(sqlcom);
+                DataSet ds = new DataSet();
+                sda.Fill(ds);
+                sqlcon.Close();
+
+                bool validUser = false;
+                string loginName = username.ToLower();
+
+                for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
+                {
+                    string dbUserId = ds.Tables[0].Rows[i][0].ToString().ToLower();
+                    string dbUserName = ds.Tables[0].Rows[i][1].ToString().ToLower();
+                    string dbPassword = ds.Tables[0].Rows[i][3].ToString();
+                    string dbIsActive = ds.Tables[0].Rows[i][5].ToString();
+
+                    if ((loginName == dbUserId || loginName == dbUserName) && password == dbPassword && dbIsActive == "True")
+                    {
+                        validUser = true;
+                    }
+                }
+
+                if (validUser == true)
+                {
+                    MessageBox.Show("Valid User", "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    this.Hide();
+                    pos posForm = new pos();
+                    posForm.Show();
+                }
+                else
+                {
+                    MessageBox.Show("Invalid User", "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtPassword.Clear();
+                    txtUsername.Focus();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Database connection failed.\n" + ex.Message, "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
