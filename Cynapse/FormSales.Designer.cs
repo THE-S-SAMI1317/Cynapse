@@ -149,6 +149,7 @@
             this.btnTitleClose.Size = new System.Drawing.Size(36, 29);
             this.btnTitleClose.TabIndex = 4;
             this.btnTitleClose.TabStop = false;
+            this.btnTitleClose.Click += new System.EventHandler(this.btnTitleClose_Click);
             // 
             // btnTitleMax
             // 
@@ -203,8 +204,8 @@
             // 
             this.pnlDashboardContentAdn.Controls.Add(this.pnlTodaySales);
             this.pnlDashboardContentAdn.Controls.Add(this.pnlTransactions);
-            this.pnlDashboardContentAdn.Controls.Add(this.pnlSidebarAdn);
             this.pnlDashboardContentAdn.Controls.Add(this.pnlHeaderAdn);
+            this.pnlDashboardContentAdn.Controls.Add(this.pnlSidebarAdn);
             this.pnlDashboardContentAdn.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlDashboardContentAdn.Location = new System.Drawing.Point(0, 0);
             this.pnlDashboardContentAdn.Name = "pnlDashboardContentAdn";
@@ -240,9 +241,9 @@
             this.pnlHeaderAdn.Controls.Add(this.lblBreadcrumb);
             this.pnlHeaderAdn.Controls.Add(this.lblPageTitle);
             this.pnlHeaderAdn.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlHeaderAdn.Location = new System.Drawing.Point(0, 0);
+            this.pnlHeaderAdn.Location = new System.Drawing.Point(250, 0);
             this.pnlHeaderAdn.Name = "pnlHeaderAdn";
-            this.pnlHeaderAdn.Size = new System.Drawing.Size(1376, 76);
+            this.pnlHeaderAdn.Size = new System.Drawing.Size(1126, 76);
             this.pnlHeaderAdn.TabIndex = 1;
             // 
             // pnlHeaderDivider
@@ -252,7 +253,7 @@
             this.pnlHeaderDivider.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(233)))), ((int)(((byte)(239)))));
             this.pnlHeaderDivider.Location = new System.Drawing.Point(0, 75);
             this.pnlHeaderDivider.Name = "pnlHeaderDivider";
-            this.pnlHeaderDivider.Size = new System.Drawing.Size(1376, 1);
+            this.pnlHeaderDivider.Size = new System.Drawing.Size(1126, 1);
             this.pnlHeaderDivider.TabIndex = 6;
             // 
             // lblUserStatus
@@ -261,7 +262,7 @@
             this.lblUserStatus.AutoSize = true;
             this.lblUserStatus.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUserStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(130)))));
-            this.lblUserStatus.Location = new System.Drawing.Point(1221, 39);
+            this.lblUserStatus.Location = new System.Drawing.Point(971, 39);
             this.lblUserStatus.Name = "lblUserStatus";
             this.lblUserStatus.Size = new System.Drawing.Size(166, 19);
             this.lblUserStatus.TabIndex = 5;
@@ -272,7 +273,7 @@
             this.lblUserName.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblUserName.AutoSize = true;
             this.lblUserName.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblUserName.Location = new System.Drawing.Point(1206, 17);
+            this.lblUserName.Location = new System.Drawing.Point(956, 17);
             this.lblUserName.Name = "lblUserName";
             this.lblUserName.Size = new System.Drawing.Size(213, 23);
             this.lblUserName.TabIndex = 4;
@@ -282,7 +283,7 @@
             // 
             this.picProfile.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.picProfile.ImageRotate = 0F;
-            this.picProfile.Location = new System.Drawing.Point(1149, 18);
+            this.picProfile.Location = new System.Drawing.Point(899, 18);
             this.picProfile.Name = "picProfile";
             this.picProfile.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             this.picProfile.Size = new System.Drawing.Size(44, 44);
@@ -327,9 +328,9 @@
             this.pnlSidebarAdn.Controls.Add(this.pnlLogo);
             this.pnlSidebarAdn.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlSidebarAdn.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.pnlSidebarAdn.Location = new System.Drawing.Point(0, 76);
+            this.pnlSidebarAdn.Location = new System.Drawing.Point(0, 0);
             this.pnlSidebarAdn.Name = "pnlSidebarAdn";
-            this.pnlSidebarAdn.Size = new System.Drawing.Size(250, 612);
+            this.pnlSidebarAdn.Size = new System.Drawing.Size(250, 688);
             this.pnlSidebarAdn.TabIndex = 5;
             // 
             // pnlActiveIndicator
@@ -373,6 +374,7 @@
             this.btnLogout.Size = new System.Drawing.Size(230, 44);
             this.btnLogout.TabIndex = 8;
             this.btnLogout.Text = "Logout";
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
             this.btnLogout.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnLogout.TextOffset = new System.Drawing.Point(20, 0);
             // 
@@ -398,6 +400,7 @@
             this.btnSuppliers.Size = new System.Drawing.Size(230, 44);
             this.btnSuppliers.TabIndex = 7;
             this.btnSuppliers.Text = "Suppliers";
+            this.btnSuppliers.Click += new System.EventHandler(this.btnSuppliers_Click);
             this.btnSuppliers.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnSuppliers.TextOffset = new System.Drawing.Point(20, 0);
             // 
@@ -448,6 +451,7 @@
             this.btnPurchases.Size = new System.Drawing.Size(230, 44);
             this.btnPurchases.TabIndex = 5;
             this.btnPurchases.Text = "Purchases";
+            this.btnPurchases.Click += new System.EventHandler(this.btnPurchases_Click);
             this.btnPurchases.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnPurchases.TextOffset = new System.Drawing.Point(20, 0);
             // 
@@ -473,6 +477,7 @@
             this.btnInventory.Size = new System.Drawing.Size(230, 44);
             this.btnInventory.TabIndex = 4;
             this.btnInventory.Text = "Inventory";
+            this.btnInventory.Click += new System.EventHandler(this.btnInventory_Click);
             this.btnInventory.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnInventory.TextOffset = new System.Drawing.Point(20, 0);
             // 
@@ -498,6 +503,7 @@
             this.btnUserManagement.Size = new System.Drawing.Size(230, 44);
             this.btnUserManagement.TabIndex = 3;
             this.btnUserManagement.Text = "User Management";
+            this.btnUserManagement.Click += new System.EventHandler(this.btnUserManagement_Click);
             this.btnUserManagement.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnUserManagement.TextOffset = new System.Drawing.Point(20, 0);
             // 
@@ -523,6 +529,7 @@
             this.btnDashboard.Size = new System.Drawing.Size(230, 44);
             this.btnDashboard.TabIndex = 2;
             this.btnDashboard.Text = "Dashboard";
+            this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
             this.btnDashboard.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnDashboard.TextOffset = new System.Drawing.Point(20, 0);
             // 

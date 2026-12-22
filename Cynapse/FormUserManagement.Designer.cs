@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormUserManagement));
             this.pnlTitleBar = new Guna.UI2.WinForms.Guna2Panel();
             this.btnTitleClose = new Guna.UI2.WinForms.Guna2ControlBox();
             this.btnTitleMax = new Guna.UI2.WinForms.Guna2ControlBox();
@@ -173,13 +174,14 @@
             this.lblAppTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
             this.lblAppTitle.Location = new System.Drawing.Point(36, 7);
             this.lblAppTitle.Name = "lblAppTitle";
-            this.lblAppTitle.Size = new System.Drawing.Size(83, 15);
+            this.lblAppTitle.Size = new System.Drawing.Size(66, 20);
             this.lblAppTitle.TabIndex = 1;
-            this.lblAppTitle.Text = "Cynapse - v1.0";
+            this.lblAppTitle.Text = "Cynapse";
             // 
             // picAppIcon
             // 
             this.picAppIcon.BackColor = System.Drawing.Color.Transparent;
+            this.picAppIcon.Image = ((System.Drawing.Image)(resources.GetObject("picAppIcon.Image")));
             this.picAppIcon.Location = new System.Drawing.Point(10, 7);
             this.picAppIcon.Name = "picAppIcon";
             this.picAppIcon.Size = new System.Drawing.Size(20, 20);
@@ -212,7 +214,7 @@
             this.lblTotalUserGrid.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(130)))));
             this.lblTotalUserGrid.Location = new System.Drawing.Point(975, 24);
             this.lblTotalUserGrid.Name = "lblTotalUserGrid";
-            this.lblTotalUserGrid.Size = new System.Drawing.Size(78, 15);
+            this.lblTotalUserGrid.Size = new System.Drawing.Size(101, 20);
             this.lblTotalUserGrid.TabIndex = 2;
             this.lblTotalUserGrid.Text = "12 Total Users";
             // 
@@ -224,7 +226,7 @@
             this.lblGridHeadingPnl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
             this.lblGridHeadingPnl.Location = new System.Drawing.Point(14, 18);
             this.lblGridHeadingPnl.Name = "lblGridHeadingPnl";
-            this.lblGridHeadingPnl.Size = new System.Drawing.Size(116, 21);
+            this.lblGridHeadingPnl.Size = new System.Drawing.Size(142, 28);
             this.lblGridHeadingPnl.TabIndex = 1;
             this.lblGridHeadingPnl.Text = "User Directory";
             // 
@@ -252,6 +254,7 @@
             this.dgvUser.Name = "dgvUser";
             this.dgvUser.ReadOnly = true;
             this.dgvUser.RowHeadersVisible = false;
+            this.dgvUser.RowHeadersWidth = 51;
             this.dgvUser.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvUser.Size = new System.Drawing.Size(1050, 250);
             this.dgvUser.TabIndex = 0;
@@ -261,6 +264,7 @@
             this.UserId.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.UserId.DataPropertyName = "UserId";
             this.UserId.HeaderText = "User Id";
+            this.UserId.MinimumWidth = 6;
             this.UserId.Name = "UserId";
             this.UserId.ReadOnly = true;
             // 
@@ -269,6 +273,7 @@
             this.UserName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.UserName.DataPropertyName = "UserName";
             this.UserName.HeaderText = "Name";
+            this.UserName.MinimumWidth = 6;
             this.UserName.Name = "UserName";
             this.UserName.ReadOnly = true;
             // 
@@ -277,6 +282,7 @@
             this.Role.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.Role.DataPropertyName = "Role";
             this.Role.HeaderText = "Role";
+            this.Role.MinimumWidth = 6;
             this.Role.Name = "Role";
             this.Role.ReadOnly = true;
             // 
@@ -285,6 +291,7 @@
             this.Phone.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.Phone.DataPropertyName = "Phone";
             this.Phone.HeaderText = "Phone no.";
+            this.Phone.MinimumWidth = 6;
             this.Phone.Name = "Phone";
             this.Phone.ReadOnly = true;
             // 
@@ -293,6 +300,7 @@
             this.IsActive.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.IsActive.DataPropertyName = "IsActive";
             this.IsActive.HeaderText = "Status";
+            this.IsActive.MinimumWidth = 6;
             this.IsActive.Name = "IsActive";
             this.IsActive.ReadOnly = true;
             // 
@@ -314,7 +322,7 @@
             this.lblUserStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(130)))));
             this.lblUserStatus.Location = new System.Drawing.Point(937, 44);
             this.lblUserStatus.Name = "lblUserStatus";
-            this.lblUserStatus.Size = new System.Drawing.Size(40, 13);
+            this.lblUserStatus.Size = new System.Drawing.Size(46, 19);
             this.lblUserStatus.TabIndex = 5;
             this.lblUserStatus.Text = "online";
             // 
@@ -325,7 +333,7 @@
             this.lblUserName.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUserName.Location = new System.Drawing.Point(937, 24);
             this.lblUserName.Name = "lblUserName";
-            this.lblUserName.Size = new System.Drawing.Size(77, 17);
+            this.lblUserName.Size = new System.Drawing.Size(100, 23);
             this.lblUserName.TabIndex = 4;
             this.lblUserName.Text = "NULLNAME";
             // 
@@ -365,7 +373,7 @@
             this.lblCardValueInactiveUsers.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
             this.lblCardValueInactiveUsers.Location = new System.Drawing.Point(38, 74);
             this.lblCardValueInactiveUsers.Name = "lblCardValueInactiveUsers";
-            this.lblCardValueInactiveUsers.Size = new System.Drawing.Size(70, 31);
+            this.lblCardValueInactiveUsers.Size = new System.Drawing.Size(87, 40);
             this.lblCardValueInactiveUsers.TabIndex = 2;
             this.lblCardValueInactiveUsers.Text = "NULL";
             // 
@@ -376,7 +384,7 @@
             this.lblInactiveUsers.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(101)))), ((int)(((byte)(116)))));
             this.lblInactiveUsers.Location = new System.Drawing.Point(40, 24);
             this.lblInactiveUsers.Name = "lblInactiveUsers";
-            this.lblInactiveUsers.Size = new System.Drawing.Size(116, 21);
+            this.lblInactiveUsers.Size = new System.Drawing.Size(144, 28);
             this.lblInactiveUsers.TabIndex = 1;
             this.lblInactiveUsers.Text = "Inactive Users";
             // 
@@ -410,7 +418,7 @@
             this.lblCardValueTotalUsers.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
             this.lblCardValueTotalUsers.Location = new System.Drawing.Point(18, 74);
             this.lblCardValueTotalUsers.Name = "lblCardValueTotalUsers";
-            this.lblCardValueTotalUsers.Size = new System.Drawing.Size(70, 31);
+            this.lblCardValueTotalUsers.Size = new System.Drawing.Size(87, 40);
             this.lblCardValueTotalUsers.TabIndex = 2;
             this.lblCardValueTotalUsers.Text = "NULL";
             // 
@@ -421,7 +429,7 @@
             this.lblCardTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(101)))), ((int)(((byte)(116)))));
             this.lblCardTitle.Location = new System.Drawing.Point(20, 24);
             this.lblCardTitle.Name = "lblCardTitle";
-            this.lblCardTitle.Size = new System.Drawing.Size(93, 21);
+            this.lblCardTitle.Size = new System.Drawing.Size(116, 28);
             this.lblCardTitle.TabIndex = 1;
             this.lblCardTitle.Text = "Total Users";
             // 
@@ -462,7 +470,7 @@
             this.lblCardValueActiveUsers.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
             this.lblCardValueActiveUsers.Location = new System.Drawing.Point(28, 74);
             this.lblCardValueActiveUsers.Name = "lblCardValueActiveUsers";
-            this.lblCardValueActiveUsers.Size = new System.Drawing.Size(70, 31);
+            this.lblCardValueActiveUsers.Size = new System.Drawing.Size(87, 40);
             this.lblCardValueActiveUsers.TabIndex = 2;
             this.lblCardValueActiveUsers.Text = "NULL";
             // 
@@ -473,7 +481,7 @@
             this.lblActiveUsers.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(101)))), ((int)(((byte)(116)))));
             this.lblActiveUsers.Location = new System.Drawing.Point(30, 24);
             this.lblActiveUsers.Name = "lblActiveUsers";
-            this.lblActiveUsers.Size = new System.Drawing.Size(103, 21);
+            this.lblActiveUsers.Size = new System.Drawing.Size(129, 28);
             this.lblActiveUsers.TabIndex = 1;
             this.lblActiveUsers.Text = "Active Users";
             // 
@@ -531,7 +539,7 @@
             this.lblDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(84)))), ((int)(((byte)(101)))));
             this.lblDate.Location = new System.Drawing.Point(731, 26);
             this.lblDate.Name = "lblDate";
-            this.lblDate.Size = new System.Drawing.Size(68, 20);
+            this.lblDate.Size = new System.Drawing.Size(86, 25);
             this.lblDate.TabIndex = 2;
             this.lblDate.Text = "NullDate";
             this.lblDate.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -621,6 +629,7 @@
             this.txtSearchUser.IconLeft = global::Cynapse.Properties.Resources.search_icon;
             this.txtSearchUser.IconLeftOffset = new System.Drawing.Point(10, 0);
             this.txtSearchUser.Location = new System.Drawing.Point(24, 20);
+            this.txtSearchUser.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtSearchUser.Name = "txtSearchUser";
             this.txtSearchUser.PlaceholderForeColor = System.Drawing.SystemColors.GrayText;
             this.txtSearchUser.PlaceholderText = "Search by employee name, ID, or email";
@@ -695,7 +704,7 @@
             this.lblBreadcrumb.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(130)))));
             this.lblBreadcrumb.Location = new System.Drawing.Point(22, 44);
             this.lblBreadcrumb.Name = "lblBreadcrumb";
-            this.lblBreadcrumb.Size = new System.Drawing.Size(287, 15);
+            this.lblBreadcrumb.Size = new System.Drawing.Size(357, 20);
             this.lblBreadcrumb.TabIndex = 1;
             this.lblBreadcrumb.Text = "Manage staff accounts, roles, and access permissions";
             // 
@@ -706,7 +715,7 @@
             this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
             this.lblPageTitle.Location = new System.Drawing.Point(22, 14);
             this.lblPageTitle.Name = "lblPageTitle";
-            this.lblPageTitle.Size = new System.Drawing.Size(189, 30);
+            this.lblPageTitle.Size = new System.Drawing.Size(242, 37);
             this.lblPageTitle.TabIndex = 0;
             this.lblPageTitle.Text = "User Management";
             // 
@@ -943,9 +952,9 @@
             this.lblAppSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(198)))), ((int)(((byte)(211)))));
             this.lblAppSubtitle.Location = new System.Drawing.Point(72, 51);
             this.lblAppSubtitle.Name = "lblAppSubtitle";
-            this.lblAppSubtitle.Size = new System.Drawing.Size(126, 15);
+            this.lblAppSubtitle.Size = new System.Drawing.Size(124, 20);
             this.lblAppSubtitle.TabIndex = 2;
-            this.lblAppSubtitle.Text = "Pharmacy System V1.0";
+            this.lblAppSubtitle.Text = "Pharmacy System";
             // 
             // lblAppName
             // 
@@ -955,13 +964,14 @@
             this.lblAppName.ForeColor = System.Drawing.Color.White;
             this.lblAppName.Location = new System.Drawing.Point(72, 24);
             this.lblAppName.Name = "lblAppName";
-            this.lblAppName.Size = new System.Drawing.Size(84, 25);
+            this.lblAppName.Size = new System.Drawing.Size(105, 32);
             this.lblAppName.TabIndex = 1;
             this.lblAppName.Text = "Cynapse";
             // 
             // picLogo
             // 
             this.picLogo.BackColor = System.Drawing.Color.Transparent;
+            this.picLogo.Image = ((System.Drawing.Image)(resources.GetObject("picLogo.Image")));
             this.picLogo.ImageRotate = 0F;
             this.picLogo.Location = new System.Drawing.Point(24, 26);
             this.picLogo.Name = "picLogo";

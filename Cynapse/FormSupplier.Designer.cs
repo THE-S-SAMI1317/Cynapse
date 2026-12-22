@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormSupplier));
             this.pnlTitleBar = new Guna.UI2.WinForms.Guna2Panel();
             this.btnTitleClose = new Guna.UI2.WinForms.Guna2ControlBox();
             this.btnTitleMax = new Guna.UI2.WinForms.Guna2ControlBox();
@@ -55,6 +56,19 @@
             this.pnlTodaySales = new Guna.UI2.WinForms.Guna2Panel();
             this.lblDate = new System.Windows.Forms.Label();
             this.pnlDashboardContentAdn = new System.Windows.Forms.Panel();
+            this.pnlControl = new Guna.UI2.WinForms.Guna2Panel();
+            this.btnRefresh = new Guna.UI2.WinForms.Guna2Button();
+            this.btnAddUser = new Guna.UI2.WinForms.Guna2Button();
+            this.txtSearchUser = new Guna.UI2.WinForms.Guna2TextBox();
+            this.pnl = new Guna.UI2.WinForms.Guna2Panel();
+            this.lblTotalUserGrid = new System.Windows.Forms.Label();
+            this.lblGridHeadingPnl = new System.Windows.Forms.Label();
+            this.dgvUser = new System.Windows.Forms.DataGridView();
+            this.UserId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.UserName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Role = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Phone = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.IsActive = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlActiveIndicator = new Guna.UI2.WinForms.Guna2Panel();
             this.pnlDivider2 = new Guna.UI2.WinForms.Guna2Panel();
             this.btnLogout = new Guna.UI2.WinForms.Guna2Button();
@@ -75,19 +89,6 @@
             this.lblAppName = new System.Windows.Forms.Label();
             this.picLogo = new Guna.UI2.WinForms.Guna2PictureBox();
             this.pnlStatusBarAdn = new Guna.UI2.WinForms.Guna2Panel();
-            this.pnlControl = new Guna.UI2.WinForms.Guna2Panel();
-            this.btnRefresh = new Guna.UI2.WinForms.Guna2Button();
-            this.btnAddUser = new Guna.UI2.WinForms.Guna2Button();
-            this.txtSearchUser = new Guna.UI2.WinForms.Guna2TextBox();
-            this.pnl = new Guna.UI2.WinForms.Guna2Panel();
-            this.lblTotalUserGrid = new System.Windows.Forms.Label();
-            this.lblGridHeadingPnl = new System.Windows.Forms.Label();
-            this.dgvUser = new System.Windows.Forms.DataGridView();
-            this.UserId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.UserName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Role = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Phone = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.IsActive = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlTitleBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAppIcon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picCardIcon)).BeginInit();
@@ -98,14 +99,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox1)).BeginInit();
             this.pnlTodaySales.SuspendLayout();
             this.pnlDashboardContentAdn.SuspendLayout();
+            this.pnlControl.SuspendLayout();
+            this.pnl.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvUser)).BeginInit();
             this.pnlMainWorkspaceAdn.SuspendLayout();
             this.pnlHeaderAdn.SuspendLayout();
             this.pnlSidebarAdn.SuspendLayout();
             this.pnlLogo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
-            this.pnlControl.SuspendLayout();
-            this.pnl.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvUser)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlTitleBar
@@ -137,6 +138,7 @@
             this.btnTitleClose.Size = new System.Drawing.Size(36, 29);
             this.btnTitleClose.TabIndex = 4;
             this.btnTitleClose.TabStop = false;
+            this.btnTitleClose.Click += new System.EventHandler(this.btnTitleClose_Click);
             // 
             // btnTitleMax
             // 
@@ -172,13 +174,14 @@
             this.lblAppTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
             this.lblAppTitle.Location = new System.Drawing.Point(36, 7);
             this.lblAppTitle.Name = "lblAppTitle";
-            this.lblAppTitle.Size = new System.Drawing.Size(83, 15);
+            this.lblAppTitle.Size = new System.Drawing.Size(66, 20);
             this.lblAppTitle.TabIndex = 1;
-            this.lblAppTitle.Text = "Cynapse - v1.0";
+            this.lblAppTitle.Text = "Cynapse";
             // 
             // picAppIcon
             // 
             this.picAppIcon.BackColor = System.Drawing.Color.Transparent;
+            this.picAppIcon.Image = ((System.Drawing.Image)(resources.GetObject("picAppIcon.Image")));
             this.picAppIcon.Location = new System.Drawing.Point(10, 7);
             this.picAppIcon.Name = "picAppIcon";
             this.picAppIcon.Size = new System.Drawing.Size(20, 20);
@@ -204,7 +207,7 @@
             this.lblUserStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(130)))));
             this.lblUserStatus.Location = new System.Drawing.Point(1050, 39);
             this.lblUserStatus.Name = "lblUserStatus";
-            this.lblUserStatus.Size = new System.Drawing.Size(40, 13);
+            this.lblUserStatus.Size = new System.Drawing.Size(46, 19);
             this.lblUserStatus.TabIndex = 5;
             this.lblUserStatus.Text = "online";
             // 
@@ -215,7 +218,7 @@
             this.lblUserName.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUserName.Location = new System.Drawing.Point(1050, 17);
             this.lblUserName.Name = "lblUserName";
-            this.lblUserName.Size = new System.Drawing.Size(41, 17);
+            this.lblUserName.Size = new System.Drawing.Size(53, 23);
             this.lblUserName.TabIndex = 4;
             this.lblUserName.Text = "label1";
             // 
@@ -264,7 +267,7 @@
             this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
             this.label3.Location = new System.Drawing.Point(18, 48);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(77, 31);
+            this.label3.Size = new System.Drawing.Size(96, 40);
             this.label3.TabIndex = 2;
             this.label3.Text = "label2";
             // 
@@ -275,7 +278,7 @@
             this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(101)))), ((int)(((byte)(116)))));
             this.label4.Location = new System.Drawing.Point(48, 16);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(37, 15);
+            this.label4.Size = new System.Drawing.Size(48, 20);
             this.label4.TabIndex = 1;
             this.label4.Text = "label1";
             // 
@@ -305,7 +308,7 @@
             this.lblCardValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
             this.lblCardValue.Location = new System.Drawing.Point(18, 48);
             this.lblCardValue.Name = "lblCardValue";
-            this.lblCardValue.Size = new System.Drawing.Size(77, 31);
+            this.lblCardValue.Size = new System.Drawing.Size(96, 40);
             this.lblCardValue.TabIndex = 2;
             this.lblCardValue.Text = "label2";
             // 
@@ -316,7 +319,7 @@
             this.lblCardTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(101)))), ((int)(((byte)(116)))));
             this.lblCardTitle.Location = new System.Drawing.Point(48, 16);
             this.lblCardTitle.Name = "lblCardTitle";
-            this.lblCardTitle.Size = new System.Drawing.Size(37, 15);
+            this.lblCardTitle.Size = new System.Drawing.Size(48, 20);
             this.lblCardTitle.TabIndex = 1;
             this.lblCardTitle.Text = "label1";
             // 
@@ -369,7 +372,7 @@
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
             this.label1.Location = new System.Drawing.Point(18, 48);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(77, 31);
+            this.label1.Size = new System.Drawing.Size(96, 40);
             this.label1.TabIndex = 2;
             this.label1.Text = "label2";
             // 
@@ -380,7 +383,7 @@
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(101)))), ((int)(((byte)(116)))));
             this.label2.Location = new System.Drawing.Point(48, 16);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(37, 15);
+            this.label2.Size = new System.Drawing.Size(48, 20);
             this.label2.TabIndex = 1;
             this.label2.Text = "label1";
             // 
@@ -419,7 +422,7 @@
             this.lblDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(84)))), ((int)(((byte)(101)))));
             this.lblDate.Location = new System.Drawing.Point(932, 25);
             this.lblDate.Name = "lblDate";
-            this.lblDate.Size = new System.Drawing.Size(38, 15);
+            this.lblDate.Size = new System.Drawing.Size(50, 20);
             this.lblDate.TabIndex = 2;
             this.lblDate.Text = "label1";
             this.lblDate.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -436,330 +439,6 @@
             this.pnlDashboardContentAdn.Name = "pnlDashboardContentAdn";
             this.pnlDashboardContentAdn.Size = new System.Drawing.Size(1126, 612);
             this.pnlDashboardContentAdn.TabIndex = 1;
-            // 
-            // pnlActiveIndicator
-            // 
-            this.pnlActiveIndicator.BorderRadius = 2;
-            this.pnlActiveIndicator.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(183)))), ((int)(((byte)(174)))));
-            this.pnlActiveIndicator.Location = new System.Drawing.Point(0, 370);
-            this.pnlActiveIndicator.Name = "pnlActiveIndicator";
-            this.pnlActiveIndicator.Size = new System.Drawing.Size(5, 44);
-            this.pnlActiveIndicator.TabIndex = 10;
-            // 
-            // pnlDivider2
-            // 
-            this.pnlDivider2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.pnlDivider2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(65)))), ((int)(((byte)(84)))));
-            this.pnlDivider2.Location = new System.Drawing.Point(20, 624);
-            this.pnlDivider2.Name = "pnlDivider2";
-            this.pnlDivider2.Size = new System.Drawing.Size(210, 1);
-            this.pnlDivider2.TabIndex = 9;
-            // 
-            // btnLogout
-            // 
-            this.btnLogout.AccessibleName = "";
-            this.btnLogout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLogout.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnLogout.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnLogout.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnLogout.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnLogout.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnLogout.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLogout.ForeColor = System.Drawing.Color.White;
-            this.btnLogout.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnLogout.Image = global::Cynapse.Properties.Resources.logout_icon;
-            this.btnLogout.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnLogout.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnLogout.Location = new System.Drawing.Point(10, 630);
-            this.btnLogout.Name = "btnLogout";
-            this.btnLogout.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnLogout.Size = new System.Drawing.Size(230, 44);
-            this.btnLogout.TabIndex = 8;
-            this.btnLogout.Text = "Logout";
-            this.btnLogout.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnLogout.TextOffset = new System.Drawing.Point(20, 0);
-            // 
-            // pnlMainWorkspaceAdn
-            // 
-            this.pnlMainWorkspaceAdn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(245)))), ((int)(((byte)(248)))));
-            this.pnlMainWorkspaceAdn.Controls.Add(this.pnlDashboardContentAdn);
-            this.pnlMainWorkspaceAdn.Controls.Add(this.pnlHeaderAdn);
-            this.pnlMainWorkspaceAdn.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlMainWorkspaceAdn.Location = new System.Drawing.Point(250, 30);
-            this.pnlMainWorkspaceAdn.Name = "pnlMainWorkspaceAdn";
-            this.pnlMainWorkspaceAdn.Size = new System.Drawing.Size(1126, 688);
-            this.pnlMainWorkspaceAdn.TabIndex = 6;
-            // 
-            // pnlHeaderAdn
-            // 
-            this.pnlHeaderAdn.BackColor = System.Drawing.Color.White;
-            this.pnlHeaderAdn.Controls.Add(this.pnlHeaderDivider);
-            this.pnlHeaderAdn.Controls.Add(this.lblUserStatus);
-            this.pnlHeaderAdn.Controls.Add(this.lblUserName);
-            this.pnlHeaderAdn.Controls.Add(this.picProfile);
-            this.pnlHeaderAdn.Controls.Add(this.lblDate);
-            this.pnlHeaderAdn.Controls.Add(this.lblBreadcrumb);
-            this.pnlHeaderAdn.Controls.Add(this.lblPageTitle);
-            this.pnlHeaderAdn.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlHeaderAdn.Location = new System.Drawing.Point(0, 0);
-            this.pnlHeaderAdn.Name = "pnlHeaderAdn";
-            this.pnlHeaderAdn.Size = new System.Drawing.Size(1126, 76);
-            this.pnlHeaderAdn.TabIndex = 0;
-            // 
-            // lblBreadcrumb
-            // 
-            this.lblBreadcrumb.AutoSize = true;
-            this.lblBreadcrumb.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBreadcrumb.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(130)))));
-            this.lblBreadcrumb.Location = new System.Drawing.Point(22, 44);
-            this.lblBreadcrumb.Name = "lblBreadcrumb";
-            this.lblBreadcrumb.Size = new System.Drawing.Size(125, 15);
-            this.lblBreadcrumb.TabIndex = 1;
-            this.lblBreadcrumb.Text = "Overview / Operations";
-            // 
-            // lblPageTitle
-            // 
-            this.lblPageTitle.AutoSize = true;
-            this.lblPageTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
-            this.lblPageTitle.Location = new System.Drawing.Point(22, 14);
-            this.lblPageTitle.Name = "lblPageTitle";
-            this.lblPageTitle.Size = new System.Drawing.Size(91, 30);
-            this.lblPageTitle.TabIndex = 0;
-            this.lblPageTitle.Text = "Supplier";
-            // 
-            // pnlSidebarAdn
-            // 
-            this.pnlSidebarAdn.Controls.Add(this.pnlActiveIndicator);
-            this.pnlSidebarAdn.Controls.Add(this.pnlDivider2);
-            this.pnlSidebarAdn.Controls.Add(this.btnLogout);
-            this.pnlSidebarAdn.Controls.Add(this.btnSuppliers);
-            this.pnlSidebarAdn.Controls.Add(this.btnSalesHistory);
-            this.pnlSidebarAdn.Controls.Add(this.btnPurchases);
-            this.pnlSidebarAdn.Controls.Add(this.btnInventory);
-            this.pnlSidebarAdn.Controls.Add(this.btnUserManagement);
-            this.pnlSidebarAdn.Controls.Add(this.btnDashboard);
-            this.pnlSidebarAdn.Controls.Add(this.pnlLogoDivider);
-            this.pnlSidebarAdn.Controls.Add(this.pnlLogo);
-            this.pnlSidebarAdn.Dock = System.Windows.Forms.DockStyle.Left;
-            this.pnlSidebarAdn.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.pnlSidebarAdn.Location = new System.Drawing.Point(0, 30);
-            this.pnlSidebarAdn.Name = "pnlSidebarAdn";
-            this.pnlSidebarAdn.Size = new System.Drawing.Size(250, 688);
-            this.pnlSidebarAdn.TabIndex = 4;
-            // 
-            // btnSuppliers
-            // 
-            this.btnSuppliers.AccessibleName = "";
-            this.btnSuppliers.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSuppliers.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnSuppliers.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnSuppliers.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnSuppliers.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnSuppliers.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnSuppliers.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSuppliers.ForeColor = System.Drawing.Color.White;
-            this.btnSuppliers.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnSuppliers.Image = global::Cynapse.Properties.Resources.local_shipping_icon;
-            this.btnSuppliers.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnSuppliers.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnSuppliers.Location = new System.Drawing.Point(10, 370);
-            this.btnSuppliers.Name = "btnSuppliers";
-            this.btnSuppliers.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnSuppliers.Size = new System.Drawing.Size(230, 44);
-            this.btnSuppliers.TabIndex = 7;
-            this.btnSuppliers.Text = "Suppliers";
-            this.btnSuppliers.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnSuppliers.TextOffset = new System.Drawing.Point(20, 0);
-            // 
-            // btnSalesHistory
-            // 
-            this.btnSalesHistory.AccessibleName = "";
-            this.btnSalesHistory.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSalesHistory.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnSalesHistory.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnSalesHistory.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnSalesHistory.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnSalesHistory.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnSalesHistory.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSalesHistory.ForeColor = System.Drawing.Color.White;
-            this.btnSalesHistory.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnSalesHistory.Image = global::Cynapse.Properties.Resources.history_icon;
-            this.btnSalesHistory.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnSalesHistory.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnSalesHistory.Location = new System.Drawing.Point(10, 320);
-            this.btnSalesHistory.Name = "btnSalesHistory";
-            this.btnSalesHistory.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnSalesHistory.Size = new System.Drawing.Size(230, 44);
-            this.btnSalesHistory.TabIndex = 6;
-            this.btnSalesHistory.Text = "Sales History";
-            this.btnSalesHistory.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnSalesHistory.TextOffset = new System.Drawing.Point(20, 0);
-            // 
-            // btnPurchases
-            // 
-            this.btnPurchases.AccessibleName = "";
-            this.btnPurchases.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnPurchases.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnPurchases.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnPurchases.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnPurchases.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnPurchases.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnPurchases.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPurchases.ForeColor = System.Drawing.Color.White;
-            this.btnPurchases.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnPurchases.Image = global::Cynapse.Properties.Resources.shopping_icon;
-            this.btnPurchases.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnPurchases.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnPurchases.Location = new System.Drawing.Point(10, 270);
-            this.btnPurchases.Name = "btnPurchases";
-            this.btnPurchases.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnPurchases.Size = new System.Drawing.Size(230, 44);
-            this.btnPurchases.TabIndex = 5;
-            this.btnPurchases.Text = "Purchases";
-            this.btnPurchases.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnPurchases.TextOffset = new System.Drawing.Point(20, 0);
-            // 
-            // btnInventory
-            // 
-            this.btnInventory.AccessibleName = "";
-            this.btnInventory.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnInventory.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnInventory.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnInventory.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnInventory.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnInventory.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnInventory.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnInventory.ForeColor = System.Drawing.Color.White;
-            this.btnInventory.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnInventory.Image = global::Cynapse.Properties.Resources.inventory_2_icon;
-            this.btnInventory.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnInventory.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnInventory.Location = new System.Drawing.Point(10, 220);
-            this.btnInventory.Name = "btnInventory";
-            this.btnInventory.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnInventory.Size = new System.Drawing.Size(230, 44);
-            this.btnInventory.TabIndex = 4;
-            this.btnInventory.Text = "Inventory";
-            this.btnInventory.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnInventory.TextOffset = new System.Drawing.Point(20, 0);
-            // 
-            // btnUserManagement
-            // 
-            this.btnUserManagement.AccessibleName = "";
-            this.btnUserManagement.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnUserManagement.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnUserManagement.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnUserManagement.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnUserManagement.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnUserManagement.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnUserManagement.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnUserManagement.ForeColor = System.Drawing.Color.White;
-            this.btnUserManagement.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnUserManagement.Image = global::Cynapse.Properties.Resources.manage_accounts_icon;
-            this.btnUserManagement.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnUserManagement.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnUserManagement.Location = new System.Drawing.Point(10, 170);
-            this.btnUserManagement.Name = "btnUserManagement";
-            this.btnUserManagement.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnUserManagement.Size = new System.Drawing.Size(230, 44);
-            this.btnUserManagement.TabIndex = 3;
-            this.btnUserManagement.Text = "User Management";
-            this.btnUserManagement.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnUserManagement.TextOffset = new System.Drawing.Point(20, 0);
-            // 
-            // btnDashboard
-            // 
-            this.btnDashboard.AccessibleName = "";
-            this.btnDashboard.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnDashboard.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnDashboard.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnDashboard.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnDashboard.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnDashboard.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnDashboard.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDashboard.ForeColor = System.Drawing.Color.White;
-            this.btnDashboard.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnDashboard.Image = global::Cynapse.Properties.Resources.dashboard_icon;
-            this.btnDashboard.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnDashboard.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnDashboard.Location = new System.Drawing.Point(10, 120);
-            this.btnDashboard.Name = "btnDashboard";
-            this.btnDashboard.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnDashboard.Size = new System.Drawing.Size(230, 44);
-            this.btnDashboard.TabIndex = 2;
-            this.btnDashboard.Text = "Dashboard";
-            this.btnDashboard.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnDashboard.TextOffset = new System.Drawing.Point(20, 0);
-            // 
-            // pnlLogoDivider
-            // 
-            this.pnlLogoDivider.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.pnlLogoDivider.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(65)))), ((int)(((byte)(84)))));
-            this.pnlLogoDivider.Location = new System.Drawing.Point(20, 99);
-            this.pnlLogoDivider.Name = "pnlLogoDivider";
-            this.pnlLogoDivider.Size = new System.Drawing.Size(210, 1);
-            this.pnlLogoDivider.TabIndex = 1;
-            // 
-            // pnlLogo
-            // 
-            this.pnlLogo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.pnlLogo.BackColor = System.Drawing.SystemColors.ControlDarkDark;
-            this.pnlLogo.Controls.Add(this.lblAppSubtitle);
-            this.pnlLogo.Controls.Add(this.lblAppName);
-            this.pnlLogo.Controls.Add(this.picLogo);
-            this.pnlLogo.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.pnlLogo.Location = new System.Drawing.Point(0, 0);
-            this.pnlLogo.Name = "pnlLogo";
-            this.pnlLogo.Size = new System.Drawing.Size(250, 100);
-            this.pnlLogo.TabIndex = 0;
-            // 
-            // lblAppSubtitle
-            // 
-            this.lblAppSubtitle.AutoSize = true;
-            this.lblAppSubtitle.BackColor = System.Drawing.Color.Transparent;
-            this.lblAppSubtitle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblAppSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(198)))), ((int)(((byte)(211)))));
-            this.lblAppSubtitle.Location = new System.Drawing.Point(72, 51);
-            this.lblAppSubtitle.Name = "lblAppSubtitle";
-            this.lblAppSubtitle.Size = new System.Drawing.Size(126, 15);
-            this.lblAppSubtitle.TabIndex = 2;
-            this.lblAppSubtitle.Text = "Pharmacy System V1.0";
-            // 
-            // lblAppName
-            // 
-            this.lblAppName.AutoSize = true;
-            this.lblAppName.BackColor = System.Drawing.Color.Transparent;
-            this.lblAppName.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblAppName.ForeColor = System.Drawing.Color.White;
-            this.lblAppName.Location = new System.Drawing.Point(72, 24);
-            this.lblAppName.Name = "lblAppName";
-            this.lblAppName.Size = new System.Drawing.Size(84, 25);
-            this.lblAppName.TabIndex = 1;
-            this.lblAppName.Text = "Cynapse";
-            // 
-            // picLogo
-            // 
-            this.picLogo.BackColor = System.Drawing.Color.Transparent;
-            this.picLogo.ImageRotate = 0F;
-            this.picLogo.Location = new System.Drawing.Point(24, 26);
-            this.picLogo.Name = "picLogo";
-            this.picLogo.Size = new System.Drawing.Size(38, 38);
-            this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picLogo.TabIndex = 0;
-            this.picLogo.TabStop = false;
-            // 
-            // pnlStatusBarAdn
-            // 
-            this.pnlStatusBarAdn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(249)))));
-            this.pnlStatusBarAdn.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlStatusBarAdn.Location = new System.Drawing.Point(0, 718);
-            this.pnlStatusBarAdn.Name = "pnlStatusBarAdn";
-            this.pnlStatusBarAdn.Size = new System.Drawing.Size(1376, 28);
-            this.pnlStatusBarAdn.TabIndex = 5;
             // 
             // pnlControl
             // 
@@ -833,6 +512,7 @@
             this.txtSearchUser.IconLeft = global::Cynapse.Properties.Resources.search_icon;
             this.txtSearchUser.IconLeftOffset = new System.Drawing.Point(10, 0);
             this.txtSearchUser.Location = new System.Drawing.Point(24, 20);
+            this.txtSearchUser.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtSearchUser.Name = "txtSearchUser";
             this.txtSearchUser.PlaceholderForeColor = System.Drawing.SystemColors.GrayText;
             this.txtSearchUser.PlaceholderText = "Search by employee name, ID, or email";
@@ -865,7 +545,7 @@
             this.lblTotalUserGrid.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(130)))));
             this.lblTotalUserGrid.Location = new System.Drawing.Point(975, 24);
             this.lblTotalUserGrid.Name = "lblTotalUserGrid";
-            this.lblTotalUserGrid.Size = new System.Drawing.Size(78, 15);
+            this.lblTotalUserGrid.Size = new System.Drawing.Size(101, 20);
             this.lblTotalUserGrid.TabIndex = 2;
             this.lblTotalUserGrid.Text = "12 Total Users";
             // 
@@ -877,7 +557,7 @@
             this.lblGridHeadingPnl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
             this.lblGridHeadingPnl.Location = new System.Drawing.Point(14, 18);
             this.lblGridHeadingPnl.Name = "lblGridHeadingPnl";
-            this.lblGridHeadingPnl.Size = new System.Drawing.Size(116, 21);
+            this.lblGridHeadingPnl.Size = new System.Drawing.Size(142, 28);
             this.lblGridHeadingPnl.TabIndex = 1;
             this.lblGridHeadingPnl.Text = "User Directory";
             // 
@@ -905,6 +585,7 @@
             this.dgvUser.Name = "dgvUser";
             this.dgvUser.ReadOnly = true;
             this.dgvUser.RowHeadersVisible = false;
+            this.dgvUser.RowHeadersWidth = 51;
             this.dgvUser.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvUser.Size = new System.Drawing.Size(1050, 250);
             this.dgvUser.TabIndex = 0;
@@ -914,6 +595,7 @@
             this.UserId.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.UserId.DataPropertyName = "UserId";
             this.UserId.HeaderText = "User Id";
+            this.UserId.MinimumWidth = 6;
             this.UserId.Name = "UserId";
             this.UserId.ReadOnly = true;
             // 
@@ -922,6 +604,7 @@
             this.UserName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.UserName.DataPropertyName = "UserName";
             this.UserName.HeaderText = "Name";
+            this.UserName.MinimumWidth = 6;
             this.UserName.Name = "UserName";
             this.UserName.ReadOnly = true;
             // 
@@ -930,6 +613,7 @@
             this.Role.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.Role.DataPropertyName = "Role";
             this.Role.HeaderText = "Role";
+            this.Role.MinimumWidth = 6;
             this.Role.Name = "Role";
             this.Role.ReadOnly = true;
             // 
@@ -938,6 +622,7 @@
             this.Phone.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.Phone.DataPropertyName = "Phone";
             this.Phone.HeaderText = "Phone no.";
+            this.Phone.MinimumWidth = 6;
             this.Phone.Name = "Phone";
             this.Phone.ReadOnly = true;
             // 
@@ -946,8 +631,340 @@
             this.IsActive.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.IsActive.DataPropertyName = "IsActive";
             this.IsActive.HeaderText = "Status";
+            this.IsActive.MinimumWidth = 6;
             this.IsActive.Name = "IsActive";
             this.IsActive.ReadOnly = true;
+            // 
+            // pnlActiveIndicator
+            // 
+            this.pnlActiveIndicator.BorderRadius = 2;
+            this.pnlActiveIndicator.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(183)))), ((int)(((byte)(174)))));
+            this.pnlActiveIndicator.Location = new System.Drawing.Point(0, 370);
+            this.pnlActiveIndicator.Name = "pnlActiveIndicator";
+            this.pnlActiveIndicator.Size = new System.Drawing.Size(5, 44);
+            this.pnlActiveIndicator.TabIndex = 10;
+            // 
+            // pnlDivider2
+            // 
+            this.pnlDivider2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.pnlDivider2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(65)))), ((int)(((byte)(84)))));
+            this.pnlDivider2.Location = new System.Drawing.Point(20, 624);
+            this.pnlDivider2.Name = "pnlDivider2";
+            this.pnlDivider2.Size = new System.Drawing.Size(210, 1);
+            this.pnlDivider2.TabIndex = 9;
+            // 
+            // btnLogout
+            // 
+            this.btnLogout.AccessibleName = "";
+            this.btnLogout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLogout.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnLogout.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnLogout.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnLogout.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnLogout.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
+            this.btnLogout.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLogout.ForeColor = System.Drawing.Color.White;
+            this.btnLogout.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnLogout.Image = global::Cynapse.Properties.Resources.logout_icon;
+            this.btnLogout.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnLogout.ImageOffset = new System.Drawing.Point(14, 0);
+            this.btnLogout.Location = new System.Drawing.Point(10, 630);
+            this.btnLogout.Name = "btnLogout";
+            this.btnLogout.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnLogout.Size = new System.Drawing.Size(230, 44);
+            this.btnLogout.TabIndex = 8;
+            this.btnLogout.Text = "Logout";
+            this.btnLogout.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnLogout.TextOffset = new System.Drawing.Point(20, 0);
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
+            // 
+            // pnlMainWorkspaceAdn
+            // 
+            this.pnlMainWorkspaceAdn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(245)))), ((int)(((byte)(248)))));
+            this.pnlMainWorkspaceAdn.Controls.Add(this.pnlDashboardContentAdn);
+            this.pnlMainWorkspaceAdn.Controls.Add(this.pnlHeaderAdn);
+            this.pnlMainWorkspaceAdn.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlMainWorkspaceAdn.Location = new System.Drawing.Point(250, 30);
+            this.pnlMainWorkspaceAdn.Name = "pnlMainWorkspaceAdn";
+            this.pnlMainWorkspaceAdn.Size = new System.Drawing.Size(1126, 688);
+            this.pnlMainWorkspaceAdn.TabIndex = 6;
+            // 
+            // pnlHeaderAdn
+            // 
+            this.pnlHeaderAdn.BackColor = System.Drawing.Color.White;
+            this.pnlHeaderAdn.Controls.Add(this.pnlHeaderDivider);
+            this.pnlHeaderAdn.Controls.Add(this.lblUserStatus);
+            this.pnlHeaderAdn.Controls.Add(this.lblUserName);
+            this.pnlHeaderAdn.Controls.Add(this.picProfile);
+            this.pnlHeaderAdn.Controls.Add(this.lblDate);
+            this.pnlHeaderAdn.Controls.Add(this.lblBreadcrumb);
+            this.pnlHeaderAdn.Controls.Add(this.lblPageTitle);
+            this.pnlHeaderAdn.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlHeaderAdn.Location = new System.Drawing.Point(0, 0);
+            this.pnlHeaderAdn.Name = "pnlHeaderAdn";
+            this.pnlHeaderAdn.Size = new System.Drawing.Size(1126, 76);
+            this.pnlHeaderAdn.TabIndex = 0;
+            // 
+            // lblBreadcrumb
+            // 
+            this.lblBreadcrumb.AutoSize = true;
+            this.lblBreadcrumb.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBreadcrumb.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(130)))));
+            this.lblBreadcrumb.Location = new System.Drawing.Point(22, 44);
+            this.lblBreadcrumb.Name = "lblBreadcrumb";
+            this.lblBreadcrumb.Size = new System.Drawing.Size(157, 20);
+            this.lblBreadcrumb.TabIndex = 1;
+            this.lblBreadcrumb.Text = "Overview / Operations";
+            // 
+            // lblPageTitle
+            // 
+            this.lblPageTitle.AutoSize = true;
+            this.lblPageTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
+            this.lblPageTitle.Location = new System.Drawing.Point(22, 14);
+            this.lblPageTitle.Name = "lblPageTitle";
+            this.lblPageTitle.Size = new System.Drawing.Size(118, 37);
+            this.lblPageTitle.TabIndex = 0;
+            this.lblPageTitle.Text = "Supplier";
+            // 
+            // pnlSidebarAdn
+            // 
+            this.pnlSidebarAdn.Controls.Add(this.pnlActiveIndicator);
+            this.pnlSidebarAdn.Controls.Add(this.pnlDivider2);
+            this.pnlSidebarAdn.Controls.Add(this.btnLogout);
+            this.pnlSidebarAdn.Controls.Add(this.btnSuppliers);
+            this.pnlSidebarAdn.Controls.Add(this.btnSalesHistory);
+            this.pnlSidebarAdn.Controls.Add(this.btnPurchases);
+            this.pnlSidebarAdn.Controls.Add(this.btnInventory);
+            this.pnlSidebarAdn.Controls.Add(this.btnUserManagement);
+            this.pnlSidebarAdn.Controls.Add(this.btnDashboard);
+            this.pnlSidebarAdn.Controls.Add(this.pnlLogoDivider);
+            this.pnlSidebarAdn.Controls.Add(this.pnlLogo);
+            this.pnlSidebarAdn.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlSidebarAdn.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
+            this.pnlSidebarAdn.Location = new System.Drawing.Point(0, 30);
+            this.pnlSidebarAdn.Name = "pnlSidebarAdn";
+            this.pnlSidebarAdn.Size = new System.Drawing.Size(250, 688);
+            this.pnlSidebarAdn.TabIndex = 4;
+            // 
+            // btnSuppliers
+            // 
+            this.btnSuppliers.AccessibleName = "";
+            this.btnSuppliers.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSuppliers.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnSuppliers.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnSuppliers.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnSuppliers.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnSuppliers.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
+            this.btnSuppliers.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSuppliers.ForeColor = System.Drawing.Color.White;
+            this.btnSuppliers.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnSuppliers.Image = global::Cynapse.Properties.Resources.local_shipping_icon;
+            this.btnSuppliers.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnSuppliers.ImageOffset = new System.Drawing.Point(14, 0);
+            this.btnSuppliers.Location = new System.Drawing.Point(10, 370);
+            this.btnSuppliers.Name = "btnSuppliers";
+            this.btnSuppliers.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnSuppliers.Size = new System.Drawing.Size(230, 44);
+            this.btnSuppliers.TabIndex = 7;
+            this.btnSuppliers.Text = "Suppliers";
+            this.btnSuppliers.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnSuppliers.TextOffset = new System.Drawing.Point(20, 0);
+            // 
+            // btnSalesHistory
+            // 
+            this.btnSalesHistory.AccessibleName = "";
+            this.btnSalesHistory.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSalesHistory.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnSalesHistory.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnSalesHistory.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnSalesHistory.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnSalesHistory.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
+            this.btnSalesHistory.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSalesHistory.ForeColor = System.Drawing.Color.White;
+            this.btnSalesHistory.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnSalesHistory.Image = global::Cynapse.Properties.Resources.history_icon;
+            this.btnSalesHistory.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnSalesHistory.ImageOffset = new System.Drawing.Point(14, 0);
+            this.btnSalesHistory.Location = new System.Drawing.Point(10, 320);
+            this.btnSalesHistory.Name = "btnSalesHistory";
+            this.btnSalesHistory.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnSalesHistory.Size = new System.Drawing.Size(230, 44);
+            this.btnSalesHistory.TabIndex = 6;
+            this.btnSalesHistory.Text = "Sales History";
+            this.btnSalesHistory.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnSalesHistory.TextOffset = new System.Drawing.Point(20, 0);
+            this.btnSalesHistory.Click += new System.EventHandler(this.btnSalesHistory_Click);
+            // 
+            // btnPurchases
+            // 
+            this.btnPurchases.AccessibleName = "";
+            this.btnPurchases.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnPurchases.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnPurchases.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnPurchases.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnPurchases.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnPurchases.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
+            this.btnPurchases.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPurchases.ForeColor = System.Drawing.Color.White;
+            this.btnPurchases.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnPurchases.Image = global::Cynapse.Properties.Resources.shopping_icon;
+            this.btnPurchases.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnPurchases.ImageOffset = new System.Drawing.Point(14, 0);
+            this.btnPurchases.Location = new System.Drawing.Point(10, 270);
+            this.btnPurchases.Name = "btnPurchases";
+            this.btnPurchases.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnPurchases.Size = new System.Drawing.Size(230, 44);
+            this.btnPurchases.TabIndex = 5;
+            this.btnPurchases.Text = "Purchases";
+            this.btnPurchases.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnPurchases.TextOffset = new System.Drawing.Point(20, 0);
+            this.btnPurchases.Click += new System.EventHandler(this.btnPurchases_Click);
+            // 
+            // btnInventory
+            // 
+            this.btnInventory.AccessibleName = "";
+            this.btnInventory.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnInventory.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnInventory.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnInventory.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnInventory.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnInventory.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
+            this.btnInventory.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnInventory.ForeColor = System.Drawing.Color.White;
+            this.btnInventory.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnInventory.Image = global::Cynapse.Properties.Resources.inventory_2_icon;
+            this.btnInventory.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnInventory.ImageOffset = new System.Drawing.Point(14, 0);
+            this.btnInventory.Location = new System.Drawing.Point(10, 220);
+            this.btnInventory.Name = "btnInventory";
+            this.btnInventory.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnInventory.Size = new System.Drawing.Size(230, 44);
+            this.btnInventory.TabIndex = 4;
+            this.btnInventory.Text = "Inventory";
+            this.btnInventory.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnInventory.TextOffset = new System.Drawing.Point(20, 0);
+            this.btnInventory.Click += new System.EventHandler(this.btnInventory_Click);
+            // 
+            // btnUserManagement
+            // 
+            this.btnUserManagement.AccessibleName = "";
+            this.btnUserManagement.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnUserManagement.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnUserManagement.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnUserManagement.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnUserManagement.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnUserManagement.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
+            this.btnUserManagement.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnUserManagement.ForeColor = System.Drawing.Color.White;
+            this.btnUserManagement.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnUserManagement.Image = global::Cynapse.Properties.Resources.manage_accounts_icon;
+            this.btnUserManagement.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnUserManagement.ImageOffset = new System.Drawing.Point(14, 0);
+            this.btnUserManagement.Location = new System.Drawing.Point(10, 170);
+            this.btnUserManagement.Name = "btnUserManagement";
+            this.btnUserManagement.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnUserManagement.Size = new System.Drawing.Size(230, 44);
+            this.btnUserManagement.TabIndex = 3;
+            this.btnUserManagement.Text = "User Management";
+            this.btnUserManagement.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnUserManagement.TextOffset = new System.Drawing.Point(20, 0);
+            this.btnUserManagement.Click += new System.EventHandler(this.btnUserManagement_Click);
+            // 
+            // btnDashboard
+            // 
+            this.btnDashboard.AccessibleName = "";
+            this.btnDashboard.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnDashboard.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnDashboard.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnDashboard.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnDashboard.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnDashboard.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
+            this.btnDashboard.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDashboard.ForeColor = System.Drawing.Color.White;
+            this.btnDashboard.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnDashboard.Image = global::Cynapse.Properties.Resources.dashboard_icon;
+            this.btnDashboard.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnDashboard.ImageOffset = new System.Drawing.Point(14, 0);
+            this.btnDashboard.Location = new System.Drawing.Point(10, 120);
+            this.btnDashboard.Name = "btnDashboard";
+            this.btnDashboard.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnDashboard.Size = new System.Drawing.Size(230, 44);
+            this.btnDashboard.TabIndex = 2;
+            this.btnDashboard.Text = "Dashboard";
+            this.btnDashboard.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnDashboard.TextOffset = new System.Drawing.Point(20, 0);
+            this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
+            // 
+            // pnlLogoDivider
+            // 
+            this.pnlLogoDivider.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlLogoDivider.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(65)))), ((int)(((byte)(84)))));
+            this.pnlLogoDivider.Location = new System.Drawing.Point(20, 99);
+            this.pnlLogoDivider.Name = "pnlLogoDivider";
+            this.pnlLogoDivider.Size = new System.Drawing.Size(210, 1);
+            this.pnlLogoDivider.TabIndex = 1;
+            // 
+            // pnlLogo
+            // 
+            this.pnlLogo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlLogo.BackColor = System.Drawing.SystemColors.ControlDarkDark;
+            this.pnlLogo.Controls.Add(this.lblAppSubtitle);
+            this.pnlLogo.Controls.Add(this.lblAppName);
+            this.pnlLogo.Controls.Add(this.picLogo);
+            this.pnlLogo.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
+            this.pnlLogo.Location = new System.Drawing.Point(0, 0);
+            this.pnlLogo.Name = "pnlLogo";
+            this.pnlLogo.Size = new System.Drawing.Size(250, 100);
+            this.pnlLogo.TabIndex = 0;
+            // 
+            // lblAppSubtitle
+            // 
+            this.lblAppSubtitle.AutoSize = true;
+            this.lblAppSubtitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblAppSubtitle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAppSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(198)))), ((int)(((byte)(211)))));
+            this.lblAppSubtitle.Location = new System.Drawing.Point(72, 51);
+            this.lblAppSubtitle.Name = "lblAppSubtitle";
+            this.lblAppSubtitle.Size = new System.Drawing.Size(124, 20);
+            this.lblAppSubtitle.TabIndex = 2;
+            this.lblAppSubtitle.Text = "Pharmacy System";
+            // 
+            // lblAppName
+            // 
+            this.lblAppName.AutoSize = true;
+            this.lblAppName.BackColor = System.Drawing.Color.Transparent;
+            this.lblAppName.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAppName.ForeColor = System.Drawing.Color.White;
+            this.lblAppName.Location = new System.Drawing.Point(72, 24);
+            this.lblAppName.Name = "lblAppName";
+            this.lblAppName.Size = new System.Drawing.Size(105, 32);
+            this.lblAppName.TabIndex = 1;
+            this.lblAppName.Text = "Cynapse";
+            // 
+            // picLogo
+            // 
+            this.picLogo.BackColor = System.Drawing.Color.Transparent;
+            this.picLogo.Image = ((System.Drawing.Image)(resources.GetObject("picLogo.Image")));
+            this.picLogo.ImageRotate = 0F;
+            this.picLogo.Location = new System.Drawing.Point(24, 26);
+            this.picLogo.Name = "picLogo";
+            this.picLogo.Size = new System.Drawing.Size(38, 38);
+            this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picLogo.TabIndex = 0;
+            this.picLogo.TabStop = false;
+            // 
+            // pnlStatusBarAdn
+            // 
+            this.pnlStatusBarAdn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(249)))));
+            this.pnlStatusBarAdn.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlStatusBarAdn.Location = new System.Drawing.Point(0, 718);
+            this.pnlStatusBarAdn.Name = "pnlStatusBarAdn";
+            this.pnlStatusBarAdn.Size = new System.Drawing.Size(1376, 28);
+            this.pnlStatusBarAdn.TabIndex = 5;
             // 
             // FormSupplier
             // 
@@ -977,6 +994,10 @@
             this.pnlTodaySales.ResumeLayout(false);
             this.pnlTodaySales.PerformLayout();
             this.pnlDashboardContentAdn.ResumeLayout(false);
+            this.pnlControl.ResumeLayout(false);
+            this.pnl.ResumeLayout(false);
+            this.pnl.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvUser)).EndInit();
             this.pnlMainWorkspaceAdn.ResumeLayout(false);
             this.pnlHeaderAdn.ResumeLayout(false);
             this.pnlHeaderAdn.PerformLayout();
@@ -984,10 +1005,6 @@
             this.pnlLogo.ResumeLayout(false);
             this.pnlLogo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
-            this.pnlControl.ResumeLayout(false);
-            this.pnl.ResumeLayout(false);
-            this.pnl.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvUser)).EndInit();
             this.ResumeLayout(false);
 
         }

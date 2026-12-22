@@ -116,15 +116,6 @@ namespace Cynapse
             {
                 MessageBox.Show("Database connection failed.\n" + ex.Message, "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-            MessageBox.Show("Signed in as '" + username + "'", "Cynapse", MessageBoxButtons.OK, MessageBoxIcon.Information);
-/*
-            this.Hide();
-            pos posForm = new pos();
-            posForm.Show();*/
-
-
-
         }
     }
 }

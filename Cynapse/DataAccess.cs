@@ -42,7 +42,7 @@ namespace Cynapse
 
         public DataAccess()
         {
-            this.Sqlcon = new SqlConnection (@"Data Source=DESKTOP-MP7PK8Q\SQLEXPKURO;Initial Catalog=CynapseDB;Persist Security Info=True;User ID=sa;Password=Server141;Encrypt=True;TrustServerCertificate=True");
+            this.Sqlcon = new SqlConnection (@"Data Source=SAMI-TUF\SAMISSERVER;Initial Catalog=CynapseDB;Integrated Security=True");
             Sqlcon.Open();
         }
 

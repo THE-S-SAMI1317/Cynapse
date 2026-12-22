@@ -65,7 +65,7 @@ namespace Cynapse
         {
             FormDashboard dashboard = new FormDashboard();
             dashboard.Show();
-            this.Hide();
+            this.Close();
         }
 
         private void btnInventory_Click(object sender, EventArgs e)

@@ -56,7 +56,7 @@ namespace Cynapse
             dgvCart.Rows.Clear();
             txtAmountReceived.Clear();
             _invoiceSeq = _invoiceSeq + 1;
-            lblCartTitle.Text = "Current Transaction Cart (Invoice: #INV-2026-" + _invoiceSeq + ")";
+            lblCartTitle.Text = "Cart (Invoice: #INV-2026-" + _invoiceSeq + ")";
             txtSearchMedicine.Focus();
         }
 
@@ -144,6 +144,53 @@ namespace Cynapse
             // Step 6: put cursor back in search box
             // Note: invoice number is NOT changed, because sale is not completed yet
             txtSearchMedicine.Focus();
+        }
+
+        private void btnNavDashboard_Click(object sender, EventArgs e)
+        {
+            FormDashboard dashboard = new FormDashboard();
+            dashboard.Show();
+            this.Close();
+        }
+
+        private void btnNavInventory_Click(object sender, EventArgs e)
+        {
+            FormInventory inventory = new FormInventory();
+            inventory.Show();
+            this.Close();
+        }
+
+        private void btnNavPurchases_Click(object sender, EventArgs e)
+        {
+            FormPurchase purchase = new FormPurchase();
+            purchase.Show();
+            this.Close();
+        }
+
+        private void btnReturnLogin_Click(object sender, EventArgs e)
+        {
+            Login login = new Login();
+            login.Show();
+            this.Close();
+        }
+
+        private void btnTitleClose_Click(object sender, EventArgs e)
+        {
+            Login login = new Login();
+            login.Show();
+            this.Close();
+        }
+
+        private void btnNavQuickAdd_Click(object sender, EventArgs e)
+        {
+            txtSearchMedicine.Focus();
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            Login login = new Login();
+            login.Show();
+            this.Close();
         }
     }
 }

@@ -60,6 +60,12 @@
     </Compile>
     <Compile Include="DataAccess.cs" />
     <Compile Include="DateCls.cs" />
+    <Compile Include="AddInputForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddInputForm.Designer.cs">
+      <DependentUpon>AddInputForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormInventory.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -104,6 +110,9 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="AddInputForm.resx">
+      <DependentUpon>AddInputForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Dashboard.resx">
       <DependentUpon>Dashboard.cs</DependentUpon>
     </EmbeddedResource>
