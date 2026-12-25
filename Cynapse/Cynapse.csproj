@@ -58,6 +58,12 @@
     <Compile Include="Dashboard.Designer.cs">
       <DependentUpon>Dashboard.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormDashboardEmployee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormDashboardEmployee.Designer.cs">
+      <DependentUpon>FormDashboardEmployee.cs</DependentUpon>
+    </Compile>
     <Compile Include="DataAccess.cs" />
     <Compile Include="DateCls.cs" />
     <Compile Include="AddInputForm.cs">
@@ -115,6 +121,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Dashboard.resx">
       <DependentUpon>Dashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormDashboardEmployee.resx">
+      <DependentUpon>FormDashboardEmployee.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormInventory.resx">
       <DependentUpon>FormInventory.cs</DependentUpon>

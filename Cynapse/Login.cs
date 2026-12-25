@@ -9,6 +9,11 @@ namespace Cynapse
     {
         bool passwordVisible = false;
 
+      
+        public static string LoggedInUserId = "";  
+        public static string LoggedInUserName = ""; 
+        public static string LoggedInUserRole = ""; 
+
         public Login()
         {
             InitializeComponent();
@@ -48,6 +53,39 @@ namespace Cynapse
             }
         }
 
+
+        public static void OpenDashboard(Form currentForm)
+        {
+            if (string.Equals(LoggedInUserRole, "Employee", StringComparison.OrdinalIgnoreCase))
+            {
+                FormDashboardEmployee empDashboard = new FormDashboardEmployee();
+                empDashboard.Show();
+            }
+            else
+            {
+                FormDashboard dashboard = new FormDashboard();
+                dashboard.Show();
+            }
+
+            currentForm.Close();
+        }
+        public static void LogoutToLogin(Form currentForm)
+        {
+            Form existingLogin = Application.OpenForms["Login"];
+            if (existingLogin != null)
+            {
+                existingLogin.Show();
+            }
+            else
+            {
+                Login login = new Login();
+                login.Show();
+            }
+
+            currentForm.Close();
+        }
+
+
         private void btnLogin_Click(object sender, EventArgs e)
         {
             string username = txtUsername.Text.Trim();
@@ -67,54 +105,67 @@ namespace Cynapse
                 return;
             }
 
+            DataAccess da = new DataAccess();
+            DataTable dt = da.ExecutQueryTable(
+                "SELECT UserId, Name, Role, Password, IsActive FROM UserTbl WHERE LOWER(UserId) = @LoginName OR LOWER(Name) = @LoginName",
+                new SqlParameter("@LoginName", username.ToLower()));
+
+            bool validUser = false;
+            bool inactiveMatch = false;
+
+            for (int i = 0; i < dt.Rows.Count; i++)
+            {
+                string dbPassword = dt.Rows[i]["Password"].ToString();
+                bool isActive = Convert.ToBoolean(dt.Rows[i]["IsActive"]);
+
+                if (password == dbPassword)
+                {
+                    if (isActive)
+                    {
+                        LoggedInUserId = dt.Rows[i]["UserId"].ToString();
+                        LoggedInUserName = dt.Rows[i]["Name"].ToString();
+                        LoggedInUserRole = dt.Rows[i]["Role"].ToString();
+                        validUser = true;
+                        break;
+                    }
+                    else
+                    {
+                        inactiveMatch = true;
+                    }
+                }
+            }
+
 
             // Connect to database and check username + password
             // Table: UserTbl   Columns: 0 = UserId, 1 = Name, 3 = Password, 5 = IsActive
-            try
+            if (validUser)
             {
-                SqlConnection sqlcon = new SqlConnection(@"Data Source=SAMI-TUF\SAMISSERVER;Initial Catalog=CynapseDB;Integrated Security=True");
-                sqlcon.Open();
+                MessageBox.Show("Welcome, " + LoggedInUserName + "!", "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtPassword.Clear();
+                this.Hide();
 
-                SqlCommand sqlcom = new SqlCommand("SELECT * FROM UserTbl", sqlcon);
-                SqlDataAdapter sda = new SqlDataAdapter(sqlcom);
-                DataSet ds = new DataSet();
-                sda.Fill(ds);
-                sqlcon.Close();
-
-                bool validUser = false;
-                string loginName = username.ToLower();
-
-                for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
+                if (string.Equals(LoggedInUserRole, "Employee", StringComparison.OrdinalIgnoreCase))
                 {
-                    string dbUserId = ds.Tables[0].Rows[i][0].ToString().ToLower();
-                    string dbUserName = ds.Tables[0].Rows[i][1].ToString().ToLower();
-                    string dbPassword = ds.Tables[0].Rows[i][3].ToString();
-                    string dbIsActive = ds.Tables[0].Rows[i][5].ToString();
-
-                    if ((loginName == dbUserId || loginName == dbUserName) && password == dbPassword && dbIsActive == "True")
-                    {
-                        validUser = true;
-                    }
-                }
-
-                if (validUser == true)
-                {
-                    MessageBox.Show("Valid User", "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                    this.Hide();
-                    pos posForm = new pos();
-                    posForm.Show();
+                    FormDashboardEmployee empDashboard = new FormDashboardEmployee();
+                    empDashboard.Show();
                 }
                 else
                 {
-                    MessageBox.Show("Invalid User", "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    txtPassword.Clear();
-                    txtUsername.Focus();
+                    FormDashboard dashboard = new FormDashboard();
+                    dashboard.Show();
                 }
             }
-            catch (Exception ex)
+            else if (inactiveMatch)
             {
-                MessageBox.Show("Database connection failed.\n" + ex.Message, "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Your account is currently inactive. Please contact an administrator.", "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPassword.Clear();
+                txtUsername.Focus();
+            }
+            else
+            {
+                MessageBox.Show("Invalid username or password.", "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPassword.Clear();
+                txtUsername.Focus();
             }
         }
     }

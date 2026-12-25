@@ -12,9 +12,12 @@ namespace Cynapse
 {
     public partial class pos : Form
     {
+
+        private DataAccess Da { get; set; }
         public pos()
         {
             InitializeComponent();
+            this.Da = new DataAccess();
         }
 
         // One medicine item added to the cart

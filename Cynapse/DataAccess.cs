@@ -69,6 +69,18 @@ namespace Cynapse
             return Ds.Tables[0];
         }
 
+        // Same method as above, but this one also takes one value for the SQL query.
+        // Example: the value of @LoginName is passed safely through here.
+        public DataTable ExecutQueryTable(string sql, SqlParameter parameter) // FIXED: CS1501 at Login.cs line 104 - no method took 2 values (sql + parameter), so this new method was added
+        {
+            this.Sqlcom = new SqlCommand(sql, this.Sqlcon);
+            this.Sqlcom.Parameters.Add(parameter);
+            this.Sda = new SqlDataAdapter(this.Sqlcom);
+            this.Ds = new DataSet();
+            this.Sda.Fill(this.Ds);
+            return Ds.Tables[0];
+        }
+
         public int ExecuteDmlQuery(string sql)
         {
             this.Sqlcom = new SqlCommand(sql, this.Sqlcon);
