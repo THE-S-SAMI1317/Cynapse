@@ -1,4 +1,4 @@
-﻿namespace Cynapse
+namespace Cynapse
 {
     partial class pos
     {
@@ -1653,6 +1653,7 @@
             this.btnQuick100.Click += new System.EventHandler(this.btnQuick100_Click);
             this.btnQuick500.Click += new System.EventHandler(this.btnQuick500_Click);
             this.btnQuickClear.Click += new System.EventHandler(this.btnQuickClear_Click);
+            this.btnCartDiscount.Click += new System.EventHandler(this.btnCartDiscount_Click);
             this.txtAmountReceived.TextChanged += new System.EventHandler(this.txtAmountReceived_TextChanged);
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();

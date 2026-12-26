@@ -406,6 +406,37 @@ namespace Cynapse
             txtAmountReceived.Clear();
         }
 
+        // Discount button: ask user for discount amount and update totals
+        private void btnCartDiscount_Click(object sender, EventArgs e)
+        {
+            // Step 1: check cart is not empty
+            if (_cart.Count == 0)
+            {
+                FormDialog.ShowMessage("Add at least one medicine to the cart first.", "Discount", "Warning");
+                return;
+            }
+
+            // Step 2: ask the user to enter a discount amount
+            string input = FormDialog.ShowInput("Enter discount amount (৳):", "Apply Discount");
+            if (input == "")
+            {
+                return;
+            }
+
+            // Step 3: convert text to decimal and check it is valid
+            decimal discount = 0;
+            bool ok = decimal.TryParse(input, out discount);
+            if (ok == false || discount < 0)
+            {
+                FormDialog.ShowMessage("Please enter a valid discount amount.", "Discount", "Warning");
+                return;
+            }
+
+            // Step 4: save the discount and update all totals
+            _orderDiscount = discount;
+            UpdateTotals();
+        }
+
         // Amount received box: update change due whenever text changes
         private void txtAmountReceived_TextChanged(object sender, EventArgs e)
         {

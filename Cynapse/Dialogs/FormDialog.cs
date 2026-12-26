@@ -59,6 +59,27 @@ namespace Cynapse
             return result;
         }
 
+        // Show an input box using FormDialog and return what the user typed
+        public static string ShowInput(string message, string title)
+        {
+            FormDialog dialog = new FormDialog(message, title, "Info", true);
+            dialog.lblMessage.Height = 40;
+            dialog.txtInput.Visible = true;
+            dialog.btnYes.Text = "Apply";
+            dialog.btnNo.Text = "Cancel";
+            dialog.txtInput.Focus();
+
+            DialogResult result = dialog.ShowDialog();
+            string text = "";
+            if (result == DialogResult.Yes)
+            {
+                text = dialog.txtInput.Text.Trim();
+            }
+
+            dialog.Dispose();
+            return text;
+        }
+
         private void btnOk_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.OK;

@@ -18,6 +18,7 @@ namespace Cynapse
         private void InitializeComponent()
         {
             this.pnlCard = new Guna.UI2.WinForms.Guna2Panel();
+            this.txtInput = new Guna.UI2.WinForms.Guna2TextBox();
             this.btnNo = new Guna.UI2.WinForms.Guna2Button();
             this.btnYes = new Guna.UI2.WinForms.Guna2Button();
             this.btnOk = new Guna.UI2.WinForms.Guna2Button();
@@ -31,6 +32,7 @@ namespace Cynapse
             // 
             this.pnlCard.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(224)))), ((int)(((byte)(231)))));
             this.pnlCard.BorderThickness = 1;
+            this.pnlCard.Controls.Add(this.txtInput);
             this.pnlCard.Controls.Add(this.btnNo);
             this.pnlCard.Controls.Add(this.btnYes);
             this.pnlCard.Controls.Add(this.btnOk);
@@ -73,6 +75,18 @@ namespace Cynapse
             this.lblMessage.Size = new System.Drawing.Size(392, 95);
             this.lblMessage.TabIndex = 2;
             this.lblMessage.Text = "Message goes here.";
+            // 
+            // txtInput
+            // 
+            this.txtInput.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(224)))), ((int)(((byte)(231)))));
+            this.txtInput.BorderRadius = 8;
+            this.txtInput.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtInput.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.txtInput.Location = new System.Drawing.Point(24, 110);
+            this.txtInput.Name = "txtInput";
+            this.txtInput.Size = new System.Drawing.Size(392, 38);
+            this.txtInput.TabIndex = 6;
+            this.txtInput.Visible = false;
             // 
             // btnOk
             // 
@@ -144,5 +158,6 @@ namespace Cynapse
         private Guna.UI2.WinForms.Guna2Button btnOk;
         private Guna.UI2.WinForms.Guna2Button btnYes;
         private Guna.UI2.WinForms.Guna2Button btnNo;
+        private Guna.UI2.WinForms.Guna2TextBox txtInput;
     }
 }
