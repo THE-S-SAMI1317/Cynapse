@@ -52,11 +52,53 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CRUDForms\FormAddMed.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CRUDForms\FormAddMed.Designer.cs">
+      <DependentUpon>FormAddMed.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CRUDForms\FormAddPurchase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CRUDForms\FormAddPurchase.Designer.cs">
+      <DependentUpon>FormAddPurchase.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CRUDForms\FormAddSupplier.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CRUDForms\FormAddSupplier.Designer.cs">
+      <DependentUpon>FormAddSupplier.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CRUDForms\FormEditMed.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CRUDForms\FormEditMed.Designer.cs">
+      <DependentUpon>FormEditMed.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CRUDForms\FormEditSupplier.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CRUDForms\FormEditSupplier.Designer.cs">
+      <DependentUpon>FormEditSupplier.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CRUDForms\FormEditUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CRUDForms\FormEditUser.Designer.cs">
+      <DependentUpon>FormEditUser.cs</DependentUpon>
+    </Compile>
     <Compile Include="Dashboard.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dashboard.Designer.cs">
       <DependentUpon>Dashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CRUDForms\FormAddUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CRUDForms\FormAddUser.Designer.cs">
+      <DependentUpon>FormAddUser.cs</DependentUpon>
     </Compile>
     <Compile Include="FormDashboardEmployee.cs">
       <SubType>Form</SubType>
@@ -125,8 +167,23 @@
     <EmbeddedResource Include="AddInputForm.resx">
       <DependentUpon>AddInputForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="CRUDForms\FormAddSupplier.resx">
+      <DependentUpon>FormAddSupplier.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CRUDForms\FormEditSupplier.resx">
+      <DependentUpon>FormEditSupplier.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CRUDForms\FormEditUser.resx">
+      <DependentUpon>FormEditUser.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Dashboard.resx">
       <DependentUpon>Dashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CRUDForms\FormAddUser.resx">
+      <DependentUpon>FormAddUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\FormDialog.resx">
+      <DependentUpon>FormDialog.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormDashboardEmployee.resx">
       <DependentUpon>FormDashboardEmployee.cs</DependentUpon>

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Cynapse.CRUDForms;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -59,6 +60,7 @@ namespace Cynapse
             this.GetActiveUsers();
             this.GetInactiveUsers();
             lblDate.Text = DateCls.GetSystemDate();
+            this.dgvUser.ClearSelection();
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
@@ -108,6 +110,89 @@ namespace Cynapse
             Login login = new Login();
             login.Show();
             this.Close();
+        }
+
+        private void btnAddUser_Click(object sender, EventArgs e)
+        {
+            FormAddUser addUser = new FormAddUser();
+            addUser.ShowDialog();
+        }
+
+        private void btnEditUser_Click(object sender, EventArgs e)
+        {
+          
+            if (this.dgvUser.SelectedRows.Count < 1)
+            {
+                FormDialog.ShowMessage("Please select a user first to edit.", "Cynapse", "Warning");
+                return;
+            }
+
+            var row = this.dgvUser.SelectedRows[0];
+
+            FormEditUser editUser = new FormEditUser();
+            editUser.LoadUser(
+                row.Cells["UserId"].Value.ToString(),
+                row.Cells["UserName"].Value.ToString(),
+                row.Cells["Role"].Value.ToString(),
+                row.Cells["Phone"].Value.ToString(),
+                Convert.ToBoolean(row.Cells["IsActive"].Value));
+
+            editUser.ShowDialog();
+
+      
+            this.PopulateGridView();
+            this.GetTotalUsers();
+            this.GetActiveUsers();
+            this.GetInactiveUsers();
+        }
+
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            this.PopulateGridView();
+            this.dgvUser.ClearSelection();
+        }
+
+        private void btnDeleteUser_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (this.dgvUser.SelectedRows.Count < 1)
+                {
+                    FormDialog.ShowMessage("Please select a user first to remove.", "Cynapse", "Warning");
+                    return;
+                }
+
+                var row = this.dgvUser.SelectedRows[0];
+                var id = row.Cells["UserId"].Value.ToString();
+                var name = row.Cells["UserName"].Value.ToString();
+
+                DialogResult result = FormDialog.ShowConfirm($"Are you sure to remove {name}?", "Warning");
+                if (result == DialogResult.No)
+                    return;
+
+                var sql = "delete from UserTbl where UserId = '" + id + "';";
+                int count = this.Da.ExecuteDmlQuery(sql);
+
+                if (count == 1)
+                    FormDialog.ShowMessage(name.ToUpper() + " has been removed from list", "Cynapse", "Info");
+                else
+                    FormDialog.ShowMessage("Data hasn't been removed", "Cynapse", "Warning");
+
+                this.PopulateGridView();
+                this.GetTotalUsers();
+                this.GetActiveUsers();
+                this.GetInactiveUsers();
+            }
+            catch (Exception exc)
+            {
+                FormDialog.ShowMessage("An error has occured:\n" + exc.Message, "Cynapse", "Warning");
+            }
+        }
+
+        private void txtSearchUser_TextChanged(object sender, EventArgs e)
+        {
+            var sql = "select * from UserTbl where UserName like '" + this.txtSearchUser.Text + "%';";
+            this.PopulateGridView(sql);
         }
     }
 }

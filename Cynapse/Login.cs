@@ -107,7 +107,7 @@ namespace Cynapse
 
             DataAccess da = new DataAccess();
             DataTable dt = da.ExecutQueryTable(
-                "SELECT UserId, Name, Role, Password, IsActive FROM UserTbl WHERE LOWER(UserId) = @LoginName OR LOWER(Name) = @LoginName",
+                "SELECT UserId, UserName, Role, Password, IsActive FROM UserTbl WHERE LOWER(UserId) = @LoginName OR LOWER(UserName) = @LoginName",
                 new SqlParameter("@LoginName", username.ToLower()));
 
             bool validUser = false;
@@ -123,7 +123,7 @@ namespace Cynapse
                     if (isActive)
                     {
                         LoggedInUserId = dt.Rows[i]["UserId"].ToString();
-                        LoggedInUserName = dt.Rows[i]["Name"].ToString();
+                        LoggedInUserName = dt.Rows[i]["UserName"].ToString();
                         LoggedInUserRole = dt.Rows[i]["Role"].ToString();
                         validUser = true;
                         break;

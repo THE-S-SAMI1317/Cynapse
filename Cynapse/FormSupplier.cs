@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Cynapse.CRUDForms;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -76,6 +77,72 @@ namespace Cynapse
             this.Close();
         }
 
-        
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (this.dgvSupplier.SelectedRows.Count < 1)
+                {
+                    FormDialog.ShowMessage("Please select a supplier first to remove.", "Cynapse", "Warning");
+                    return;
+                }
+
+                var row = this.dgvSupplier.SelectedRows[0];
+                var id = row.Cells["SupplierId"].Value.ToString();
+                var name = row.Cells["SupplierName"].Value.ToString();
+
+                DialogResult result = FormDialog.ShowConfirm($"Are you sure to remove {name}?", "Warning");
+                if (result == DialogResult.No)
+                    return;
+
+                var sql = "delete from SupplierTbl where SupplierId = '" + id + "';";
+                int count = this.Da.ExecuteDmlQuery(sql);
+
+                if (count == 1)
+                    FormDialog.ShowMessage(name.ToUpper() + " has been removed from list", "Cynapse", "Info");
+                else
+                    FormDialog.ShowMessage("Data hasn't been removed", "Cynapse", "Warning");
+
+                this.PopulateGridView();
+            }
+            catch (Exception exc)
+            {
+                FormDialog.ShowMessage("An error has occured:\n" + exc.Message, "Cynapse", "Warning");
+            }
+        }
+
+        private void btnEditSupplier_Click(object sender, EventArgs e)
+        {
+            if (this.dgvSupplier.SelectedRows.Count < 1)
+            {
+                FormDialog.ShowMessage("Please select a supplier first to edit.", "Cynapse", "Warning");
+                return;
+            }
+
+            var row = this.dgvSupplier.SelectedRows[0];
+
+            FormEditSupplier editSupplier = new FormEditSupplier();
+            editSupplier.LoadSupplier(
+                row.Cells["SupplierId"].Value.ToString(),
+                row.Cells["SupplierName"].Value.ToString(),
+                row.Cells["Address"].Value.ToString(),
+                row.Cells["Phone"].Value.ToString());
+
+            editSupplier.ShowDialog();
+            this.PopulateGridView();
+        }
+
+        private void btnAddSupplier_Click(object sender, EventArgs e)
+        {
+            FormAddSupplier addSupplier = new FormAddSupplier();
+            addSupplier.ShowDialog();
+            this.PopulateGridView();
+        }
+
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            this.PopulateGridView();
+            this.dgvSupplier.ClearSelection();
+        }
     }
 }
