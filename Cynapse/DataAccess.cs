@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Configuration; // Reference: needed to read connection string dynamically from App.config
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
@@ -43,9 +42,7 @@ namespace Cynapse
 
         public DataAccess()
         {
-            // Read the connection string dynamically from App.config
-            string connStr = ConfigurationManager.ConnectionStrings["CynapseDB"].ConnectionString;
-            this.Sqlcon = new SqlConnection(connStr);
+            this.Sqlcon = new SqlConnection (@"Data Source=SAMI-TUF\SAMISSERVER;Initial Catalog=CynapseDB;Integrated Security=True");
             Sqlcon.Open();
         }
 
@@ -84,40 +81,9 @@ namespace Cynapse
             return Ds.Tables[0];
         }
 
-        public DataTable ExecutQueryTable(string sql, SqlParameter[] parameters)
-        {
-            this.Sqlcom = new SqlCommand(sql, this.Sqlcon);
-            if (parameters != null)
-            {
-                this.Sqlcom.Parameters.AddRange(parameters);
-            }
-            this.Sda = new SqlDataAdapter(this.Sqlcom);
-            this.Ds = new DataSet();
-            this.Sda.Fill(this.Ds);
-            return Ds.Tables[0];
-        }
-
-        public object ExecuteScalar(string sql)
-        {
-            this.Sqlcom = new SqlCommand(sql, this.Sqlcon);
-            return this.Sqlcom.ExecuteScalar();
-        }
-
         public int ExecuteDmlQuery(string sql)
         {
             this.Sqlcom = new SqlCommand(sql, this.Sqlcon);
-            int w = this.Sqlcom.ExecuteNonQuery();
-            return w;
-        }
-
-        // Same DML method (INSERT / UPDATE / DELETE), but safely passes SQL parameters
-        public int ExecuteDmlQuery(string sql, SqlParameter[] parameters)
-        {
-            this.Sqlcom = new SqlCommand(sql, this.Sqlcon);
-            if (parameters != null)
-            {
-                this.Sqlcom.Parameters.AddRange(parameters);
-            }
             int w = this.Sqlcom.ExecuteNonQuery();
             return w;
         }

@@ -86,8 +86,12 @@ namespace Cynapse
 
             query = query + " ORDER BY m.MedicineName;";
 
-            // Run the query and get the result table
-            DataTable dt = this.Da.ExecutQueryTable(query, parameters.ToArray());
+            // Run the query using DataAccess connection
+            SqlCommand cmd = new SqlCommand(query, this.Da.Sqlcon);
+            cmd.Parameters.AddRange(parameters.ToArray());
+            SqlDataAdapter sda = new SqlDataAdapter(cmd);
+            DataTable dt = new DataTable();
+            sda.Fill(dt);
 
             _medicines.Clear();
             dgvSearchMedicines.Rows.Clear();
@@ -118,8 +122,8 @@ namespace Cynapse
         // Get the next invoice number dynamically from SalesTbl
         private void LoadNextInvoiceNumber()
         {
-            object maxIdObj = this.Da.ExecuteScalar("SELECT ISNULL(MAX(SaleId), 0) + 1 FROM SalesTbl;");
-            _invoiceSeq = Convert.ToInt32(maxIdObj);
+            DataTable dt = this.Da.ExecutQueryTable("SELECT ISNULL(MAX(SaleId), 0) + 1 FROM SalesTbl;");
+            _invoiceSeq = Convert.ToInt32(dt.Rows[0][0]);
             lblCartTitle.Text = "Cart (Invoice: #INV-" + DateTime.Now.Year + "-" + _invoiceSeq.ToString("0000") + ")";
         }
 
@@ -480,12 +484,10 @@ namespace Cynapse
             {
                 CartItem item = _cart[i];
                 string updateSql = "UPDATE MedicineTbl SET StockQuantity = StockQuantity - @Qty WHERE MedicineId = @MedId;";
-                SqlParameter[] updateParams = new SqlParameter[]
-                {
-                    new SqlParameter("@Qty", item.Quantity),
-                    new SqlParameter("@MedId", item.MedicineId)
-                };
-                this.Da.ExecuteDmlQuery(updateSql, updateParams);
+                SqlCommand cmd = new SqlCommand(updateSql, this.Da.Sqlcon);
+                cmd.Parameters.AddWithValue("@Qty", item.Quantity);
+                cmd.Parameters.AddWithValue("@MedId", item.MedicineId);
+                cmd.ExecuteNonQuery();
             }
 
             // Step 6: calculate change amount
