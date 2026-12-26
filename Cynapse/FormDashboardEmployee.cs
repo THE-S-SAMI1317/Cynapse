@@ -8,5 +8,12 @@ namespace Cynapse
         {
             InitializeComponent();
         }
+
+        private void btnPOS_Click(object sender, System.EventArgs e)
+        {
+            pos posform = new pos();
+            posform.Show();
+            this.Close();
+        }
     }
 }

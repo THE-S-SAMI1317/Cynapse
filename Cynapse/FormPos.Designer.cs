@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(pos));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlHeader = new Guna.UI2.WinForms.Guna2Panel();
             this.btnReturnLogin = new Guna.UI2.WinForms.Guna2Button();
             this.btnNotifications = new Guna.UI2.WinForms.Guna2Button();
@@ -47,6 +47,7 @@
             this.lblAppTitle = new System.Windows.Forms.Label();
             this.picAppIcon = new System.Windows.Forms.PictureBox();
             this.pnlSidebar = new Guna.UI2.WinForms.Guna2Panel();
+            this.btnSupplier = new Guna.UI2.WinForms.Guna2Button();
             this.pnlActiveIndicator = new Guna.UI2.WinForms.Guna2Panel();
             this.pnlDivider2 = new Guna.UI2.WinForms.Guna2Panel();
             this.btnLogout = new Guna.UI2.WinForms.Guna2Button();
@@ -98,7 +99,7 @@
             this.pnlChangeDue = new Guna.UI2.WinForms.Guna2Panel();
             this.lblChangeDueValue = new System.Windows.Forms.Label();
             this.lblChangeDueCaption = new System.Windows.Forms.Label();
-            this.btnQuickExact = new Guna.UI2.WinForms.Guna2Button();
+            this.btnQuickClear = new Guna.UI2.WinForms.Guna2Button();
             this.btnQuick500 = new Guna.UI2.WinForms.Guna2Button();
             this.btnQuick100 = new Guna.UI2.WinForms.Guna2Button();
             this.btnQuick50 = new Guna.UI2.WinForms.Guna2Button();
@@ -121,7 +122,6 @@
             this.lblItemsCountLabel = new System.Windows.Forms.Label();
             this.lblCartSummarySub = new System.Windows.Forms.Label();
             this.lblBillingHeader = new System.Windows.Forms.Label();
-            this.btnSupplier = new Guna.UI2.WinForms.Guna2Button();
             this.pnlHeader.SuspendLayout();
             this.pnlTitleBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAppIcon)).BeginInit();
@@ -320,6 +320,31 @@
             this.pnlSidebar.Name = "pnlSidebar";
             this.pnlSidebar.Size = new System.Drawing.Size(250, 716);
             this.pnlSidebar.TabIndex = 7;
+            // 
+            // btnSupplier
+            // 
+            this.btnSupplier.AccessibleName = "";
+            this.btnSupplier.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSupplier.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnSupplier.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnSupplier.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnSupplier.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnSupplier.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
+            this.btnSupplier.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSupplier.ForeColor = System.Drawing.Color.White;
+            this.btnSupplier.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnSupplier.Image = global::Cynapse.Properties.Resources.local_shipping_icon;
+            this.btnSupplier.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnSupplier.ImageOffset = new System.Drawing.Point(14, 0);
+            this.btnSupplier.Location = new System.Drawing.Point(10, 368);
+            this.btnSupplier.Name = "btnSupplier";
+            this.btnSupplier.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
+            this.btnSupplier.Size = new System.Drawing.Size(230, 44);
+            this.btnSupplier.TabIndex = 13;
+            this.btnSupplier.Text = "Suppliers";
+            this.btnSupplier.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnSupplier.TextOffset = new System.Drawing.Point(20, 0);
+            this.btnSupplier.Click += new System.EventHandler(this.btnSupplier_Click);
             // 
             // pnlActiveIndicator
             // 
@@ -593,32 +618,32 @@
             this.dgvSearchMedicines.AllowUserToAddRows = false;
             this.dgvSearchMedicines.AllowUserToDeleteRows = false;
             this.dgvSearchMedicines.AllowUserToResizeRows = false;
-            dataGridViewCellStyle7.BackColor = System.Drawing.Color.White;
-            this.dgvSearchMedicines.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.White;
+            this.dgvSearchMedicines.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvSearchMedicines.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
-            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvSearchMedicines.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvSearchMedicines.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvSearchMedicines.ColumnHeadersHeight = 30;
             this.dgvSearchMedicines.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colSearchMed,
             this.colSearchStock,
             this.colSearchPrice,
             this.colSearchAdd});
-            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle9.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle9.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(249)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvSearchMedicines.DefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(249)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvSearchMedicines.DefaultCellStyle = dataGridViewCellStyle3;
             this.dgvSearchMedicines.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.dgvSearchMedicines.Location = new System.Drawing.Point(14, 134);
             this.dgvSearchMedicines.MultiSelect = false;
@@ -928,19 +953,19 @@
             this.dgvCart.AllowUserToAddRows = false;
             this.dgvCart.AllowUserToDeleteRows = false;
             this.dgvCart.AllowUserToResizeRows = false;
-            dataGridViewCellStyle10.BackColor = System.Drawing.Color.White;
-            this.dgvCart.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.White;
+            this.dgvCart.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvCart.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle11.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvCart.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvCart.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.dgvCart.ColumnHeadersHeight = 30;
             this.dgvCart.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colCartItem,
@@ -951,14 +976,14 @@
             this.colCartDisc,
             this.colCartTotal,
             this.colCartRemove});
-            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle12.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle12.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            dataGridViewCellStyle12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvCart.DefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvCart.DefaultCellStyle = dataGridViewCellStyle6;
             this.dgvCart.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.dgvCart.Location = new System.Drawing.Point(14, 40);
             this.dgvCart.MultiSelect = false;
@@ -1078,7 +1103,7 @@
             this.pnlBillingCard.Controls.Add(this.btnClearOrder);
             this.pnlBillingCard.Controls.Add(this.btnCompleteSale);
             this.pnlBillingCard.Controls.Add(this.pnlChangeDue);
-            this.pnlBillingCard.Controls.Add(this.btnQuickExact);
+            this.pnlBillingCard.Controls.Add(this.btnQuickClear);
             this.pnlBillingCard.Controls.Add(this.btnQuick500);
             this.pnlBillingCard.Controls.Add(this.btnQuick100);
             this.pnlBillingCard.Controls.Add(this.btnQuick50);
@@ -1232,25 +1257,25 @@
             this.lblChangeDueCaption.TabIndex = 0;
             this.lblChangeDueCaption.Text = "Change Due";
             // 
-            // btnQuickExact
+            // btnQuickClear
             // 
-            this.btnQuickExact.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
-            this.btnQuickExact.BorderRadius = 5;
-            this.btnQuickExact.BorderThickness = 1;
-            this.btnQuickExact.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnQuickExact.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnQuickExact.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnQuickExact.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnQuickExact.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnQuickExact.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.btnQuickExact.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
-            this.btnQuickExact.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.btnQuickExact.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(122)))), ((int)(((byte)(111)))));
-            this.btnQuickExact.Location = new System.Drawing.Point(228, 383);
-            this.btnQuickExact.Name = "btnQuickExact";
-            this.btnQuickExact.Size = new System.Drawing.Size(62, 26);
-            this.btnQuickExact.TabIndex = 20;
-            this.btnQuickExact.Text = "Exact";
+            this.btnQuickClear.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
+            this.btnQuickClear.BorderRadius = 5;
+            this.btnQuickClear.BorderThickness = 1;
+            this.btnQuickClear.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnQuickClear.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnQuickClear.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnQuickClear.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnQuickClear.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnQuickClear.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            this.btnQuickClear.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
+            this.btnQuickClear.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.btnQuickClear.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(122)))), ((int)(((byte)(111)))));
+            this.btnQuickClear.Location = new System.Drawing.Point(228, 383);
+            this.btnQuickClear.Name = "btnQuickClear";
+            this.btnQuickClear.Size = new System.Drawing.Size(62, 26);
+            this.btnQuickClear.TabIndex = 20;
+            this.btnQuickClear.Text = "Clear";
             // 
             // btnQuick500
             // 
@@ -1599,31 +1624,6 @@
             this.lblBillingHeader.Text = "BILLING & PAYMENT SUMMARY";
             this.lblBillingHeader.UseMnemonic = false;
             // 
-            // btnSupplier
-            // 
-            this.btnSupplier.AccessibleName = "";
-            this.btnSupplier.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSupplier.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnSupplier.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnSupplier.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnSupplier.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnSupplier.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnSupplier.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSupplier.ForeColor = System.Drawing.Color.White;
-            this.btnSupplier.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnSupplier.Image = global::Cynapse.Properties.Resources.local_shipping_icon;
-            this.btnSupplier.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnSupplier.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnSupplier.Location = new System.Drawing.Point(10, 368);
-            this.btnSupplier.Name = "btnSupplier";
-            this.btnSupplier.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnSupplier.Size = new System.Drawing.Size(230, 44);
-            this.btnSupplier.TabIndex = 13;
-            this.btnSupplier.Text = "Suppliers";
-            this.btnSupplier.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnSupplier.TextOffset = new System.Drawing.Point(20, 0);
-            this.btnSupplier.Click += new System.EventHandler(this.btnSupplier_Click);
-            // 
             // pos
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -1640,6 +1640,20 @@
             this.Name = "pos";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Cynapse POS ";
+            this.Load += new System.EventHandler(this.pos_Load);
+            this.txtSearchMedicine.TextChanged += new System.EventHandler(this.txtSearchMedicine_TextChanged);
+            this.btnCatAll.Click += new System.EventHandler(this.btnCatAll_Click);
+            this.btnCatTablets.Click += new System.EventHandler(this.btnCatTablets_Click);
+            this.btnCatCapsules.Click += new System.EventHandler(this.btnCatCapsules_Click);
+            this.btnCatSyrups.Click += new System.EventHandler(this.btnCatSyrups_Click);
+            this.btnCatInjections.Click += new System.EventHandler(this.btnCatInjections_Click);
+            this.dgvSearchMedicines.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSearchMedicines_CellClick);
+            this.dgvCart.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCart_CellClick);
+            this.btnQuick50.Click += new System.EventHandler(this.btnQuick50_Click);
+            this.btnQuick100.Click += new System.EventHandler(this.btnQuick100_Click);
+            this.btnQuick500.Click += new System.EventHandler(this.btnQuick500_Click);
+            this.btnQuickClear.Click += new System.EventHandler(this.btnQuickClear_Click);
+            this.txtAmountReceived.TextChanged += new System.EventHandler(this.txtAmountReceived_TextChanged);
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
             this.pnlTitleBar.ResumeLayout(false);
@@ -1709,7 +1723,7 @@
         private Guna.UI2.WinForms.Guna2Panel pnlChangeDue;
         private System.Windows.Forms.Label lblChangeDueValue;
         private System.Windows.Forms.Label lblChangeDueCaption;
-        private Guna.UI2.WinForms.Guna2Button btnQuickExact;
+        private Guna.UI2.WinForms.Guna2Button btnQuickClear;
         private Guna.UI2.WinForms.Guna2Button btnQuick500;
         private Guna.UI2.WinForms.Guna2Button btnQuick100;
         private Guna.UI2.WinForms.Guna2Button btnQuick50;

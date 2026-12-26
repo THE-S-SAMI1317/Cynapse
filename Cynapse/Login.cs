@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
@@ -93,14 +93,14 @@ namespace Cynapse
 
             if (username == "")
             {
-                MessageBox.Show("Please enter your username.", "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                FormDialog.ShowMessage("Please enter your username.", "Cynapse Login", "Warning");
                 txtUsername.Focus();
                 return;
             }
 
             if (password == "")
             {
-                MessageBox.Show("Please enter your password.", "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                FormDialog.ShowMessage("Please enter your password.", "Cynapse Login", "Warning");
                 txtPassword.Focus();
                 return;
             }
@@ -140,7 +140,7 @@ namespace Cynapse
             // Table: UserTbl   Columns: 0 = UserId, 1 = Name, 3 = Password, 5 = IsActive
             if (validUser)
             {
-                MessageBox.Show("Welcome, " + LoggedInUserName + "!", "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                FormDialog.ShowMessage("Welcome, " + LoggedInUserName + "!", "Cynapse Login", "Info");
                 txtPassword.Clear();
                 this.Hide();
 
@@ -157,13 +157,13 @@ namespace Cynapse
             }
             else if (inactiveMatch)
             {
-                MessageBox.Show("Your account is currently inactive. Please contact an administrator.", "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                FormDialog.ShowMessage("Your account is currently inactive. Please contact an administrator.", "Cynapse Login", "Warning");
                 txtPassword.Clear();
                 txtUsername.Focus();
             }
             else
             {
-                MessageBox.Show("Invalid username or password.", "Cynapse Login", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                FormDialog.ShowMessage("Invalid username or password.", "Cynapse Login", "Warning");
                 txtPassword.Clear();
                 txtUsername.Focus();
             }

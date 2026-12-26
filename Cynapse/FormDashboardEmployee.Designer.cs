@@ -367,6 +367,7 @@
             this.btnPOS.Text = "POS";
             this.btnPOS.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnPOS.TextOffset = new System.Drawing.Point(20, 0);
+            this.btnPOS.Click += new System.EventHandler(this.btnPOS_Click);
             // 
             // btnDashboard
             // 
@@ -900,7 +901,7 @@
             this.pnlStatusBarAdn.Size = new System.Drawing.Size(1126, 28);
             this.pnlStatusBarAdn.TabIndex = 0;
             // 
-            // FormDashboard
+            // FormDashboardEmployee
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(243)))), ((int)(((byte)(246)))));

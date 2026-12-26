@@ -37,6 +37,7 @@
       <HintPath>..\packages\Guna.UI2.WinForms.2.0.5.1\lib\net48\Guna.UI2.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Design" />
     <Reference Include="System.Management" />
@@ -71,6 +72,12 @@
     </Compile>
     <Compile Include="AddInputForm.Designer.cs">
       <DependentUpon>AddInputForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\FormDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\FormDialog.Designer.cs">
+      <DependentUpon>FormDialog.cs</DependentUpon>
     </Compile>
     <Compile Include="FormInventory.cs">
       <SubType>Form</SubType>
