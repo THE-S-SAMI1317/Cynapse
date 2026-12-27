@@ -65,5 +65,26 @@ namespace Cynapse
             login.Show();
             this.Close();
         }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            this.PopulateGridView();
+            this.dgvInventory.ClearSelection();
+        }
+
+        private void btnAddMed_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnDeleteMed_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

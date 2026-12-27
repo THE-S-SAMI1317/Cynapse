@@ -37,11 +37,11 @@
             this.pnlMainWorkspaceAdn = new System.Windows.Forms.Panel();
             this.pnlDashboardContentAdn = new System.Windows.Forms.Panel();
             this.btnClear = new Guna.UI2.WinForms.Guna2Button();
-            this.btnAddNewMedicine = new Guna.UI2.WinForms.Guna2Button();
-            this.btnAddStock = new Guna.UI2.WinForms.Guna2Button();
+            this.btnDeleteMed = new Guna.UI2.WinForms.Guna2Button();
+            this.btnAddMed = new Guna.UI2.WinForms.Guna2Button();
             this.txtFilterSearch = new Guna.UI2.WinForms.Guna2TextBox();
             this.pnlTransactions = new Guna.UI2.WinForms.Guna2Panel();
-            this.dgvTransactions = new System.Windows.Forms.DataGridView();
+            this.dgvInventory = new System.Windows.Forms.DataGridView();
             this.lblInventoryTitle = new System.Windows.Forms.Label();
             this.pnlLowStock = new Guna.UI2.WinForms.Guna2Panel();
             this.guna2Panel5 = new Guna.UI2.WinForms.Guna2Panel();
@@ -95,11 +95,11 @@
             this.colTotalStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colSellingPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colStockStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colAction = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.btnEdit = new Guna.UI2.WinForms.Guna2Button();
             this.pnlMainWorkspaceAdn.SuspendLayout();
             this.pnlDashboardContentAdn.SuspendLayout();
             this.pnlTransactions.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvTransactions)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvInventory)).BeginInit();
             this.pnlLowStock.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox2)).BeginInit();
             this.pnlTotalProducts.SuspendLayout();
@@ -135,9 +135,10 @@
             // 
             // pnlDashboardContentAdn
             // 
+            this.pnlDashboardContentAdn.Controls.Add(this.btnEdit);
             this.pnlDashboardContentAdn.Controls.Add(this.btnClear);
-            this.pnlDashboardContentAdn.Controls.Add(this.btnAddNewMedicine);
-            this.pnlDashboardContentAdn.Controls.Add(this.btnAddStock);
+            this.pnlDashboardContentAdn.Controls.Add(this.btnDeleteMed);
+            this.pnlDashboardContentAdn.Controls.Add(this.btnAddMed);
             this.pnlDashboardContentAdn.Controls.Add(this.txtFilterSearch);
             this.pnlDashboardContentAdn.Controls.Add(this.pnlTransactions);
             this.pnlDashboardContentAdn.Controls.Add(this.pnlLowStock);
@@ -172,48 +173,51 @@
             this.btnClear.Size = new System.Drawing.Size(80, 36);
             this.btnClear.TabIndex = 24;
             this.btnClear.Text = "Clear";
+            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
             // 
-            // btnAddNewMedicine
+            // btnDeleteMed
             // 
-            this.btnAddNewMedicine.AccessibleName = "";
-            this.btnAddNewMedicine.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnAddNewMedicine.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnAddNewMedicine.BorderRadius = 6;
-            this.btnAddNewMedicine.BorderThickness = 1;
-            this.btnAddNewMedicine.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnAddNewMedicine.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnAddNewMedicine.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnAddNewMedicine.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnAddNewMedicine.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnAddNewMedicine.FillColor = System.Drawing.Color.White;
-            this.btnAddNewMedicine.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAddNewMedicine.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            this.btnAddNewMedicine.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.btnAddNewMedicine.Location = new System.Drawing.Point(1118, 337);
-            this.btnAddNewMedicine.Name = "btnAddNewMedicine";
-            this.btnAddNewMedicine.Size = new System.Drawing.Size(136, 36);
-            this.btnAddNewMedicine.TabIndex = 23;
-            this.btnAddNewMedicine.Text = "Delete";
+            this.btnDeleteMed.AccessibleName = "";
+            this.btnDeleteMed.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnDeleteMed.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.btnDeleteMed.BorderRadius = 6;
+            this.btnDeleteMed.BorderThickness = 1;
+            this.btnDeleteMed.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnDeleteMed.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnDeleteMed.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnDeleteMed.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnDeleteMed.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnDeleteMed.FillColor = System.Drawing.Color.Salmon;
+            this.btnDeleteMed.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDeleteMed.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.btnDeleteMed.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
+            this.btnDeleteMed.Location = new System.Drawing.Point(1190, 337);
+            this.btnDeleteMed.Name = "btnDeleteMed";
+            this.btnDeleteMed.Size = new System.Drawing.Size(88, 36);
+            this.btnDeleteMed.TabIndex = 23;
+            this.btnDeleteMed.Text = "Delete";
+            this.btnDeleteMed.Click += new System.EventHandler(this.btnDeleteMed_Click);
             // 
-            // btnAddStock
+            // btnAddMed
             // 
-            this.btnAddStock.AccessibleName = "";
-            this.btnAddStock.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnAddStock.BorderRadius = 6;
-            this.btnAddStock.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnAddStock.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnAddStock.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnAddStock.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnAddStock.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnAddStock.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(122)))), ((int)(((byte)(111)))));
-            this.btnAddStock.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAddStock.ForeColor = System.Drawing.Color.White;
-            this.btnAddStock.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(145)))), ((int)(((byte)(132)))));
-            this.btnAddStock.Location = new System.Drawing.Point(973, 337);
-            this.btnAddStock.Name = "btnAddStock";
-            this.btnAddStock.Size = new System.Drawing.Size(123, 36);
-            this.btnAddStock.TabIndex = 22;
-            this.btnAddStock.Text = "+ Add";
+            this.btnAddMed.AccessibleName = "";
+            this.btnAddMed.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnAddMed.BorderRadius = 6;
+            this.btnAddMed.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAddMed.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnAddMed.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnAddMed.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnAddMed.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnAddMed.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(122)))), ((int)(((byte)(111)))));
+            this.btnAddMed.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddMed.ForeColor = System.Drawing.Color.White;
+            this.btnAddMed.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(145)))), ((int)(((byte)(132)))));
+            this.btnAddMed.Location = new System.Drawing.Point(962, 337);
+            this.btnAddMed.Name = "btnAddMed";
+            this.btnAddMed.Size = new System.Drawing.Size(91, 36);
+            this.btnAddMed.TabIndex = 22;
+            this.btnAddMed.Text = "+ Add";
+            this.btnAddMed.Click += new System.EventHandler(this.btnAddMed_Click);
             // 
             // txtFilterSearch
             // 
@@ -248,7 +252,7 @@
             this.pnlTransactions.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(230)))), ((int)(((byte)(235)))));
             this.pnlTransactions.BorderRadius = 10;
             this.pnlTransactions.BorderThickness = 1;
-            this.pnlTransactions.Controls.Add(this.dgvTransactions);
+            this.pnlTransactions.Controls.Add(this.dgvInventory);
             this.pnlTransactions.Controls.Add(this.lblInventoryTitle);
             this.pnlTransactions.FillColor = System.Drawing.Color.White;
             this.pnlTransactions.Location = new System.Drawing.Point(278, 380);
@@ -256,17 +260,17 @@
             this.pnlTransactions.Size = new System.Drawing.Size(1086, 308);
             this.pnlTransactions.TabIndex = 14;
             // 
-            // dgvTransactions
+            // dgvInventory
             // 
-            this.dgvTransactions.AllowUserToAddRows = false;
-            this.dgvTransactions.AllowUserToDeleteRows = false;
-            this.dgvTransactions.AllowUserToResizeColumns = false;
-            this.dgvTransactions.AllowUserToResizeRows = false;
-            this.dgvTransactions.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.dgvInventory.AllowUserToAddRows = false;
+            this.dgvInventory.AllowUserToDeleteRows = false;
+            this.dgvInventory.AllowUserToResizeColumns = false;
+            this.dgvInventory.AllowUserToResizeRows = false;
+            this.dgvInventory.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.dgvTransactions.BackgroundColor = System.Drawing.Color.White;
-            this.dgvTransactions.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvInventory.BackgroundColor = System.Drawing.Color.White;
+            this.dgvInventory.BorderStyle = System.Windows.Forms.BorderStyle.None;
             dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
             dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -274,28 +278,27 @@
             dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvTransactions.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
-            this.dgvTransactions.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvTransactions.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dgvInventory.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            this.dgvInventory.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvInventory.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colMedId,
             this.colMedName,
             this.colDosageForm,
             this.colManufacturer,
             this.colTotalStock,
             this.colSellingPrice,
-            this.colStockStatus,
-            this.colAction});
-            this.dgvTransactions.EnableHeadersVisualStyles = false;
-            this.dgvTransactions.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(240)))));
-            this.dgvTransactions.Location = new System.Drawing.Point(18, 44);
-            this.dgvTransactions.MultiSelect = false;
-            this.dgvTransactions.Name = "dgvTransactions";
-            this.dgvTransactions.ReadOnly = true;
-            this.dgvTransactions.RowHeadersVisible = false;
-            this.dgvTransactions.RowHeadersWidth = 51;
-            this.dgvTransactions.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvTransactions.Size = new System.Drawing.Size(1050, 246);
-            this.dgvTransactions.TabIndex = 0;
+            this.colStockStatus});
+            this.dgvInventory.EnableHeadersVisualStyles = false;
+            this.dgvInventory.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(240)))));
+            this.dgvInventory.Location = new System.Drawing.Point(18, 44);
+            this.dgvInventory.MultiSelect = false;
+            this.dgvInventory.Name = "dgvInventory";
+            this.dgvInventory.ReadOnly = true;
+            this.dgvInventory.RowHeadersVisible = false;
+            this.dgvInventory.RowHeadersWidth = 51;
+            this.dgvInventory.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvInventory.Size = new System.Drawing.Size(1050, 246);
+            this.dgvInventory.TabIndex = 0;
             // 
             // lblInventoryTitle
             // 
@@ -1023,15 +1026,23 @@
             this.colStockStatus.ReadOnly = true;
             this.colStockStatus.Width = 85;
             // 
-            // colAction
+            // btnEdit
             // 
-            this.colAction.HeaderText = "Action";
-            this.colAction.MinimumWidth = 6;
-            this.colAction.Name = "colAction";
-            this.colAction.ReadOnly = true;
-            this.colAction.Text = "Manage Batches";
-            this.colAction.UseColumnTextForButtonValue = true;
-            this.colAction.Width = 110;
+            this.btnEdit.Animated = true;
+            this.btnEdit.BackColor = System.Drawing.Color.Transparent;
+            this.btnEdit.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.btnEdit.BorderRadius = 10;
+            this.btnEdit.BorderThickness = 1;
+            this.btnEdit.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnEdit.FillColor = System.Drawing.Color.White;
+            this.btnEdit.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnEdit.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.btnEdit.Location = new System.Drawing.Point(1074, 335);
+            this.btnEdit.Name = "btnEdit";
+            this.btnEdit.Size = new System.Drawing.Size(94, 38);
+            this.btnEdit.TabIndex = 25;
+            this.btnEdit.Text = "Edit";
+            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
             // 
             // FormInventory
             // 
@@ -1050,7 +1061,7 @@
             this.pnlDashboardContentAdn.ResumeLayout(false);
             this.pnlTransactions.ResumeLayout(false);
             this.pnlTransactions.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvTransactions)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvInventory)).EndInit();
             this.pnlLowStock.ResumeLayout(false);
             this.pnlLowStock.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox2)).EndInit();
@@ -1079,10 +1090,10 @@
         private System.Windows.Forms.Panel pnlMainWorkspaceAdn;
         private System.Windows.Forms.Panel pnlDashboardContentAdn;
         private Guna.UI2.WinForms.Guna2Button btnClear;
-        private Guna.UI2.WinForms.Guna2Button btnAddStock;
+        private Guna.UI2.WinForms.Guna2Button btnAddMed;
         private Guna.UI2.WinForms.Guna2TextBox txtFilterSearch;
         private Guna.UI2.WinForms.Guna2Panel pnlTransactions;
-        private System.Windows.Forms.DataGridView dgvTransactions;
+        private System.Windows.Forms.DataGridView dgvInventory;
         private System.Windows.Forms.Label lblInventoryTitle;
         private Guna.UI2.WinForms.Guna2Panel pnlLowStock;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel5;
@@ -1129,7 +1140,7 @@
         private Guna.UI2.WinForms.Guna2ControlBox btnTitleMax;
         private Guna.UI2.WinForms.Guna2ControlBox btnTitleClose;
         private Guna.UI2.WinForms.Guna2Panel pnlTitleBar;
-        private Guna.UI2.WinForms.Guna2Button btnAddNewMedicine;
+        private Guna.UI2.WinForms.Guna2Button btnDeleteMed;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMedId;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMedName;
         private System.Windows.Forms.DataGridViewTextBoxColumn colDosageForm;
@@ -1137,6 +1148,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colTotalStock;
         private System.Windows.Forms.DataGridViewTextBoxColumn colSellingPrice;
         private System.Windows.Forms.DataGridViewTextBoxColumn colStockStatus;
-        private System.Windows.Forms.DataGridViewButtonColumn colAction;
+        private Guna.UI2.WinForms.Guna2Button btnEdit;
     }
 }
