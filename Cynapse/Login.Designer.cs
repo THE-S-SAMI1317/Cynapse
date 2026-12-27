@@ -110,6 +110,8 @@
             this.txtPassword.Size = new System.Drawing.Size(410, 46);
             this.txtPassword.TabIndex = 4;
             this.txtPassword.UseSystemPasswordChar = true;
+            this.txtPassword.IconRightClick += new System.EventHandler(this.txtPassword_IconRightClick);
+            this.txtPassword.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Input_KeyDown);
             // 
             // txtUsername
             // 
@@ -136,6 +138,7 @@
             this.txtUsername.SelectedText = "";
             this.txtUsername.Size = new System.Drawing.Size(410, 46);
             this.txtUsername.TabIndex = 3;
+            this.txtUsername.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Input_KeyDown);
             // 
             // lblLoginSubtitle
             // 
@@ -227,6 +230,7 @@
             this.Name = "Login";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Login-Cynapse";
+            this.Shown += new System.EventHandler(this.Login_Shown);
             this.pnllogincard.ResumeLayout(false);
             this.pnllogincard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DoctorAvater)).EndInit();

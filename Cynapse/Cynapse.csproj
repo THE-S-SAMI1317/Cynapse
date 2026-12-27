@@ -170,6 +170,9 @@
     <EmbeddedResource Include="CRUDForms\FormAddMed.resx">
       <DependentUpon>FormAddMed.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="CRUDForms\FormAddPurchase.resx">
+      <DependentUpon>FormAddPurchase.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="CRUDForms\FormAddSupplier.resx">
       <DependentUpon>FormAddSupplier.cs</DependentUpon>
     </EmbeddedResource>

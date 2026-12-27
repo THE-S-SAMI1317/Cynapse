@@ -28,11 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormInventory));
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlStatusBarAdn = new Guna.UI2.WinForms.Guna2Panel();
             this.pnlMainWorkspaceAdn = new System.Windows.Forms.Panel();
             this.pnlDashboardContentAdn = new System.Windows.Forms.Panel();
@@ -43,13 +43,6 @@
             this.txtFilterSearch = new Guna.UI2.WinForms.Guna2TextBox();
             this.pnlTransactions = new Guna.UI2.WinForms.Guna2Panel();
             this.dgvInventory = new System.Windows.Forms.DataGridView();
-            this.colMedId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colMedName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDosageForm = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colManufacturer = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTotalStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colSellingPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colStockStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblInventoryTitle = new System.Windows.Forms.Label();
             this.pnlLowStock = new Guna.UI2.WinForms.Guna2Panel();
             this.guna2Panel5 = new Guna.UI2.WinForms.Guna2Panel();
@@ -96,6 +89,13 @@
             this.btnTitleMax = new Guna.UI2.WinForms.Guna2ControlBox();
             this.btnTitleClose = new Guna.UI2.WinForms.Guna2ControlBox();
             this.pnlTitleBar = new Guna.UI2.WinForms.Guna2Panel();
+            this.colMedId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMedName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDosageForm = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colManufacturer = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTotalStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSellingPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colStockStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlMainWorkspaceAdn.SuspendLayout();
             this.pnlDashboardContentAdn.SuspendLayout();
             this.pnlTransactions.SuspendLayout();
@@ -289,14 +289,14 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvInventory.BackgroundColor = System.Drawing.Color.White;
             this.dgvInventory.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvInventory.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvInventory.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
             this.dgvInventory.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvInventory.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colMedId,
@@ -317,68 +317,6 @@
             this.dgvInventory.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvInventory.Size = new System.Drawing.Size(1050, 246);
             this.dgvInventory.TabIndex = 0;
-            // 
-            // colMedId
-            // 
-            this.colMedId.HeaderText = "Medicine ID";
-            this.colMedId.MinimumWidth = 6;
-            this.colMedId.Name = "colMedId";
-            this.colMedId.ReadOnly = true;
-            this.colMedId.Width = 80;
-            // 
-            // colMedName
-            // 
-            this.colMedName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.colMedName.HeaderText = "Medicine Name";
-            this.colMedName.MinimumWidth = 6;
-            this.colMedName.Name = "colMedName";
-            this.colMedName.ReadOnly = true;
-            // 
-            // colDosageForm
-            // 
-            this.colDosageForm.HeaderText = "Dosage Form";
-            this.colDosageForm.MinimumWidth = 6;
-            this.colDosageForm.Name = "colDosageForm";
-            this.colDosageForm.ReadOnly = true;
-            this.colDosageForm.Width = 80;
-            // 
-            // colManufacturer
-            // 
-            this.colManufacturer.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.colManufacturer.HeaderText = "Manufacturer";
-            this.colManufacturer.MinimumWidth = 6;
-            this.colManufacturer.Name = "colManufacturer";
-            this.colManufacturer.ReadOnly = true;
-            // 
-            // colTotalStock
-            // 
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colTotalStock.DefaultCellStyle = dataGridViewCellStyle2;
-            this.colTotalStock.HeaderText = "Total Stock";
-            this.colTotalStock.MinimumWidth = 6;
-            this.colTotalStock.Name = "colTotalStock";
-            this.colTotalStock.ReadOnly = true;
-            this.colTotalStock.Width = 65;
-            // 
-            // colSellingPrice
-            // 
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colSellingPrice.DefaultCellStyle = dataGridViewCellStyle3;
-            this.colSellingPrice.HeaderText = "Selling Price";
-            this.colSellingPrice.MinimumWidth = 6;
-            this.colSellingPrice.Name = "colSellingPrice";
-            this.colSellingPrice.ReadOnly = true;
-            this.colSellingPrice.Width = 75;
-            // 
-            // colStockStatus
-            // 
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.colStockStatus.DefaultCellStyle = dataGridViewCellStyle4;
-            this.colStockStatus.HeaderText = "Stock Status";
-            this.colStockStatus.MinimumWidth = 6;
-            this.colStockStatus.Name = "colStockStatus";
-            this.colStockStatus.ReadOnly = true;
-            this.colStockStatus.Width = 85;
             // 
             // lblInventoryTitle
             // 
@@ -649,22 +587,22 @@
             this.lblUserStatus.AutoSize = true;
             this.lblUserStatus.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUserStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(130)))));
-            this.lblUserStatus.Location = new System.Drawing.Point(971, 39);
+            this.lblUserStatus.Location = new System.Drawing.Point(912, 39);
             this.lblUserStatus.Name = "lblUserStatus";
-            this.lblUserStatus.Size = new System.Drawing.Size(166, 19);
+            this.lblUserStatus.Size = new System.Drawing.Size(49, 19);
             this.lblUserStatus.TabIndex = 5;
-            this.lblUserStatus.Text = "Online • Terminal POS-01";
+            this.lblUserStatus.Text = "Online";
             // 
             // lblUserName
             // 
             this.lblUserName.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblUserName.AutoSize = true;
             this.lblUserName.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblUserName.Location = new System.Drawing.Point(956, 17);
+            this.lblUserName.Location = new System.Drawing.Point(909, 17);
             this.lblUserName.Name = "lblUserName";
-            this.lblUserName.Size = new System.Drawing.Size(213, 23);
+            this.lblUserName.Size = new System.Drawing.Size(92, 23);
             this.lblUserName.TabIndex = 4;
-            this.lblUserName.Text = "S. Rahman (Administrator)";
+            this.lblUserName.Text = "S. Rahman";
             // 
             // lblBreadcrumb
             // 
@@ -1044,6 +982,74 @@
             this.pnlTitleBar.Size = new System.Drawing.Size(1376, 30);
             this.pnlTitleBar.TabIndex = 4;
             // 
+            // colMedId
+            // 
+            this.colMedId.DataPropertyName = "MedicineId";
+            this.colMedId.HeaderText = "Medicine ID";
+            this.colMedId.MinimumWidth = 6;
+            this.colMedId.Name = "colMedId";
+            this.colMedId.ReadOnly = true;
+            this.colMedId.Width = 80;
+            // 
+            // colMedName
+            // 
+            this.colMedName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colMedName.DataPropertyName = "MedicineName";
+            this.colMedName.HeaderText = "Medicine Name";
+            this.colMedName.MinimumWidth = 6;
+            this.colMedName.Name = "colMedName";
+            this.colMedName.ReadOnly = true;
+            // 
+            // colDosageForm
+            // 
+            this.colDosageForm.DataPropertyName = "UnitName";
+            this.colDosageForm.HeaderText = "Dosage Form";
+            this.colDosageForm.MinimumWidth = 6;
+            this.colDosageForm.Name = "colDosageForm";
+            this.colDosageForm.ReadOnly = true;
+            this.colDosageForm.Width = 80;
+            // 
+            // colManufacturer
+            // 
+            this.colManufacturer.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colManufacturer.DataPropertyName = "ManufacturerName";
+            this.colManufacturer.HeaderText = "Manufacturer";
+            this.colManufacturer.MinimumWidth = 6;
+            this.colManufacturer.Name = "colManufacturer";
+            this.colManufacturer.ReadOnly = true;
+            // 
+            // colTotalStock
+            // 
+            this.colTotalStock.DataPropertyName = "StockQuantity";
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            this.colTotalStock.DefaultCellStyle = dataGridViewCellStyle10;
+            this.colTotalStock.HeaderText = "Total Stock";
+            this.colTotalStock.MinimumWidth = 6;
+            this.colTotalStock.Name = "colTotalStock";
+            this.colTotalStock.ReadOnly = true;
+            this.colTotalStock.Width = 65;
+            // 
+            // colSellingPrice
+            // 
+            this.colSellingPrice.DataPropertyName = "SellingPrice";
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            this.colSellingPrice.DefaultCellStyle = dataGridViewCellStyle11;
+            this.colSellingPrice.HeaderText = "Selling Price";
+            this.colSellingPrice.MinimumWidth = 6;
+            this.colSellingPrice.Name = "colSellingPrice";
+            this.colSellingPrice.ReadOnly = true;
+            this.colSellingPrice.Width = 75;
+            // 
+            // colStockStatus
+            // 
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.colStockStatus.DefaultCellStyle = dataGridViewCellStyle12;
+            this.colStockStatus.HeaderText = "Stock Status";
+            this.colStockStatus.MinimumWidth = 6;
+            this.colStockStatus.Name = "colStockStatus";
+            this.colStockStatus.ReadOnly = true;
+            this.colStockStatus.Width = 85;
+            // 
             // FormInventory
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -1057,6 +1063,7 @@
             this.Name = "FormInventory";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Cynapse - v1.0";
+            this.Load += new System.EventHandler(this.FormInventory_Load);
             this.pnlMainWorkspaceAdn.ResumeLayout(false);
             this.pnlDashboardContentAdn.ResumeLayout(false);
             this.pnlTransactions.ResumeLayout(false);
@@ -1141,6 +1148,7 @@
         private Guna.UI2.WinForms.Guna2ControlBox btnTitleClose;
         private Guna.UI2.WinForms.Guna2Panel pnlTitleBar;
         private Guna.UI2.WinForms.Guna2Button btnDeleteMed;
+        private Guna.UI2.WinForms.Guna2Button btnEdit;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMedId;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMedName;
         private System.Windows.Forms.DataGridViewTextBoxColumn colDosageForm;
@@ -1148,6 +1156,5 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colTotalStock;
         private System.Windows.Forms.DataGridViewTextBoxColumn colSellingPrice;
         private System.Windows.Forms.DataGridViewTextBoxColumn colStockStatus;
-        private Guna.UI2.WinForms.Guna2Button btnEdit;
     }
 }

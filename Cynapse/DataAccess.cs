@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -38,11 +38,10 @@ namespace Cynapse
             get { return this.ds; }
             set { this.ds = value; }
         }
-        //REMOVE COMMENT AND ADD YOUR CONNECTION STRING
 
         public DataAccess()
         {
-            this.Sqlcon = new SqlConnection (@"Data Source=DESKTOP-MP7PK8Q\SQLEXPKURO;Initial Catalog=CynapseDB;Persist Security Info=True;User ID=sa;Password=Server141;Encrypt=True;TrustServerCertificate=True");
+            this.Sqlcon = new SqlConnection (@"Data Source=SAMI-TUF\SAMISSERVER;Initial Catalog=CynapseDB;Persist Security Info=True;User ID=sa;Password=17102005;Encrypt=True;TrustServerCertificate=True");
             Sqlcon.Open();
         }
 
@@ -69,9 +68,7 @@ namespace Cynapse
             return Ds.Tables[0];
         }
 
-        // Same method as above, but this one also takes one value for the SQL query.
-        // Example: the value of @LoginName is passed safely through here.
-        public DataTable ExecutQueryTable(string sql, SqlParameter parameter) // FIXED: CS1501 at Login.cs line 104 - no method took 2 values (sql + parameter), so this new method was added
+        public DataTable ExecutQueryTable(string sql, SqlParameter parameter)
         {
             this.Sqlcom = new SqlCommand(sql, this.Sqlcon);
             this.Sqlcom.Parameters.Add(parameter);

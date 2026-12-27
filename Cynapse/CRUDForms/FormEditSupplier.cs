@@ -50,7 +50,6 @@ namespace Cynapse.CRUDForms
                     return;
                 }
 
-                // Guard: this form UPDATES only, so the supplier must already exist
                 var query = "select * from SupplierTbl where SupplierId = '" + this.supplierId + "';";
                 var ds = this.Da.ExecuteQuery(query);
 
@@ -84,7 +83,7 @@ namespace Cynapse.CRUDForms
 
         private void btnCancel_Click_1(object sender, EventArgs e)
         {
-            this.Close():
+            this.Close();
         }
     }
 }

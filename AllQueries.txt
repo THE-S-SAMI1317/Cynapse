@@ -1,0 +1,232 @@
+CYNAPSE - ALL SQL QUERIES IN THE PROJECT
+========================================
+Collected from all backend (.cs) files in Cynapse\Cynapse.
+Note: <...> means a value added by C# concatenation at runtime.
+@Name means a SqlParameter value (parameterized query).
+Queries built from several code lines are joined back into one statement.
+DataAccess.cs itself contains no fixed SQL - it only executes the queries below
+(ExecuteQuery / ExecutQueryTable = SELECT, ExecuteDmlQuery = INSERT/UPDATE/DELETE).
+
+
+==================== Login.cs ====================
+
+1. Login - find user by username
+SELECT UserId, UserName, Role, Password, IsActive FROM UserTbl WHERE LOWER(UserId) = @LoginName OR LOWER(UserName) = @LoginName
+
+
+==================== Dashboard.cs (Admin) ====================
+
+2. Dashboard - sales grid (recent sales)
+select s.SaleId, s.SaleDate, u.UserName, s.PaymentMethod, s.TotalAmount from SalesTbl s inner join UserTbl u on s.UserId = u.UserId order by s.SaleId desc;
+
+3. Dashboard - stock grid (medicines)
+select m.MedicineId, m.MedicineName, m.StockQuantity, u.UnitName, m.SellingPrice from MedicineTbl m inner join MedUnitTbl u on m.UnitId = u.UnitId;
+
+4. Dashboard card - total sales amount
+select ISNULL(Sum(TotalAmount), 0) from SalesTbl;
+
+5. Dashboard card - total products
+select Count(MedicineId) from MedicineTbl;
+
+6. Dashboard card - low stock items (stock < 10)
+select Count(MedicineId) from MedicineTbl where StockQuantity < 10;
+
+
+==================== FormDashboardEmployee.cs ====================
+
+7. Employee dashboard - sales grid (recent sales)
+select s.SaleId, s.SaleDate, u.UserName, s.PaymentMethod, s.TotalAmount from SalesTbl s inner join UserTbl u on s.UserId = u.UserId order by s.SaleId desc;
+
+8. Employee dashboard - stock grid (medicines)
+select m.MedicineId, m.MedicineName, m.StockQuantity, u.UnitName, m.SellingPrice from MedicineTbl m inner join MedUnitTbl u on m.UnitId = u.UnitId;
+
+9. Employee dashboard card - total sales amount
+select ISNULL(Sum(TotalAmount), 0) from SalesTbl;
+
+10. Employee dashboard card - total products
+select Count(MedicineId) from MedicineTbl;
+
+11. Employee dashboard card - low stock items (stock < 10)
+select Count(MedicineId) from MedicineTbl where StockQuantity < 10;
+
+
+==================== FormInventory.cs ====================
+
+12. Inventory - medicine grid (with unit + manufacturer names)
+select m.MedicineId, m.MedicineName, m.SellingPrice, m.StockQuantity, u.UnitName, mf.ManufacturerName from MedicineTbl m inner join MedUnitTbl u on m.UnitId = u.UnitId inner join ManufacturerTbl mf on m.ManufacturerId = mf.ManufacturerId;
+
+13. Inventory card - total medicines
+select Count(MedicineId) from MedicineTbl;
+
+14. Inventory card - total stock units
+select Sum(StockQuantity) from MedicineTbl;
+
+15. Inventory card - total categories
+select Count(UnitId) from MedUnitTbl;
+
+16. Inventory - delete medicine
+delete from MedicineTbl where MedicineId = <id>;
+
+17. Inventory - get medicine by ID (for edit)
+select * from MedicineTbl where MedicineId = <id>;
+
+
+==================== FormPurchase.cs ====================
+
+18. Purchase - purchase history grid
+select p.PurchaseId, p.PurchaseDate, s.SupplierName, u.UserName, p.TotalAmount from PurchaseTbl p inner join SupplierTbl s on p.SupplierId = s.SupplierId inner join UserTbl u on p.UserId = u.UserId order by p.PurchaseId desc;
+
+19. Purchase card - total purchases
+select Count(PurchaseId) from PurchaseTbl;
+
+20. Purchase card - total units purchased
+select ISNULL(Sum(Quantity), 0) from PurchaseItemTbl;
+
+21. Purchase card - total purchase amount
+select ISNULL(Sum(TotalAmount), 0) from PurchaseTbl;
+
+
+==================== FormSales.cs ====================
+
+22. Sales - load medicines (autocomplete list)
+SELECT m.MedicineId, m.MedicineName, m.SellingPrice, m.StockQuantity, u.UnitName FROM MedicineTbl m INNER JOIN MedUnitTbl u ON m.UnitId = u.UnitId ORDER BY m.MedicineName;
+
+
+==================== FormSupplier.cs ====================
+
+23. Supplier - supplier grid (all suppliers)
+select * from SupplierTbl;
+
+24. Supplier - delete supplier
+delete from SupplierTbl where SupplierId = '<id>';
+
+
+==================== FormUserManagement.cs ====================
+
+25. User Management - user grid (all users)
+select * from UserTbl;
+
+26. User card - total users
+select Count(UserId) from UserTbl;
+
+27. User card - active users
+select Count(UserId) from UserTbl where IsActive = 1;
+
+28. User card - inactive users
+select Count(UserId) from UserTbl where IsActive = 0;
+
+29. User Management - delete user
+delete from UserTbl where UserId = '<id>';
+
+30. User Management - search user by name
+select * from UserTbl where UserName like '<search text>%';
+
+
+==================== FormPos.cs ====================
+
+31. POS - load medicines (dynamic: base query)
+SELECT m.MedicineId, m.MedicineName, m.StockQuantity, m.SellingPrice, u.UnitName, mf.ManufacturerName FROM MedicineTbl m INNER JOIN MedUnitTbl u ON m.UnitId = u.UnitId INNER JOIN ManufacturerTbl mf ON m.ManufacturerId = mf.ManufacturerId WHERE 1=1
+
+32. POS - load medicines (optional category filter, added in code)
+AND u.UnitName LIKE @UnitName        (parameter value: %<category>%)
+
+33. POS - load medicines (optional search filter, added in code)
+AND (m.MedicineName LIKE @Search OR mf.ManufacturerName LIKE @Search OR u.UnitName LIKE @Search OR CAST(m.MedicineId AS VARCHAR(20)) LIKE @Search)        (parameter value: %<search text>%)
+
+34. POS - load medicines (order, always added at end)
+ORDER BY m.MedicineName;
+
+35. POS - next invoice number
+SELECT ISNULL(MAX(SaleId), 0) + 1 FROM SalesTbl;
+
+36. POS - decrease stock after sale
+UPDATE MedicineTbl SET StockQuantity = StockQuantity - @Qty WHERE MedicineId = @MedId;
+
+NOTE: No INSERT into SalesTbl exists anywhere in the project yet.
+
+
+==================== CRUDForms\FormAddUser.cs ====================
+
+37. Add User - check duplicate UserId
+select * from UserTbl where UserId = '<UserId>';
+
+38. Add User - insert new user
+insert into UserTbl values('<UserId>', '<UserName>', '<Role>', '<Password>', '<Phone>', <IsActive 1 or 0>);
+
+
+==================== CRUDForms\FormEditUser.cs ====================
+
+39. Edit User - check user exists
+select * from UserTbl where UserId = '<UserId>';
+
+40. Edit User - update user
+update UserTbl set UserName = '<UserName>', Role = '<Role>', Password = '<Password>', Phone = '<Phone>', IsActive = <1 or 0> where UserId = '<UserId>';
+
+
+==================== CRUDForms\FormAddSupplier.cs ====================
+
+41. Add Supplier - check duplicate name
+select * from SupplierTbl where SupplierName = '<SupplierName>';
+
+42. Add Supplier - insert new supplier
+insert into SupplierTbl (SupplierName, Address, Phone) values('<SupplierName>', '<Address>', '<Phone>');
+
+
+==================== CRUDForms\FormEditSupplier.cs ====================
+
+43. Edit Supplier - check supplier exists
+select * from SupplierTbl where SupplierId = '<SupplierId>';
+
+44. Edit Supplier - update supplier
+update SupplierTbl set SupplierName = '<SupplierName>', Address = '<Address>', Phone = '<Phone>' where SupplierId = '<SupplierId>';
+
+
+==================== CRUDForms\FormAddMed.cs ====================
+
+45. Add Medicine - load units combo
+select UnitId, UnitName from MedUnitTbl;
+
+46. Add Medicine - load manufacturers combo
+select ManufacturerId, ManufacturerName from ManufacturerTbl;
+
+47. Add Medicine - check duplicate name
+select * from MedicineTbl where MedicineName = '<MedicineName>';
+
+48. Add Medicine - insert new medicine
+insert into MedicineTbl (MedicineName, SellingPrice, StockQuantity, UnitId, ManufacturerId) values('<MedicineName>', <SellingPrice>, <StockQuantity>, <UnitId>, <ManufacturerId>);
+
+
+==================== CRUDForms\FormEditMed.cs ====================
+
+49. Edit Medicine - load units combo
+select UnitId, UnitName from MedUnitTbl;
+
+50. Edit Medicine - load manufacturers combo
+select ManufacturerId, ManufacturerName from ManufacturerTbl;
+
+51. Edit Medicine - check medicine exists
+select * from MedicineTbl where MedicineId = <MedicineId>;
+
+52. Edit Medicine - update medicine
+update MedicineTbl set MedicineName = '<MedicineName>', SellingPrice = <SellingPrice>, StockQuantity = <StockQuantity>, UnitId = <UnitId>, ManufacturerId = <ManufacturerId> where MedicineId = <MedicineId>;
+
+
+==================== CRUDForms\FormAddPurchase.cs ====================
+
+53. Add Purchase - load suppliers combo
+select SupplierId, SupplierName from SupplierTbl;
+
+54. Add Purchase - load medicines combo
+select MedicineId, MedicineName from MedicineTbl;
+
+55. Add Purchase - insert purchase header
+insert into PurchaseTbl (PurchaseDate, SupplierId, UserId, TotalAmount) values('<yyyy-MM-dd>', <SupplierId>, '<LoggedInUserId>', <TotalAmount>);
+
+56. Add Purchase - get new PurchaseId
+select ISNULL(MAX(PurchaseId), 0) from PurchaseTbl;
+
+57. Add Purchase - insert purchase item line (runs per grid row)
+insert into PurchaseItemTbl (PurchaseId, MedicineId, Quantity, UnitCost, Subtotal) values(<PurchaseId>, <MedicineId>, <Quantity>, <UnitCost>, <Subtotal>);
+
+58. Add Purchase - increase medicine stock (runs per grid row)
+update MedicineTbl set StockQuantity = StockQuantity + <Quantity> where MedicineId = <MedicineId>;

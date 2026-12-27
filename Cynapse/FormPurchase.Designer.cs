@@ -36,7 +36,7 @@
             this.lblAppTitle = new System.Windows.Forms.Label();
             this.picAppIcon = new System.Windows.Forms.PictureBox();
             this.pnlTransactions = new Guna.UI2.WinForms.Guna2Panel();
-            this.dgvTransactions = new System.Windows.Forms.DataGridView();
+            this.dgvPurchase = new System.Windows.Forms.DataGridView();
             this.pnlHeaderDivider = new Guna.UI2.WinForms.Guna2Panel();
             this.lblUserStatus = new System.Windows.Forms.Label();
             this.lblUserName = new System.Windows.Forms.Label();
@@ -78,10 +78,18 @@
             this.lblAppName = new System.Windows.Forms.Label();
             this.picLogo = new Guna.UI2.WinForms.Guna2PictureBox();
             this.pnlStatusBarAdn = new Guna.UI2.WinForms.Guna2Panel();
+            this.colPurchaseId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colPurchaseDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSupplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colPurchasedBy = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTotalAmount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lblGridHeadingPnl = new System.Windows.Forms.Label();
+            this.btnAddPurchase = new Guna.UI2.WinForms.Guna2Button();
+            this.btnRefresh = new Guna.UI2.WinForms.Guna2Button();
             this.pnlTitleBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAppIcon)).BeginInit();
             this.pnlTransactions.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvTransactions)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPurchase)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picCardIcon)).BeginInit();
             this.pnlLowStock.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox2)).BeginInit();
@@ -185,35 +193,44 @@
             this.pnlTransactions.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(230)))), ((int)(((byte)(235)))));
             this.pnlTransactions.BorderRadius = 10;
             this.pnlTransactions.BorderThickness = 1;
-            this.pnlTransactions.Controls.Add(this.dgvTransactions);
+            this.pnlTransactions.Controls.Add(this.btnRefresh);
+            this.pnlTransactions.Controls.Add(this.btnAddPurchase);
+            this.pnlTransactions.Controls.Add(this.lblGridHeadingPnl);
+            this.pnlTransactions.Controls.Add(this.dgvPurchase);
             this.pnlTransactions.FillColor = System.Drawing.Color.White;
             this.pnlTransactions.Location = new System.Drawing.Point(20, 196);
             this.pnlTransactions.Name = "pnlTransactions";
             this.pnlTransactions.Size = new System.Drawing.Size(1086, 396);
             this.pnlTransactions.TabIndex = 7;
             // 
-            // dgvTransactions
+            // dgvPurchase
             // 
-            this.dgvTransactions.AllowUserToAddRows = false;
-            this.dgvTransactions.AllowUserToDeleteRows = false;
-            this.dgvTransactions.AllowUserToResizeColumns = false;
-            this.dgvTransactions.AllowUserToResizeRows = false;
-            this.dgvTransactions.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.dgvPurchase.AllowUserToAddRows = false;
+            this.dgvPurchase.AllowUserToDeleteRows = false;
+            this.dgvPurchase.AllowUserToResizeColumns = false;
+            this.dgvPurchase.AllowUserToResizeRows = false;
+            this.dgvPurchase.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.dgvTransactions.BackgroundColor = System.Drawing.Color.White;
-            this.dgvTransactions.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvTransactions.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvTransactions.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(240)))));
-            this.dgvTransactions.Location = new System.Drawing.Point(18, 48);
-            this.dgvTransactions.MultiSelect = false;
-            this.dgvTransactions.Name = "dgvTransactions";
-            this.dgvTransactions.ReadOnly = true;
-            this.dgvTransactions.RowHeadersVisible = false;
-            this.dgvTransactions.RowHeadersWidth = 51;
-            this.dgvTransactions.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvTransactions.Size = new System.Drawing.Size(1050, 330);
-            this.dgvTransactions.TabIndex = 0;
+            this.dgvPurchase.BackgroundColor = System.Drawing.Color.White;
+            this.dgvPurchase.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvPurchase.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvPurchase.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colPurchaseId,
+            this.colPurchaseDate,
+            this.colSupplier,
+            this.colPurchasedBy,
+            this.colTotalAmount});
+            this.dgvPurchase.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(240)))));
+            this.dgvPurchase.Location = new System.Drawing.Point(18, 48);
+            this.dgvPurchase.MultiSelect = false;
+            this.dgvPurchase.Name = "dgvPurchase";
+            this.dgvPurchase.ReadOnly = true;
+            this.dgvPurchase.RowHeadersVisible = false;
+            this.dgvPurchase.RowHeadersWidth = 51;
+            this.dgvPurchase.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvPurchase.Size = new System.Drawing.Size(1050, 330);
+            this.dgvPurchase.TabIndex = 0;
             // 
             // pnlHeaderDivider
             // 
@@ -543,9 +560,9 @@
             this.lblBreadcrumb.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(130)))));
             this.lblBreadcrumb.Location = new System.Drawing.Point(22, 44);
             this.lblBreadcrumb.Name = "lblBreadcrumb";
-            this.lblBreadcrumb.Size = new System.Drawing.Size(157, 20);
+            this.lblBreadcrumb.Size = new System.Drawing.Size(228, 20);
             this.lblBreadcrumb.TabIndex = 1;
-            this.lblBreadcrumb.Text = "Overview / Operations";
+            this.lblBreadcrumb.Text = "Order and track purchase records";
             // 
             // lblPageTitle
             // 
@@ -796,6 +813,104 @@
             this.pnlStatusBarAdn.Size = new System.Drawing.Size(1376, 28);
             this.pnlStatusBarAdn.TabIndex = 5;
             // 
+            // colPurchaseId
+            // 
+            this.colPurchaseId.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.colPurchaseId.DataPropertyName = "PurchaseId";
+            this.colPurchaseId.HeaderText = "Purchase ID";
+            this.colPurchaseId.MinimumWidth = 6;
+            this.colPurchaseId.Name = "colPurchaseId";
+            this.colPurchaseId.ReadOnly = true;
+            this.colPurchaseId.Width = 125;
+            // 
+            // colPurchaseDate
+            // 
+            this.colPurchaseDate.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colPurchaseDate.DataPropertyName = "PurchaseDate";
+            this.colPurchaseDate.HeaderText = "Purchase Date";
+            this.colPurchaseDate.MinimumWidth = 6;
+            this.colPurchaseDate.Name = "colPurchaseDate";
+            this.colPurchaseDate.ReadOnly = true;
+            // 
+            // colSupplier
+            // 
+            this.colSupplier.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colSupplier.DataPropertyName = "SupplierName";
+            this.colSupplier.HeaderText = "Supplier";
+            this.colSupplier.MinimumWidth = 6;
+            this.colSupplier.Name = "colSupplier";
+            this.colSupplier.ReadOnly = true;
+            // 
+            // colPurchasedBy
+            // 
+            this.colPurchasedBy.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colPurchasedBy.DataPropertyName = "UserName";
+            this.colPurchasedBy.HeaderText = "Purchased By";
+            this.colPurchasedBy.MinimumWidth = 6;
+            this.colPurchasedBy.Name = "colPurchasedBy";
+            this.colPurchasedBy.ReadOnly = true;
+            // 
+            // colTotalAmount
+            // 
+            this.colTotalAmount.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.colTotalAmount.DataPropertyName = "TotalAmount";
+            this.colTotalAmount.HeaderText = "Total Amount";
+            this.colTotalAmount.MinimumWidth = 6;
+            this.colTotalAmount.Name = "colTotalAmount";
+            this.colTotalAmount.ReadOnly = true;
+            this.colTotalAmount.Width = 231;
+            // 
+            // lblGridHeadingPnl
+            // 
+            this.lblGridHeadingPnl.AutoSize = true;
+            this.lblGridHeadingPnl.BackColor = System.Drawing.Color.White;
+            this.lblGridHeadingPnl.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblGridHeadingPnl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
+            this.lblGridHeadingPnl.Location = new System.Drawing.Point(20, 17);
+            this.lblGridHeadingPnl.Name = "lblGridHeadingPnl";
+            this.lblGridHeadingPnl.Size = new System.Drawing.Size(166, 28);
+            this.lblGridHeadingPnl.TabIndex = 2;
+            this.lblGridHeadingPnl.Text = "Purchase History";
+            // 
+            // btnAddPurchase
+            // 
+            this.btnAddPurchase.Animated = true;
+            this.btnAddPurchase.BackColor = System.Drawing.Color.Transparent;
+            this.btnAddPurchase.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.btnAddPurchase.BorderRadius = 10;
+            this.btnAddPurchase.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnAddPurchase.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnAddPurchase.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnAddPurchase.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnAddPurchase.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(142)))), ((int)(((byte)(142)))));
+            this.btnAddPurchase.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.btnAddPurchase.ForeColor = System.Drawing.Color.White;
+            this.btnAddPurchase.Location = new System.Drawing.Point(786, 7);
+            this.btnAddPurchase.Name = "btnAddPurchase";
+            this.btnAddPurchase.Size = new System.Drawing.Size(203, 38);
+            this.btnAddPurchase.TabIndex = 3;
+            this.btnAddPurchase.Text = "+ New Purchase";
+            this.btnAddPurchase.Click += new System.EventHandler(this.btnAddPurchase_Click);
+            // 
+            // btnRefresh
+            // 
+            this.btnRefresh.BackColor = System.Drawing.Color.White;
+            this.btnRefresh.BackgroundImage = global::Cynapse.Properties.Resources.sync_icon;
+            this.btnRefresh.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnRefresh.BorderRadius = 10;
+            this.btnRefresh.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnRefresh.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnRefresh.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnRefresh.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnRefresh.FillColor = System.Drawing.Color.Transparent;
+            this.btnRefresh.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnRefresh.ForeColor = System.Drawing.Color.White;
+            this.btnRefresh.Location = new System.Drawing.Point(1029, 7);
+            this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.Size = new System.Drawing.Size(38, 38);
+            this.btnRefresh.TabIndex = 8;
+            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
+            // 
             // FormPurchase
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -814,7 +929,8 @@
             this.pnlTitleBar.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAppIcon)).EndInit();
             this.pnlTransactions.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvTransactions)).EndInit();
+            this.pnlTransactions.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPurchase)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picCardIcon)).EndInit();
             this.pnlLowStock.ResumeLayout(false);
             this.pnlLowStock.PerformLayout();
@@ -840,7 +956,7 @@
         #endregion
 
         private Guna.UI2.WinForms.Guna2Panel pnlTransactions;
-        private System.Windows.Forms.DataGridView dgvTransactions;
+        private System.Windows.Forms.DataGridView dgvPurchase;
         private Guna.UI2.WinForms.Guna2Panel pnlHeaderDivider;
         private System.Windows.Forms.Label lblUserStatus;
         private System.Windows.Forms.Label lblUserName;
@@ -888,5 +1004,13 @@
         private Guna.UI2.WinForms.Guna2ControlBox btnTitleMin;
         private System.Windows.Forms.Label lblAppTitle;
         private System.Windows.Forms.PictureBox picAppIcon;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colPurchaseId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colPurchaseDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSupplier;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colPurchasedBy;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colTotalAmount;
+        private System.Windows.Forms.Label lblGridHeadingPnl;
+        private Guna.UI2.WinForms.Guna2Button btnAddPurchase;
+        private Guna.UI2.WinForms.Guna2Button btnRefresh;
     }
 }

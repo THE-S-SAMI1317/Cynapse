@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Windows.Forms;
 
@@ -6,28 +6,28 @@ namespace Cynapse
 {
     public partial class FormSales : Form
     {
-        private DataAccess da = new DataAccess();        // Reference: database helper object from DataAccess.cs
-        private DataTable medicinesTable = new DataTable(); // Reference: stores medicine list loaded from MedicineTbl
+        private DataAccess da = new DataAccess();
+        private DataTable medicinesTable = new DataTable();
 
         public FormSales()
         {
             InitializeComponent();
-            this.Load += FormSales_Load; // Reference: runs FormSales_Load when form opens
+            this.Load += FormSales_Load;
         }
 
         private void FormSales_Load(object sender, EventArgs e)
         {
-            if (Login.LoggedInUserName != "") // Reference: show logged-in user's name from Login.cs
+            if (Login.LoggedInUserName != "")
             {
                 lblUserName.Text = Login.LoggedInUserName;
             }
 
-            if (Login.LoggedInUserRole.ToLower() == "employee") // Reference: hide User Management button for Employee
+            if (Login.LoggedInUserRole.ToLower() == "employee")
             {
                 btnUserManagement.Visible = false;
             }
 
-            LoadMedicines();         // Reference: load medicine names for autocomplete
+            LoadMedicines();
         }
 
         private void LoadMedicines()
@@ -36,10 +36,10 @@ namespace Cynapse
                            FROM MedicineTbl m
                            INNER JOIN MedUnitTbl u ON m.UnitId = u.UnitId
                            ORDER BY m.MedicineName";
-            medicinesTable = da.ExecutQueryTable(sql); // Reference: load medicines from database into medicinesTable
+            medicinesTable = da.ExecutQueryTable(sql);
 
             AutoCompleteStringCollection autoSource = new AutoCompleteStringCollection();
-            for (int i = 0; i < medicinesTable.Rows.Count; i++) // Reference: add each medicine name to autocomplete list
+            for (int i = 0; i < medicinesTable.Rows.Count; i++)
             {
                 autoSource.Add(medicinesTable.Rows[i]["MedicineName"].ToString());
             }
@@ -57,7 +57,8 @@ namespace Cynapse
                 return null;
             }
 
-            for (int i = 0; i < medicinesTable.Rows.Count; i++) // Reference: search medicinesTable by MedicineName
+           
+            for (int i = 0; i < medicinesTable.Rows.Count; i++)
             {
                 DataRow row = medicinesTable.Rows[i];
                 if (row["MedicineName"].ToString().ToLower() == trimmed)
@@ -65,24 +66,25 @@ namespace Cynapse
                     return row;
                 }
             }
+
             return null;
         }
 
         private void txtMedicine_TextChanged(object sender, EventArgs e)
         {
-            DataRow med = FindMedicineByName(txtMedicine.Text); // Reference: find selected medicine details
+            DataRow med = FindMedicineByName(txtMedicine.Text);
             if (med != null)
             {
-                txtUnitPrice.Text = Convert.ToDecimal(med["SellingPrice"]).ToString("0.00"); // Reference: fill unit price
+                txtUnitPrice.Text = Convert.ToDecimal(med["SellingPrice"]).ToString("0.00");
                 if (txtQty.Text.Trim() == "")
                 {
-                    txtQty.Text = "1"; // Reference: default quantity to 1
+                    txtQty.Text = "1";
                 }
                 if (txtDisc.Text.Trim() == "")
                 {
-                    txtDisc.Text = "0"; // Reference: default discount to 0
+                    txtDisc.Text = "0";
                 }
-                RecalculateEntryTotal(sender, e); // Reference: update txtTotal
+                RecalculateEntryTotal(sender, e);
             }
         }
 
@@ -92,39 +94,38 @@ namespace Cynapse
             decimal qty = 0;
             decimal disc = 0;
 
-            decimal.TryParse(txtUnitPrice.Text, out price); // Reference: convert UnitPrice text to number
-            decimal.TryParse(txtQty.Text, out qty);         // Reference: convert Qty text to number
-            decimal.TryParse(txtDisc.Text, out disc);       // Reference: convert Discount text to number
-
-            decimal total = (price * qty) - disc; // Reference: calculate line total
+            decimal.TryParse(txtUnitPrice.Text, out price);
+            decimal.TryParse(txtQty.Text, out qty);
+            decimal.TryParse(txtDisc.Text, out disc);
+            decimal total = (price * qty) - disc;
             if (total < 0)
             {
                 total = 0;
             }
 
-            txtTotal.Text = total.ToString("0.00"); // Reference: show result in txtTotal
+            txtTotal.Text = total.ToString("0.00");
         }
 
         private void btnAddItem_Click(object sender, EventArgs e)
         {
-            DataRow med = FindMedicineByName(txtMedicine.Text); // Reference: check if medicine exists in medicinesTable
+            DataRow med = FindMedicineByName(txtMedicine.Text);
             if (med == null)
             {
-                FormDialog.ShowMessage("Please select a valid medicine.", "Cynapse Sales", "Warning"); // Reference: show warning using FormDialog
+                FormDialog.ShowMessage("Please select a valid medicine.", "Cynapse Sales", "Warning");
                 txtMedicine.Focus();
                 return;
             }
 
             int qty = 0;
-            int.TryParse(txtQty.Text, out qty); // Reference: convert quantity text to integer
+            int.TryParse(txtQty.Text, out qty);
             if (qty <= 0)
             {
-                FormDialog.ShowMessage("Please enter a valid quantity.", "Cynapse Sales", "Warning"); // Reference: show warning using FormDialog
+                FormDialog.ShowMessage("Please enter a valid quantity.", "Cynapse Sales", "Warning");
                 txtQty.Focus();
                 return;
             }
 
-            int sl = dgvTransactions.Rows.Count + 1; // Reference: serial number for the new row
+            int sl = dgvTransactions.Rows.Count + 1;
             string medId = med["MedicineId"].ToString();
             string medName = med["MedicineName"].ToString();
             string unit = med["UnitName"].ToString();
@@ -142,7 +143,7 @@ namespace Cynapse
                 "0.00",
                 txtTotal.Text,
                 "Remove"
-            ); // Reference: add item row to dgvTransactions
+            );
 
             txtMedicine.Clear();
             txtUnitPrice.Clear();

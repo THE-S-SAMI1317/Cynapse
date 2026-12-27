@@ -39,10 +39,6 @@
             this.pnlActiveIndicator = new Guna.UI2.WinForms.Guna2Panel();
             this.pnlDivider2 = new Guna.UI2.WinForms.Guna2Panel();
             this.btnLogout = new Guna.UI2.WinForms.Guna2Button();
-            this.btnSuppliers = new Guna.UI2.WinForms.Guna2Button();
-            this.btnSalesHistory = new Guna.UI2.WinForms.Guna2Button();
-            this.btnPurchases = new Guna.UI2.WinForms.Guna2Button();
-            this.btnInventory = new Guna.UI2.WinForms.Guna2Button();
             this.btnPOS = new Guna.UI2.WinForms.Guna2Button();
             this.btnDashboard = new Guna.UI2.WinForms.Guna2Button();
             this.pnlLogoDivider = new Guna.UI2.WinForms.Guna2Panel();
@@ -53,9 +49,17 @@
             this.pnlMainWorkspaceAdn = new System.Windows.Forms.Panel();
             this.pnlDashboardContentAdn = new System.Windows.Forms.Panel();
             this.guna2Panel2 = new Guna.UI2.WinForms.Guna2Panel();
+            this.lblTransactionTitle = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.colSaleId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSaleDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCashier = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colPaymentMethod = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTotalAmount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTranscations = new System.Windows.Forms.DataGridView();
             this.pnlTransactions = new Guna.UI2.WinForms.Guna2Panel();
-            this.dgvStockDashbrd = new System.Windows.Forms.DataGridView();
+            this.lblStockTitle = new System.Windows.Forms.Label();
+            this.StockDashbrd = new System.Windows.Forms.DataGridView();
             this.MedicineId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.MedicineName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.StockQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -94,8 +98,9 @@
             this.pnlDashboardContentAdn.SuspendLayout();
             this.guna2Panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvTranscations)).BeginInit();
             this.pnlTransactions.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvStockDashbrd)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.StockDashbrd)).BeginInit();
             this.pnlLowStock.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picCardIcon3)).BeginInit();
             this.pnlTotalProducts.SuspendLayout();
@@ -190,10 +195,6 @@
             this.pnlSidebarAdn.Controls.Add(this.pnlActiveIndicator);
             this.pnlSidebarAdn.Controls.Add(this.pnlDivider2);
             this.pnlSidebarAdn.Controls.Add(this.btnLogout);
-            this.pnlSidebarAdn.Controls.Add(this.btnSuppliers);
-            this.pnlSidebarAdn.Controls.Add(this.btnSalesHistory);
-            this.pnlSidebarAdn.Controls.Add(this.btnPurchases);
-            this.pnlSidebarAdn.Controls.Add(this.btnInventory);
             this.pnlSidebarAdn.Controls.Add(this.btnPOS);
             this.pnlSidebarAdn.Controls.Add(this.btnDashboard);
             this.pnlSidebarAdn.Controls.Add(this.pnlLogoDivider);
@@ -247,102 +248,7 @@
             this.btnLogout.Text = "Logout";
             this.btnLogout.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnLogout.TextOffset = new System.Drawing.Point(20, 0);
-            // 
-            // btnSuppliers
-            // 
-            this.btnSuppliers.AccessibleName = "";
-            this.btnSuppliers.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSuppliers.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnSuppliers.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnSuppliers.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnSuppliers.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnSuppliers.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnSuppliers.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSuppliers.ForeColor = System.Drawing.Color.White;
-            this.btnSuppliers.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnSuppliers.Image = global::Cynapse.Properties.Resources.local_shipping_icon;
-            this.btnSuppliers.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnSuppliers.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnSuppliers.Location = new System.Drawing.Point(10, 370);
-            this.btnSuppliers.Name = "btnSuppliers";
-            this.btnSuppliers.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnSuppliers.Size = new System.Drawing.Size(230, 44);
-            this.btnSuppliers.TabIndex = 7;
-            this.btnSuppliers.Text = "Suppliers";
-            this.btnSuppliers.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnSuppliers.TextOffset = new System.Drawing.Point(20, 0);
-            // 
-            // btnSalesHistory
-            // 
-            this.btnSalesHistory.AccessibleName = "";
-            this.btnSalesHistory.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSalesHistory.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnSalesHistory.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnSalesHistory.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnSalesHistory.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnSalesHistory.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnSalesHistory.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSalesHistory.ForeColor = System.Drawing.Color.White;
-            this.btnSalesHistory.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnSalesHistory.Image = global::Cynapse.Properties.Resources.history_icon;
-            this.btnSalesHistory.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnSalesHistory.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnSalesHistory.Location = new System.Drawing.Point(10, 320);
-            this.btnSalesHistory.Name = "btnSalesHistory";
-            this.btnSalesHistory.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnSalesHistory.Size = new System.Drawing.Size(230, 44);
-            this.btnSalesHistory.TabIndex = 6;
-            this.btnSalesHistory.Text = "Sales History";
-            this.btnSalesHistory.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnSalesHistory.TextOffset = new System.Drawing.Point(20, 0);
-            // 
-            // btnPurchases
-            // 
-            this.btnPurchases.AccessibleName = "";
-            this.btnPurchases.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnPurchases.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnPurchases.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnPurchases.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnPurchases.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnPurchases.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnPurchases.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPurchases.ForeColor = System.Drawing.Color.White;
-            this.btnPurchases.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnPurchases.Image = global::Cynapse.Properties.Resources.shopping_icon;
-            this.btnPurchases.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnPurchases.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnPurchases.Location = new System.Drawing.Point(10, 270);
-            this.btnPurchases.Name = "btnPurchases";
-            this.btnPurchases.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnPurchases.Size = new System.Drawing.Size(230, 44);
-            this.btnPurchases.TabIndex = 5;
-            this.btnPurchases.Text = "Purchases";
-            this.btnPurchases.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnPurchases.TextOffset = new System.Drawing.Point(20, 0);
-            // 
-            // btnInventory
-            // 
-            this.btnInventory.AccessibleName = "";
-            this.btnInventory.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnInventory.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnInventory.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnInventory.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnInventory.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnInventory.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnInventory.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnInventory.ForeColor = System.Drawing.Color.White;
-            this.btnInventory.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnInventory.Image = global::Cynapse.Properties.Resources.inventory_2_icon;
-            this.btnInventory.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnInventory.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnInventory.Location = new System.Drawing.Point(10, 220);
-            this.btnInventory.Name = "btnInventory";
-            this.btnInventory.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnInventory.Size = new System.Drawing.Size(230, 44);
-            this.btnInventory.TabIndex = 4;
-            this.btnInventory.Text = "Inventory";
-            this.btnInventory.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnInventory.TextOffset = new System.Drawing.Point(20, 0);
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
             // 
             // btnPOS
             // 
@@ -485,12 +391,26 @@
             this.guna2Panel2.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(230)))), ((int)(((byte)(235)))));
             this.guna2Panel2.BorderRadius = 10;
             this.guna2Panel2.BorderThickness = 1;
+            this.guna2Panel2.Controls.Add(this.lblTransactionTitle);
             this.guna2Panel2.Controls.Add(this.dataGridView1);
+            this.guna2Panel2.Controls.Add(this.dgvTranscations);
             this.guna2Panel2.FillColor = System.Drawing.Color.White;
             this.guna2Panel2.Location = new System.Drawing.Point(20, 172);
             this.guna2Panel2.Name = "guna2Panel2";
             this.guna2Panel2.Size = new System.Drawing.Size(1086, 205);
             this.guna2Panel2.TabIndex = 8;
+            // 
+            // lblTransactionTitle
+            // 
+            this.lblTransactionTitle.AutoSize = true;
+            this.lblTransactionTitle.BackColor = System.Drawing.Color.White;
+            this.lblTransactionTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTransactionTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
+            this.lblTransactionTitle.Location = new System.Drawing.Point(16, 5);
+            this.lblTransactionTitle.Name = "lblTransactionTitle";
+            this.lblTransactionTitle.Size = new System.Drawing.Size(109, 25);
+            this.lblTransactionTitle.TabIndex = 4;
+            this.lblTransactionTitle.Text = "Transaction";
             // 
             // dataGridView1
             // 
@@ -504,8 +424,14 @@
             this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
             this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colSaleId,
+            this.colSaleDate,
+            this.colCashier,
+            this.colPaymentMethod,
+            this.colTotalAmount});
             this.dataGridView1.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(240)))));
-            this.dataGridView1.Location = new System.Drawing.Point(18, 27);
+            this.dataGridView1.Location = new System.Drawing.Point(21, 27);
             this.dataGridView1.MultiSelect = false;
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.ReadOnly = true;
@@ -513,7 +439,75 @@
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridView1.Size = new System.Drawing.Size(1050, 173);
-            this.dataGridView1.TabIndex = 1;
+            this.dataGridView1.TabIndex = 3;
+            // 
+            // colSaleId
+            // 
+            this.colSaleId.DataPropertyName = "SaleId";
+            this.colSaleId.HeaderText = "Sale ID";
+            this.colSaleId.MinimumWidth = 6;
+            this.colSaleId.Name = "colSaleId";
+            this.colSaleId.ReadOnly = true;
+            this.colSaleId.Width = 125;
+            // 
+            // colSaleDate
+            // 
+            this.colSaleDate.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colSaleDate.DataPropertyName = "SaleDate";
+            this.colSaleDate.HeaderText = "Sale Date";
+            this.colSaleDate.MinimumWidth = 6;
+            this.colSaleDate.Name = "colSaleDate";
+            this.colSaleDate.ReadOnly = true;
+            // 
+            // colCashier
+            // 
+            this.colCashier.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colCashier.DataPropertyName = "UserName";
+            this.colCashier.HeaderText = "Cashier";
+            this.colCashier.MinimumWidth = 6;
+            this.colCashier.Name = "colCashier";
+            this.colCashier.ReadOnly = true;
+            // 
+            // colPaymentMethod
+            // 
+            this.colPaymentMethod.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colPaymentMethod.DataPropertyName = "PaymentMethod";
+            this.colPaymentMethod.HeaderText = "Payment Method";
+            this.colPaymentMethod.MinimumWidth = 6;
+            this.colPaymentMethod.Name = "colPaymentMethod";
+            this.colPaymentMethod.ReadOnly = true;
+            // 
+            // colTotalAmount
+            // 
+            this.colTotalAmount.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colTotalAmount.DataPropertyName = "TotalAmount";
+            this.colTotalAmount.HeaderText = "Total Amount";
+            this.colTotalAmount.MinimumWidth = 6;
+            this.colTotalAmount.Name = "colTotalAmount";
+            this.colTotalAmount.ReadOnly = true;
+            // 
+            // dgvTranscations
+            // 
+            this.dgvTranscations.AllowUserToAddRows = false;
+            this.dgvTranscations.AllowUserToDeleteRows = false;
+            this.dgvTranscations.AllowUserToResizeColumns = false;
+            this.dgvTranscations.AllowUserToResizeRows = false;
+            this.dgvTranscations.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvTranscations.BackgroundColor = System.Drawing.Color.White;
+            this.dgvTranscations.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvTranscations.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvTranscations.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(240)))));
+            this.dgvTranscations.Location = new System.Drawing.Point(18, 27);
+            this.dgvTranscations.MultiSelect = false;
+            this.dgvTranscations.Name = "dgvTranscations";
+            this.dgvTranscations.ReadOnly = true;
+            this.dgvTranscations.RowHeadersVisible = false;
+            this.dgvTranscations.RowHeadersWidth = 51;
+            this.dgvTranscations.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvTranscations.Size = new System.Drawing.Size(1050, 173);
+            this.dgvTranscations.TabIndex = 1;
             // 
             // pnlTransactions
             // 
@@ -523,41 +517,53 @@
             this.pnlTransactions.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(230)))), ((int)(((byte)(235)))));
             this.pnlTransactions.BorderRadius = 10;
             this.pnlTransactions.BorderThickness = 1;
-            this.pnlTransactions.Controls.Add(this.dgvStockDashbrd);
+            this.pnlTransactions.Controls.Add(this.lblStockTitle);
+            this.pnlTransactions.Controls.Add(this.StockDashbrd);
             this.pnlTransactions.FillColor = System.Drawing.Color.White;
             this.pnlTransactions.Location = new System.Drawing.Point(20, 389);
             this.pnlTransactions.Name = "pnlTransactions";
             this.pnlTransactions.Size = new System.Drawing.Size(1086, 223);
             this.pnlTransactions.TabIndex = 7;
             // 
-            // dgvStockDashbrd
+            // lblStockTitle
             // 
-            this.dgvStockDashbrd.AllowUserToAddRows = false;
-            this.dgvStockDashbrd.AllowUserToDeleteRows = false;
-            this.dgvStockDashbrd.AllowUserToResizeColumns = false;
-            this.dgvStockDashbrd.AllowUserToResizeRows = false;
-            this.dgvStockDashbrd.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.lblStockTitle.AutoSize = true;
+            this.lblStockTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStockTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
+            this.lblStockTitle.Location = new System.Drawing.Point(16, 0);
+            this.lblStockTitle.Name = "lblStockTitle";
+            this.lblStockTitle.Size = new System.Drawing.Size(58, 25);
+            this.lblStockTitle.TabIndex = 3;
+            this.lblStockTitle.Text = "Stock";
+            // 
+            // StockDashbrd
+            // 
+            this.StockDashbrd.AllowUserToAddRows = false;
+            this.StockDashbrd.AllowUserToDeleteRows = false;
+            this.StockDashbrd.AllowUserToResizeColumns = false;
+            this.StockDashbrd.AllowUserToResizeRows = false;
+            this.StockDashbrd.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.dgvStockDashbrd.BackgroundColor = System.Drawing.Color.White;
-            this.dgvStockDashbrd.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvStockDashbrd.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvStockDashbrd.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.StockDashbrd.BackgroundColor = System.Drawing.Color.White;
+            this.StockDashbrd.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.StockDashbrd.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.StockDashbrd.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.MedicineId,
             this.MedicineName,
             this.StockQuantity,
             this.UnitName,
             this.SellingPrice});
-            this.dgvStockDashbrd.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(240)))));
-            this.dgvStockDashbrd.Location = new System.Drawing.Point(18, 27);
-            this.dgvStockDashbrd.MultiSelect = false;
-            this.dgvStockDashbrd.Name = "dgvStockDashbrd";
-            this.dgvStockDashbrd.ReadOnly = true;
-            this.dgvStockDashbrd.RowHeadersVisible = false;
-            this.dgvStockDashbrd.RowHeadersWidth = 51;
-            this.dgvStockDashbrd.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvStockDashbrd.Size = new System.Drawing.Size(1050, 191);
-            this.dgvStockDashbrd.TabIndex = 1;
+            this.StockDashbrd.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(240)))));
+            this.StockDashbrd.Location = new System.Drawing.Point(18, 27);
+            this.StockDashbrd.MultiSelect = false;
+            this.StockDashbrd.Name = "StockDashbrd";
+            this.StockDashbrd.ReadOnly = true;
+            this.StockDashbrd.RowHeadersVisible = false;
+            this.StockDashbrd.RowHeadersWidth = 51;
+            this.StockDashbrd.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.StockDashbrd.Size = new System.Drawing.Size(1050, 191);
+            this.StockDashbrd.TabIndex = 1;
             // 
             // MedicineId
             // 
@@ -917,6 +923,7 @@
             this.ShowIcon = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Cynapse - v1.0";
+            this.Load += new System.EventHandler(this.FormDashboardEmployee_Load);
             this.pnlTitleBar.ResumeLayout(false);
             this.pnlTitleBar.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAppIcon)).EndInit();
@@ -927,9 +934,12 @@
             this.pnlMainWorkspaceAdn.ResumeLayout(false);
             this.pnlDashboardContentAdn.ResumeLayout(false);
             this.guna2Panel2.ResumeLayout(false);
+            this.guna2Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvTranscations)).EndInit();
             this.pnlTransactions.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvStockDashbrd)).EndInit();
+            this.pnlTransactions.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.StockDashbrd)).EndInit();
             this.pnlLowStock.ResumeLayout(false);
             this.pnlLowStock.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picCardIcon3)).EndInit();
@@ -959,11 +969,7 @@
         private System.Windows.Forms.Label lblAppSubtitle;
         private Guna.UI2.WinForms.Guna2Panel pnlLogoDivider;
         private Guna.UI2.WinForms.Guna2Button btnDashboard;
-        private Guna.UI2.WinForms.Guna2Button btnSalesHistory;
-        private Guna.UI2.WinForms.Guna2Button btnPurchases;
-        private Guna.UI2.WinForms.Guna2Button btnInventory;
         private Guna.UI2.WinForms.Guna2Button btnPOS;
-        private Guna.UI2.WinForms.Guna2Button btnSuppliers;
         private Guna.UI2.WinForms.Guna2Panel pnlDivider2;
         private Guna.UI2.WinForms.Guna2Button btnLogout;
         private Guna.UI2.WinForms.Guna2Panel pnlActiveIndicator;
@@ -996,13 +1002,21 @@
         private System.Windows.Forms.Label lblAppTitle;
         private System.Windows.Forms.PictureBox picAppIcon;
         private Guna.UI2.WinForms.Guna2Panel pnlTransactions;
-        private System.Windows.Forms.DataGridView dgvStockDashbrd;
+        private System.Windows.Forms.DataGridView StockDashbrd;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel2;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgvTranscations;
         private System.Windows.Forms.DataGridViewTextBoxColumn MedicineId;
         private System.Windows.Forms.DataGridViewTextBoxColumn MedicineName;
         private System.Windows.Forms.DataGridViewTextBoxColumn StockQuantity;
         private System.Windows.Forms.DataGridViewTextBoxColumn UnitName;
         private System.Windows.Forms.DataGridViewTextBoxColumn SellingPrice;
+        private System.Windows.Forms.Label lblTransactionTitle;
+        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSaleId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSaleDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colCashier;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colPaymentMethod;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colTotalAmount;
+        private System.Windows.Forms.Label lblStockTitle;
     }
 }

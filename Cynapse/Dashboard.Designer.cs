@@ -85,6 +85,13 @@
             this.lblBreadcrumb = new System.Windows.Forms.Label();
             this.lblPageTitle = new System.Windows.Forms.Label();
             this.pnlStatusBarAdn = new Guna.UI2.WinForms.Guna2Panel();
+            this.colSaleId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSaleDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCashier = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colPaymentMethod = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTotalAmount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lblTransactionTitle = new System.Windows.Forms.Label();
+            this.lblStockTitle = new System.Windows.Forms.Label();
             this.pnlTitleBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAppIcon)).BeginInit();
             this.pnlSidebarAdn.SuspendLayout();
@@ -491,6 +498,7 @@
             this.guna2Panel2.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(230)))), ((int)(((byte)(235)))));
             this.guna2Panel2.BorderRadius = 10;
             this.guna2Panel2.BorderThickness = 1;
+            this.guna2Panel2.Controls.Add(this.lblTransactionTitle);
             this.guna2Panel2.Controls.Add(this.dataGridView1);
             this.guna2Panel2.FillColor = System.Drawing.Color.White;
             this.guna2Panel2.Location = new System.Drawing.Point(20, 172);
@@ -510,8 +518,14 @@
             this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
             this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colSaleId,
+            this.colSaleDate,
+            this.colCashier,
+            this.colPaymentMethod,
+            this.colTotalAmount});
             this.dataGridView1.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(240)))));
-            this.dataGridView1.Location = new System.Drawing.Point(18, 27);
+            this.dataGridView1.Location = new System.Drawing.Point(26, 22);
             this.dataGridView1.MultiSelect = false;
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.ReadOnly = true;
@@ -529,6 +543,7 @@
             this.pnlTransactions.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(230)))), ((int)(((byte)(235)))));
             this.pnlTransactions.BorderRadius = 10;
             this.pnlTransactions.BorderThickness = 1;
+            this.pnlTransactions.Controls.Add(this.lblStockTitle);
             this.pnlTransactions.Controls.Add(this.dgvStockDashbrd);
             this.pnlTransactions.FillColor = System.Drawing.Color.White;
             this.pnlTransactions.Location = new System.Drawing.Point(20, 389);
@@ -907,6 +922,74 @@
             this.pnlStatusBarAdn.Size = new System.Drawing.Size(1126, 28);
             this.pnlStatusBarAdn.TabIndex = 0;
             // 
+            // colSaleId
+            // 
+            this.colSaleId.DataPropertyName = "SaleId";
+            this.colSaleId.HeaderText = "Sale ID";
+            this.colSaleId.MinimumWidth = 6;
+            this.colSaleId.Name = "colSaleId";
+            this.colSaleId.ReadOnly = true;
+            this.colSaleId.Width = 125;
+            // 
+            // colSaleDate
+            // 
+            this.colSaleDate.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colSaleDate.DataPropertyName = "SaleDate";
+            this.colSaleDate.HeaderText = "Sale Date";
+            this.colSaleDate.MinimumWidth = 6;
+            this.colSaleDate.Name = "colSaleDate";
+            this.colSaleDate.ReadOnly = true;
+            // 
+            // colCashier
+            // 
+            this.colCashier.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colCashier.DataPropertyName = "UserName";
+            this.colCashier.HeaderText = "Cashier";
+            this.colCashier.MinimumWidth = 6;
+            this.colCashier.Name = "colCashier";
+            this.colCashier.ReadOnly = true;
+            // 
+            // colPaymentMethod
+            // 
+            this.colPaymentMethod.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colPaymentMethod.DataPropertyName = "PaymentMethod";
+            this.colPaymentMethod.HeaderText = "Payment Method";
+            this.colPaymentMethod.MinimumWidth = 6;
+            this.colPaymentMethod.Name = "colPaymentMethod";
+            this.colPaymentMethod.ReadOnly = true;
+            // 
+            // colTotalAmount
+            // 
+            this.colTotalAmount.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colTotalAmount.DataPropertyName = "TotalAmount";
+            this.colTotalAmount.HeaderText = "Total Amount";
+            this.colTotalAmount.MinimumWidth = 6;
+            this.colTotalAmount.Name = "colTotalAmount";
+            this.colTotalAmount.ReadOnly = true;
+            // 
+            // lblTransactionTitle
+            // 
+            this.lblTransactionTitle.AutoSize = true;
+            this.lblTransactionTitle.BackColor = System.Drawing.Color.White;
+            this.lblTransactionTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTransactionTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
+            this.lblTransactionTitle.Location = new System.Drawing.Point(21, 0);
+            this.lblTransactionTitle.Name = "lblTransactionTitle";
+            this.lblTransactionTitle.Size = new System.Drawing.Size(109, 25);
+            this.lblTransactionTitle.TabIndex = 2;
+            this.lblTransactionTitle.Text = "Transaction";
+            // 
+            // lblStockTitle
+            // 
+            this.lblStockTitle.AutoSize = true;
+            this.lblStockTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStockTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
+            this.lblStockTitle.Location = new System.Drawing.Point(20, 0);
+            this.lblStockTitle.Name = "lblStockTitle";
+            this.lblStockTitle.Size = new System.Drawing.Size(58, 25);
+            this.lblStockTitle.TabIndex = 2;
+            this.lblStockTitle.Text = "Stock";
+            // 
             // FormDashboard
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -934,8 +1017,10 @@
             this.pnlMainWorkspaceAdn.ResumeLayout(false);
             this.pnlDashboardContentAdn.ResumeLayout(false);
             this.guna2Panel2.ResumeLayout(false);
+            this.guna2Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.pnlTransactions.ResumeLayout(false);
+            this.pnlTransactions.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvStockDashbrd)).EndInit();
             this.pnlLowStock.ResumeLayout(false);
             this.pnlLowStock.PerformLayout();
@@ -1011,5 +1096,12 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn StockQuantity;
         private System.Windows.Forms.DataGridViewTextBoxColumn UnitName;
         private System.Windows.Forms.DataGridViewTextBoxColumn SellingPrice;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSaleId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSaleDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colCashier;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colPaymentMethod;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colTotalAmount;
+        private System.Windows.Forms.Label lblTransactionTitle;
+        private System.Windows.Forms.Label lblStockTitle;
     }
 }

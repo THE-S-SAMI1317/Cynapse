@@ -53,7 +53,7 @@
             this.lblTitle.Location = new System.Drawing.Point(33, 27);
             this.lblTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(236, 32);
+            this.lblTitle.Size = new System.Drawing.Size(293, 41);
             this.lblTitle.TabIndex = 14;
             this.lblTitle.Text = "Edit Medicine Form";
             // 
@@ -65,7 +65,7 @@
             this.lblSubtitle.Location = new System.Drawing.Point(33, 77);
             this.lblSubtitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSubtitle.Name = "lblSubtitle";
-            this.lblSubtitle.Size = new System.Drawing.Size(302, 19);
+            this.lblSubtitle.Size = new System.Drawing.Size(393, 25);
             this.lblSubtitle.TabIndex = 15;
             this.lblSubtitle.Text = "Edit medicine details below to update inventory.";
             // 
@@ -77,7 +77,7 @@
             this.lblMedicineName.Location = new System.Drawing.Point(33, 126);
             this.lblMedicineName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblMedicineName.Name = "lblMedicineName";
-            this.lblMedicineName.Size = new System.Drawing.Size(108, 19);
+            this.lblMedicineName.Size = new System.Drawing.Size(143, 25);
             this.lblMedicineName.TabIndex = 16;
             this.lblMedicineName.Text = "Medicine Name";
             // 
@@ -112,7 +112,7 @@
             this.lblSellingPrice.Location = new System.Drawing.Point(33, 218);
             this.lblSellingPrice.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSellingPrice.Name = "lblSellingPrice";
-            this.lblSellingPrice.Size = new System.Drawing.Size(116, 19);
+            this.lblSellingPrice.Size = new System.Drawing.Size(153, 25);
             this.lblSellingPrice.TabIndex = 18;
             this.lblSellingPrice.Text = "Selling Price (৳)";
             // 
@@ -146,7 +146,7 @@
             this.lblStockQuantity.Location = new System.Drawing.Point(324, 218);
             this.lblStockQuantity.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblStockQuantity.Name = "lblStockQuantity";
-            this.lblStockQuantity.Size = new System.Drawing.Size(103, 19);
+            this.lblStockQuantity.Size = new System.Drawing.Size(134, 25);
             this.lblStockQuantity.TabIndex = 20;
             this.lblStockQuantity.Text = "Stock Quantity";
             // 
@@ -177,7 +177,7 @@
             this.lblUnitName.Location = new System.Drawing.Point(33, 310);
             this.lblUnitName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblUnitName.Name = "lblUnitName";
-            this.lblUnitName.Size = new System.Drawing.Size(77, 19);
+            this.lblUnitName.Size = new System.Drawing.Size(102, 25);
             this.lblUnitName.TabIndex = 22;
             this.lblUnitName.Text = "Unit Name";
             // 
@@ -206,7 +206,7 @@
             this.lblManufacturer.Location = new System.Drawing.Point(324, 310);
             this.lblManufacturer.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblManufacturer.Name = "lblManufacturer";
-            this.lblManufacturer.Size = new System.Drawing.Size(94, 19);
+            this.lblManufacturer.Size = new System.Drawing.Size(125, 25);
             this.lblManufacturer.TabIndex = 24;
             this.lblManufacturer.Text = "Manufacturer";
             // 
@@ -245,6 +245,7 @@
             this.btnSaveMedicine.Size = new System.Drawing.Size(152, 48);
             this.btnSaveMedicine.TabIndex = 26;
             this.btnSaveMedicine.Text = "Update";
+            this.btnSaveMedicine.Click += new System.EventHandler(this.btnSaveMedicine_Click);
             // 
             // btnCancel
             // 
@@ -266,10 +267,11 @@
             this.btnCancel.Size = new System.Drawing.Size(128, 48);
             this.btnCancel.TabIndex = 27;
             this.btnCancel.Text = "Cancel";
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // FormEditMed
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(246)))), ((int)(((byte)(243)))));
             this.ClientSize = new System.Drawing.Size(630, 505);

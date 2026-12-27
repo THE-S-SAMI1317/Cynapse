@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
@@ -9,25 +9,27 @@ namespace Cynapse
     {
         bool passwordVisible = false;
 
-      
-        public static string LoggedInUserId = "";  
-        public static string LoggedInUserName = ""; 
-        public static string LoggedInUserRole = ""; 
+
+        public static string LoggedInUserId = "";
+        public static string LoggedInUserName = "";
+        public static string LoggedInUserRole = "";
 
         public Login()
         {
             InitializeComponent();
 
 
-            txtPassword.IconRightClick += txtPassword_IconRightClick;
-            txtUsername.KeyDown += Input_KeyDown;
-            txtPassword.KeyDown += Input_KeyDown;
-            Shown += Login_Shown;
+            this.FormClosing += Login_FormClosing;
         }
 
         private void Login_Shown(object sender, EventArgs e)
         {
             txtUsername.Focus();
+        }
+
+        private void Login_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            Environment.Exit(0);
         }
 
         private void txtPassword_IconRightClick(object sender, EventArgs e)
@@ -86,6 +88,7 @@ namespace Cynapse
         }
 
 
+
         private void btnLogin_Click(object sender, EventArgs e)
         {
             string username = txtUsername.Text.Trim();
@@ -136,8 +139,6 @@ namespace Cynapse
             }
 
 
-            // Connect to database and check username + password
-            // Table: UserTbl   Columns: 0 = UserId, 1 = Name, 3 = Password, 5 = IsActive
             if (validUser)
             {
                 FormDialog.ShowMessage("Welcome, " + LoggedInUserName + "!", "Cynapse Login", "Info");

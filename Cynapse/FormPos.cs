@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -8,11 +8,10 @@ namespace Cynapse
 {
     public partial class pos : Form
     {
-        
         private DataAccess Da { get; set; }
 
-                                 // simple clas to hold meidicne data will be load from database 
-        class MedicineRow
+                                        // Simple class to hold medicine data loaded from the database
+        private sealed class MedicineRow
         {
             public int MedicineId;
             public string MedicineName = "";
@@ -22,8 +21,8 @@ namespace Cynapse
             public decimal SellingPrice = 0;
         }
 
-                                     // same to one medi added to cart
-        class CartItem
+                            //  one medicine added to the cart
+        private sealed class CartItem
         {
             public int MedicineId;
             public string Name = "";
@@ -33,50 +32,49 @@ namespace Cynapse
             public decimal Discount = 0;
         }
 
-        // Lists to store loaded medicines and current cart items
-        List<MedicineRow> _medicines = new List<MedicineRow>();
-        List<CartItem> _cart = new List<CartItem>();
-        string _activeCategory = "All";
-        decimal _orderDiscount = 0;
-        int _invoiceSeq = 1;
+        
+        private List<MedicineRow> Medicines { get; } = new List<MedicineRow>();
+        private List<CartItem> Cart { get; } = new List<CartItem>();
+        private string ActiveCategory { get; set; } = "All";
+        private decimal OrderDiscount { get; set; } = 0;
+        private int InvoiceSeq { get; set; } = 1;
 
         public pos()
         {
             InitializeComponent();
-            this.Da = new DataAccess(); 
+            this.Da = new DataAccess();
         }
 
-        // Runs when the POS form opens
-        private void pos_Load(object sender, EventArgs e)
+                    // Runs when the POS form opens
+        
+        private void posLoad(object sender, EventArgs e)
         {
             lblCashier.Text = "Cashier: " + Login.LoggedInUserName + " (" + Login.LoggedInUserRole + ")";
-            LoadNextInvoiceNumber(); 
-            LoadMedicines();         
-            ResetOrderState();                   // set eerything to 0
+            LoadNextInvoiceNumber();
+            LoadMedicines();
+            ResetOrderState(); 
             txtSearchMedicine.Focus();
         }
 
-        // Load medicines dynamically from MedicineTbl, MedUnitTbl, and ManufacturerTbl
         private void LoadMedicines()
-        {                   // medicineid , medicine name, stock quality, selling price lagbe 
-            
+        {
             string query = @"SELECT m.MedicineId, m.MedicineName, m.StockQuantity, m.SellingPrice,
                                     u.UnitName, mf.ManufacturerName
                              FROM MedicineTbl m
                              INNER JOIN MedUnitTbl u ON m.UnitId = u.UnitId
                              INNER JOIN ManufacturerTbl mf ON m.ManufacturerId = mf.ManufacturerId
-                             WHERE 1=1";  // it makes it easy to add (AND) conditions in down.
+                             WHERE 1=1";
 
             List<SqlParameter> parameters = new List<SqlParameter>();
 
-            // Filter by category button if not "All"
-            if (_activeCategory != "All")
+                                             // Filter category
+            if (this.ActiveCategory != "All")
             {
                 query = query + " AND u.UnitName LIKE @UnitName";
-                parameters.Add(new SqlParameter("@UnitName", "%" + _activeCategory + "%"));
+                parameters.Add(new SqlParameter("@UnitName", "%" + this.ActiveCategory + "%"));
             }
-
-            // Filter by search box text if user typed anything
+    
+                                             // Filter search box if anything is typed
             string search = txtSearchMedicine.Text.Trim();
             if (search != "")
             {
@@ -86,17 +84,15 @@ namespace Cynapse
 
             query = query + " ORDER BY m.MedicineName;";
 
-            // Run the query using DataAccess connection
             SqlCommand cmd = new SqlCommand(query, this.Da.Sqlcon);
             cmd.Parameters.AddRange(parameters.ToArray());
             SqlDataAdapter sda = new SqlDataAdapter(cmd);
             DataTable dt = new DataTable();
             sda.Fill(dt);
 
-            _medicines.Clear();
+            this.Medicines.Clear();
             dgvSearchMedicines.Rows.Clear();
 
-            // Loop through every row from database and show it in dgvSearchMedicines
             for (int i = 0; i < dt.Rows.Count; i++)
             {
                 DataRow row = dt.Rows[i];
@@ -109,7 +105,7 @@ namespace Cynapse
                 med.StockQuantity = Convert.ToInt32(row["StockQuantity"]);
                 med.SellingPrice = Convert.ToDecimal(row["SellingPrice"]);
 
-                _medicines.Add(med);
+                this.Medicines.Add(med);
 
                 string displayText = med.MedicineName + "\n" + med.UnitName + " • " + med.ManufacturerName;
                 dgvSearchMedicines.Rows.Add(
@@ -119,16 +115,14 @@ namespace Cynapse
             }
         }
 
-        // Get the next invoice number dynamically from SalesTbl
         private void LoadNextInvoiceNumber()
         {
             DataTable dt = this.Da.ExecutQueryTable("SELECT ISNULL(MAX(SaleId), 0) + 1 FROM SalesTbl;");
-            _invoiceSeq = Convert.ToInt32(dt.Rows[0][0]);
-            lblCartTitle.Text = "Cart (Invoice: #INV-" + DateTime.Now.Year + "-" + _invoiceSeq.ToString("0000") + ")";
+            this.InvoiceSeq = Convert.ToInt32(dt.Rows[0][0]);
+            lblCartTitle.Text = "Cart (Invoice: #INV-" + DateTime.Now.Year + "-" + this.InvoiceSeq.ToString("0000") + ")";
         }
 
-        // Convert money text like "৳500.00" into a decimal number
-        decimal ParseAmount(string text)
+        private decimal ParseAmount(string text)
         {
             string cleanedText = text.Replace("৳", "").Replace(",", "").Trim();
             decimal amount;
@@ -139,14 +133,14 @@ namespace Cynapse
                 return 0;
         }
 
-        // Reset cart, payment method, and all summary labels to zero
-        void ResetOrderState()
+                                                        // Reset cart, payment method, and all summary labels to 0
+        private void ResetOrderState()
         {
-            _cart.Clear();
+            this.Cart.Clear();
             dgvCart.Rows.Clear();
             txtAmountReceived.Clear();
             btnPayCash.Checked = true;
-            _orderDiscount = 0;
+            this.OrderDiscount = 0;
 
             lblItemsCountValue.Text = "0 Items / 0 Units";
             lblSubtotalValue.Text = "৳0.00";
@@ -157,17 +151,17 @@ namespace Cynapse
             lblCartTotalsSummary.Text = "Total Items: 0   |   Total Units: 0";
         }
 
-        // Calculate the final payable amount from all items in _cart
-        decimal GetFinalPayable()
+                                                     // Calculate final payable total
+        private decimal GetFinalPayable()
         {
             decimal total = 0;
-            for (int i = 0; i < _cart.Count; i++)
+            for (int i = 0; i < this.Cart.Count; i++)
             {
-                CartItem item = _cart[i];
+                CartItem item = this.Cart[i];
                 total = total + (item.UnitPrice * item.Quantity) - item.Discount;
             }
 
-            total = total - _orderDiscount;
+            total = total - this.OrderDiscount;
             if (total < 0)
             {
                 total = 0;
@@ -176,14 +170,13 @@ namespace Cynapse
             return total;
         }
 
-        // Show all _cart items in dgvCart and update billing labels
-        void RefreshCart()
+        private void RefreshCart()
         {
             dgvCart.Rows.Clear();
 
-            for (int i = 0; i < _cart.Count; i++)
+            for (int i = 0; i < this.Cart.Count; i++)
             {
-                CartItem item = _cart[i];
+                CartItem item = this.Cart[i];
                 decimal lineTotal = (item.UnitPrice * item.Quantity) - item.Discount;
 
                 dgvCart.Rows.Add(
@@ -200,17 +193,16 @@ namespace Cynapse
             UpdateTotals();
         }
 
-        // Calculate and display subtotal, discount, payable, and change due
-        void UpdateTotals()
+        private void UpdateTotals()
         {
-            int totalItems = _cart.Count;
+            int totalItems = this.Cart.Count;
             int totalUnits = 0;
             decimal subtotal = 0;
-            decimal totalDiscount = _orderDiscount;
+            decimal totalDiscount = this.OrderDiscount;
 
-            for (int i = 0; i < _cart.Count; i++)
+            for (int i = 0; i < this.Cart.Count; i++)
             {
-                CartItem item = _cart[i];
+                CartItem item = this.Cart[i];
                 totalUnits = totalUnits + item.Quantity;
                 subtotal = subtotal + (item.UnitPrice * item.Quantity);
                 totalDiscount = totalDiscount + item.Discount;
@@ -229,7 +221,6 @@ namespace Cynapse
             lblFinalPayableValue.Text = "৳" + payable.ToString("0.00");
             lblCartTotalsSummary.Text = "Total Items: " + totalItems + "   |   Total Units: " + totalUnits;
 
-            // Update change due based on amount received
             decimal received = ParseAmount(txtAmountReceived.Text);
             decimal change = received - payable;
             if (change < 0)
@@ -239,42 +230,40 @@ namespace Cynapse
             lblChangeDueValue.Text = "৳" + change.ToString("0.00");
         }
 
-        // Add a medicine from _medicines into _cart
-        void AddMedicineToCart(int rowIndex)
+        private void AddMedicineToCart(int rowIndex)
         {
-            if (rowIndex < 0 || rowIndex >= _medicines.Count)
+            if (rowIndex < 0 || rowIndex >= this.Medicines.Count)
             {
                 return;
             }
 
-            MedicineRow med = _medicines[rowIndex];
+            MedicineRow med = this.Medicines[rowIndex];
 
-            // Check if medicine is out of stock
+                                                     // Check out of stock or not
             if (med.StockQuantity <= 0)
             {
                 FormDialog.ShowMessage(med.MedicineName + " is out of stock.", "Cynapse POS", "Warning");
                 return;
             }
 
-            // Check if medicine is already in the cart
+                                                                 // Check if the medicine is already in cart
             bool found = false;
-            for (int i = 0; i < _cart.Count; i++)
+            for (int i = 0; i < this.Cart.Count; i++)
             {
-                if (_cart[i].MedicineId == med.MedicineId)
+                if (this.Cart[i].MedicineId == med.MedicineId)
                 {
-                    if (_cart[i].Quantity >= med.StockQuantity)
+                    if (this.Cart[i].Quantity >= med.StockQuantity)
                     {
                         FormDialog.ShowMessage("Cannot add more. Only " + med.StockQuantity + " in stock.", "Cynapse POS", "Warning");
                         return;
                     }
 
-                    _cart[i].Quantity = _cart[i].Quantity + 1;
+                    this.Cart[i].Quantity = this.Cart[i].Quantity + 1;
                     found = true;
                     break;
                 }
             }
 
-            // If not in cart yet, add it as a new item with Quantity = 1
             if (found == false)
             {
                 CartItem item = new CartItem();
@@ -284,60 +273,57 @@ namespace Cynapse
                 item.Quantity = 1;
                 item.AvailableStock = med.StockQuantity;
                 item.Discount = 0;
-                _cart.Add(item);
+                this.Cart.Add(item);
             }
 
             RefreshCart();
         }
 
-        // Prepare for the next customer sale
-        void StartNewSale()
+        private void StartNewSale()
         {
             ResetOrderState();
-            _invoiceSeq = _invoiceSeq + 1;
-            lblCartTitle.Text = "Cart (Invoice: #INV-" + DateTime.Now.Year + "-" + _invoiceSeq.ToString("0000") + ")";
+            this.InvoiceSeq = this.InvoiceSeq + 1;
+            lblCartTitle.Text = "Cart (Invoice: #INV-" + DateTime.Now.Year + "-" + this.InvoiceSeq.ToString("0000") + ")";
             txtSearchMedicine.Focus();
         }
 
-        // Search box: reload medicines whenever text changes
-        private void txtSearchMedicine_TextChanged(object sender, EventArgs e)
+                                        // Search box when medicine text changes
+        private void txtSearchMedicineTextChanged(object sender, EventArgs e)
         {
             LoadMedicines();
         }
 
-        // Category buttons: filter medicines by unit category
-        private void btnCatAll_Click(object sender, EventArgs e)
+        private void btnCatAllClick(object sender, EventArgs e)
         {
-            _activeCategory = "All";
+            this.ActiveCategory = "All";
             LoadMedicines();
         }
 
-        private void btnCatTablets_Click(object sender, EventArgs e)
+        private void btnCatTabletsClick(object sender, EventArgs e)
         {
-            _activeCategory = "Tablet";
+            this.ActiveCategory = "Tablet";
             LoadMedicines();
         }
 
-        private void btnCatCapsules_Click(object sender, EventArgs e)
+        private void btnCatCapsulesClick(object sender, EventArgs e)
         {
-            _activeCategory = "Capsule";
+            this.ActiveCategory = "Capsule";
             LoadMedicines();
         }
 
-        private void btnCatSyrups_Click(object sender, EventArgs e)
+        private void btnCatSyrupsClick(object sender, EventArgs e)
         {
-            _activeCategory = "Syrup";
+            this.ActiveCategory = "Syrup";
             LoadMedicines();
         }
 
-        private void btnCatInjections_Click(object sender, EventArgs e)
+        private void btnCatInjectionsClick(object sender, EventArgs e)
         {
-            _activeCategory = "Injection";
+            this.ActiveCategory = "Injection";
             LoadMedicines();
         }
 
-        // Search table: click "Add" button (column 3) to add medicine to cart
-        private void dgvSearchMedicines_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvSearchMedicinesCellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0 && e.ColumnIndex == 3)
             {
@@ -345,27 +331,26 @@ namespace Cynapse
             }
         }
 
-        // Cart table: handle "-", "+", and "Remove" button clicks
-        private void dgvCart_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvCartCellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || e.RowIndex >= _cart.Count)
+            if (e.RowIndex < 0 || e.RowIndex >= this.Cart.Count)
             {
                 return;
             }
 
-            CartItem item = _cart[e.RowIndex];
+            CartItem item = this.Cart[e.RowIndex];
 
-            // Column 2 is "-" button
+            
             if (e.ColumnIndex == 2)
             {
                 item.Quantity = item.Quantity - 1;
                 if (item.Quantity <= 0)
                 {
-                    _cart.RemoveAt(e.RowIndex);
+                    this.Cart.RemoveAt(e.RowIndex);
                 }
                 RefreshCart();
             }
-            // Column 4 is "+" button
+            
             else if (e.ColumnIndex == 4)
             {
                 if (item.Quantity < item.AvailableStock)
@@ -378,56 +363,52 @@ namespace Cynapse
                     FormDialog.ShowMessage("Cannot add more. Only " + item.AvailableStock + " in stock.", "Cynapse POS", "Warning");
                 }
             }
-            // Column 7 is Remove icon button
+            
             else if (e.ColumnIndex == 7)
             {
-                _cart.RemoveAt(e.RowIndex);
+                this.Cart.RemoveAt(e.RowIndex);
                 RefreshCart();
             }
         }
 
-        // Quick cash buttons: add 50, 100, 500 or clear received amount
-        private void btnQuick50_Click(object sender, EventArgs e)
+        
+        private void btnQuick50Click(object sender, EventArgs e)
         {
             decimal current = ParseAmount(txtAmountReceived.Text);
             txtAmountReceived.Text = (current + 50).ToString("0.00");
         }
 
-        private void btnQuick100_Click(object sender, EventArgs e)
+        private void btnQuick100Click(object sender, EventArgs e)
         {
             decimal current = ParseAmount(txtAmountReceived.Text);
             txtAmountReceived.Text = (current + 100).ToString("0.00");
         }
 
-        private void btnQuick500_Click(object sender, EventArgs e)
+        private void btnQuick500Click(object sender, EventArgs e)
         {
             decimal current = ParseAmount(txtAmountReceived.Text);
             txtAmountReceived.Text = (current + 500).ToString("0.00");
         }
 
-        private void btnQuickClear_Click(object sender, EventArgs e)
+        private void btnQuickClearClick(object sender, EventArgs e)
         {
             txtAmountReceived.Clear();
         }
 
-        // Discount button: ask user for discount amount and update totals
-        private void btnCartDiscount_Click(object sender, EventArgs e)
+        private void btnCartDiscountClick(object sender, EventArgs e)
         {
-            // Step 1: check cart is not empty
-            if (_cart.Count == 0)
+            if (this.Cart.Count == 0)
             {
                 FormDialog.ShowMessage("Add at least one medicine to the cart first.", "Discount", "Warning");
                 return;
             }
 
-            // Step 2: ask the user to enter a discount amount
             string input = FormDialog.ShowInput("Enter discount amount (৳):", "Apply Discount");
             if (input == "")
             {
                 return;
             }
 
-            // Step 3: convert text to decimal and check it is valid
             decimal discount = 0;
             bool ok = decimal.TryParse(input, out discount);
             if (ok == false || discount < 0)
@@ -436,31 +417,26 @@ namespace Cynapse
                 return;
             }
 
-            // Step 4: save the discount and update all totals
-            _orderDiscount = discount;
+            this.OrderDiscount = discount;
             UpdateTotals();
         }
 
-        // Amount received box: update change due whenever text changes
-        private void txtAmountReceived_TextChanged(object sender, EventArgs e)
+        private void txtAmountReceivedTextChanged(object sender, EventArgs e)
         {
             UpdateTotals();
         }
 
-        private void btnCompleteSale_Click(object sender, EventArgs e)
+        private void btnCompleteSaleClick(object sender, EventArgs e)
         {
-            // Step 1: check cart is not empty
-            if (_cart.Count == 0)
+            if (this.Cart.Count == 0)
             {
                 FormDialog.ShowMessage("Add at least one medicine to the cart before completing the sale.", "Cynapse POS", "Warning");
                 return;
             }
 
-            // Step 2: calculate total payable and amount received
             decimal payable = GetFinalPayable();
             decimal received = ParseAmount(txtAmountReceived.Text);
 
-            // Step 3: check amount received is enough
             if (received < payable)
             {
                 FormDialog.ShowMessage("Amount received (৳" + received.ToString("0.00") + ") is less than Final Payable (৳" + payable.ToString("0.00") + ").", "Cynapse POS", "Warning");
@@ -468,7 +444,6 @@ namespace Cynapse
                 return;
             }
 
-            // Step 4: find payment method (Cash / Card / bKash)
             string method = "Cash";
             if (btnPayCard.Checked == true)
             {
@@ -479,10 +454,9 @@ namespace Cynapse
                 method = "bKash/MFS";
             }
 
-            // Step 5: update medicine stock dynamically in the database
-            for (int i = 0; i < _cart.Count; i++)
+            for (int i = 0; i < this.Cart.Count; i++)
             {
-                CartItem item = _cart[i];
+                CartItem item = this.Cart[i];
                 string updateSql = "UPDATE MedicineTbl SET StockQuantity = StockQuantity - @Qty WHERE MedicineId = @MedId;";
                 SqlCommand cmd = new SqlCommand(updateSql, this.Da.Sqlcon);
                 cmd.Parameters.AddWithValue("@Qty", item.Quantity);
@@ -490,86 +464,72 @@ namespace Cynapse
                 cmd.ExecuteNonQuery();
             }
 
-            // Step 6: calculate change amount
             decimal change = received - payable;
 
-            // Step 7: show the success message
             string message = "Sale completed!\n" +
-                "Invoice: #INV-" + DateTime.Now.Year + "-" + _invoiceSeq.ToString("0000") + "\n" +
+                "Invoice: #INV-" + DateTime.Now.Year + "-" + this.InvoiceSeq.ToString("0000") + "\n" +
                 "Total: ৳" + payable.ToString("0.00") + " (" + method + ")\n" +
                 "Change Due: ৳" + change.ToString("0.00");
 
-            if (chkAutoPrint.Checked == true)
-            {
-                message = message + "\nReceipt queued for printing.";
-            }
-
             FormDialog.ShowMessage(message, "Cynapse POS", "Info");
 
-            // Step 8: start new sale and reload medicines to show updated stock
             StartNewSale();
             LoadMedicines();
         }
 
-        private void btnClearOrder_Click(object sender, EventArgs e)
+        private void btnClearOrderClick(object sender, EventArgs e)
         {
-            // Step 1: ask confirmation first, so order is not cleared by mistake
             DialogResult answer = FormDialog.ShowConfirm("Are you sure you want to clear this order?", "Clear Order");
             if (answer == DialogResult.No)
             {
                 return;
             }
 
-            // Step 2: reset cart, payment method, and all labels
             ResetOrderState();
-
-            // Step 3: put cursor back in search box
             txtSearchMedicine.Focus();
         }
 
-        private void btnNavDashboard_Click(object sender, EventArgs e)
+        private void btnNavDashboardClick(object sender, EventArgs e)
         {
-            FormDashboard dashboard = new FormDashboard();
+            FormDashboardEmployee dashboard = new FormDashboardEmployee();
             dashboard.Show();
             this.Close();
         }
 
-        private void btnNavInventory_Click(object sender, EventArgs e)
+        private void btnNavInventoryClick(object sender, EventArgs e)
         {
             FormInventory inventory = new FormInventory();
             inventory.Show();
             this.Close();
         }
 
-        private void btnNavPurchases_Click(object sender, EventArgs e)
+        private void btnNavPurchasesClick(object sender, EventArgs e)
         {
             FormPurchase purchase = new FormPurchase();
             purchase.Show();
             this.Close();
         }
 
-        private void btnReturnLogin_Click(object sender, EventArgs e)
+        private void btnReturnLoginClick(object sender, EventArgs e)
         {
             Login login = new Login();
             login.Show();
             this.Close();
         }
 
-        private void btnTitleClose_Click(object sender, EventArgs e)
+        private void btnTitleCloseClick(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void btnLogoutClick(object sender, EventArgs e)
         {
             Login login = new Login();
             login.Show();
             this.Close();
         }
 
-        private void btnLogout_Click(object sender, EventArgs e)
-        {
-            Login login = new Login();
-            login.Show();
-            this.Close();
-        }
-
-        private void btnSupplier_Click(object sender, EventArgs e)
+        private void btnSupplierClick(object sender, EventArgs e)
         {
             FormSupplier suppliers = new FormSupplier();
             suppliers.Show();

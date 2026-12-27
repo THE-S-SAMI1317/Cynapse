@@ -1,4 +1,4 @@
-namespace Cynapse
+﻿namespace Cynapse
 {
     partial class pos
     {
@@ -29,15 +29,14 @@ namespace Cynapse
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(pos));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlHeader = new Guna.UI2.WinForms.Guna2Panel();
             this.btnReturnLogin = new Guna.UI2.WinForms.Guna2Button();
-            this.btnNotifications = new Guna.UI2.WinForms.Guna2Button();
             this.lblCashier = new System.Windows.Forms.Label();
             this.lblPageTitle = new System.Windows.Forms.Label();
             this.pnlTitleBar = new Guna.UI2.WinForms.Guna2Panel();
@@ -47,13 +46,9 @@ namespace Cynapse
             this.lblAppTitle = new System.Windows.Forms.Label();
             this.picAppIcon = new System.Windows.Forms.PictureBox();
             this.pnlSidebar = new Guna.UI2.WinForms.Guna2Panel();
-            this.btnSupplier = new Guna.UI2.WinForms.Guna2Button();
             this.pnlActiveIndicator = new Guna.UI2.WinForms.Guna2Panel();
             this.pnlDivider2 = new Guna.UI2.WinForms.Guna2Panel();
             this.btnLogout = new Guna.UI2.WinForms.Guna2Button();
-            this.btnNavCustomers = new Guna.UI2.WinForms.Guna2Button();
-            this.btnNavPurchases = new Guna.UI2.WinForms.Guna2Button();
-            this.btnNavInventory = new Guna.UI2.WinForms.Guna2Button();
             this.btnNavPos = new Guna.UI2.WinForms.Guna2Button();
             this.btnNavDashboard = new Guna.UI2.WinForms.Guna2Button();
             this.pnlLogoDivider = new Guna.UI2.WinForms.Guna2Panel();
@@ -92,8 +87,6 @@ namespace Cynapse
             this.colCartRemove = new System.Windows.Forms.DataGridViewImageColumn();
             this.lblCartTitle = new System.Windows.Forms.Label();
             this.pnlBillingCard = new Guna.UI2.WinForms.Guna2Panel();
-            this.chkSendSms = new Guna.UI2.WinForms.Guna2CheckBox();
-            this.chkAutoPrint = new Guna.UI2.WinForms.Guna2CheckBox();
             this.btnClearOrder = new Guna.UI2.WinForms.Guna2Button();
             this.btnCompleteSale = new Guna.UI2.WinForms.Guna2Button();
             this.pnlChangeDue = new Guna.UI2.WinForms.Guna2Panel();
@@ -143,7 +136,6 @@ namespace Cynapse
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(243)))), ((int)(((byte)(246)))));
             this.pnlHeader.Controls.Add(this.btnReturnLogin);
-            this.pnlHeader.Controls.Add(this.btnNotifications);
             this.pnlHeader.Controls.Add(this.lblCashier);
             this.pnlHeader.Controls.Add(this.lblPageTitle);
             this.pnlHeader.CustomBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
@@ -173,27 +165,7 @@ namespace Cynapse
             this.btnReturnLogin.Name = "btnReturnLogin";
             this.btnReturnLogin.Size = new System.Drawing.Size(30, 30);
             this.btnReturnLogin.TabIndex = 11;
-            this.btnReturnLogin.Click += new System.EventHandler(this.btnReturnLogin_Click);
-            // 
-            // btnNotifications
-            // 
-            this.btnNotifications.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnNotifications.BorderRadius = 6;
-            this.btnNotifications.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnNotifications.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnNotifications.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnNotifications.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnNotifications.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnNotifications.FillColor = System.Drawing.Color.Transparent;
-            this.btnNotifications.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnNotifications.ForeColor = System.Drawing.Color.White;
-            this.btnNotifications.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.btnNotifications.Image = ((System.Drawing.Image)(resources.GetObject("btnNotifications.Image")));
-            this.btnNotifications.ImageSize = new System.Drawing.Size(18, 18);
-            this.btnNotifications.Location = new System.Drawing.Point(990, 17);
-            this.btnNotifications.Name = "btnNotifications";
-            this.btnNotifications.Size = new System.Drawing.Size(30, 30);
-            this.btnNotifications.TabIndex = 10;
+            this.btnReturnLogin.Click += new System.EventHandler(this.btnReturnLoginClick);
             // 
             // lblCashier
             // 
@@ -250,7 +222,7 @@ namespace Cynapse
             this.btnTitleClose.Size = new System.Drawing.Size(36, 29);
             this.btnTitleClose.TabIndex = 4;
             this.btnTitleClose.TabStop = false;
-            this.btnTitleClose.Click += new System.EventHandler(this.btnTitleClose_Click);
+            this.btnTitleClose.Click += new System.EventHandler(this.btnTitleCloseClick);
             // 
             // btnTitleMax
             // 
@@ -303,13 +275,9 @@ namespace Cynapse
             // 
             // pnlSidebar
             // 
-            this.pnlSidebar.Controls.Add(this.btnSupplier);
             this.pnlSidebar.Controls.Add(this.pnlActiveIndicator);
             this.pnlSidebar.Controls.Add(this.pnlDivider2);
             this.pnlSidebar.Controls.Add(this.btnLogout);
-            this.pnlSidebar.Controls.Add(this.btnNavCustomers);
-            this.pnlSidebar.Controls.Add(this.btnNavPurchases);
-            this.pnlSidebar.Controls.Add(this.btnNavInventory);
             this.pnlSidebar.Controls.Add(this.btnNavPos);
             this.pnlSidebar.Controls.Add(this.btnNavDashboard);
             this.pnlSidebar.Controls.Add(this.pnlLogoDivider);
@@ -320,31 +288,6 @@ namespace Cynapse
             this.pnlSidebar.Name = "pnlSidebar";
             this.pnlSidebar.Size = new System.Drawing.Size(250, 716);
             this.pnlSidebar.TabIndex = 7;
-            // 
-            // btnSupplier
-            // 
-            this.btnSupplier.AccessibleName = "";
-            this.btnSupplier.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSupplier.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnSupplier.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnSupplier.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnSupplier.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnSupplier.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnSupplier.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSupplier.ForeColor = System.Drawing.Color.White;
-            this.btnSupplier.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnSupplier.Image = global::Cynapse.Properties.Resources.local_shipping_icon;
-            this.btnSupplier.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnSupplier.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnSupplier.Location = new System.Drawing.Point(10, 368);
-            this.btnSupplier.Name = "btnSupplier";
-            this.btnSupplier.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnSupplier.Size = new System.Drawing.Size(230, 44);
-            this.btnSupplier.TabIndex = 13;
-            this.btnSupplier.Text = "Suppliers";
-            this.btnSupplier.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnSupplier.TextOffset = new System.Drawing.Point(20, 0);
-            this.btnSupplier.Click += new System.EventHandler(this.btnSupplier_Click);
             // 
             // pnlActiveIndicator
             // 
@@ -388,81 +331,7 @@ namespace Cynapse
             this.btnLogout.Text = "Logout";
             this.btnLogout.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnLogout.TextOffset = new System.Drawing.Point(20, 0);
-            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
-            // 
-            // btnNavCustomers
-            // 
-            this.btnNavCustomers.AccessibleName = "";
-            this.btnNavCustomers.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnNavCustomers.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnNavCustomers.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnNavCustomers.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnNavCustomers.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnNavCustomers.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnNavCustomers.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnNavCustomers.ForeColor = System.Drawing.Color.White;
-            this.btnNavCustomers.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnNavCustomers.Image = global::Cynapse.Properties.Resources.manage_accounts_icon;
-            this.btnNavCustomers.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnNavCustomers.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnNavCustomers.Location = new System.Drawing.Point(10, 320);
-            this.btnNavCustomers.Name = "btnNavCustomers";
-            this.btnNavCustomers.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnNavCustomers.Size = new System.Drawing.Size(230, 44);
-            this.btnNavCustomers.TabIndex = 6;
-            this.btnNavCustomers.Text = "Customers";
-            this.btnNavCustomers.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnNavCustomers.TextOffset = new System.Drawing.Point(20, 0);
-            // 
-            // btnNavPurchases
-            // 
-            this.btnNavPurchases.AccessibleName = "";
-            this.btnNavPurchases.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnNavPurchases.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnNavPurchases.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnNavPurchases.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnNavPurchases.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnNavPurchases.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnNavPurchases.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnNavPurchases.ForeColor = System.Drawing.Color.White;
-            this.btnNavPurchases.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnNavPurchases.Image = global::Cynapse.Properties.Resources.shopping_icon;
-            this.btnNavPurchases.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnNavPurchases.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnNavPurchases.Location = new System.Drawing.Point(10, 270);
-            this.btnNavPurchases.Name = "btnNavPurchases";
-            this.btnNavPurchases.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnNavPurchases.Size = new System.Drawing.Size(230, 44);
-            this.btnNavPurchases.TabIndex = 5;
-            this.btnNavPurchases.Text = "Purchases";
-            this.btnNavPurchases.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnNavPurchases.TextOffset = new System.Drawing.Point(20, 0);
-            this.btnNavPurchases.Click += new System.EventHandler(this.btnNavPurchases_Click);
-            // 
-            // btnNavInventory
-            // 
-            this.btnNavInventory.AccessibleName = "";
-            this.btnNavInventory.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnNavInventory.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnNavInventory.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnNavInventory.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnNavInventory.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnNavInventory.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(63)))));
-            this.btnNavInventory.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnNavInventory.ForeColor = System.Drawing.Color.White;
-            this.btnNavInventory.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnNavInventory.Image = global::Cynapse.Properties.Resources.inventory_2_icon;
-            this.btnNavInventory.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnNavInventory.ImageOffset = new System.Drawing.Point(14, 0);
-            this.btnNavInventory.Location = new System.Drawing.Point(10, 220);
-            this.btnNavInventory.Name = "btnNavInventory";
-            this.btnNavInventory.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(61)))), ((int)(((byte)(82)))));
-            this.btnNavInventory.Size = new System.Drawing.Size(230, 44);
-            this.btnNavInventory.TabIndex = 4;
-            this.btnNavInventory.Text = "Inventory";
-            this.btnNavInventory.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnNavInventory.TextOffset = new System.Drawing.Point(20, 0);
-            this.btnNavInventory.Click += new System.EventHandler(this.btnNavInventory_Click);
+            this.btnLogout.Click += new System.EventHandler(this.btnLogoutClick);
             // 
             // btnNavPos
             // 
@@ -511,7 +380,7 @@ namespace Cynapse
             this.btnNavDashboard.Text = "Dashboard";
             this.btnNavDashboard.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnNavDashboard.TextOffset = new System.Drawing.Point(20, 0);
-            this.btnNavDashboard.Click += new System.EventHandler(this.btnNavDashboard_Click);
+            this.btnNavDashboard.Click += new System.EventHandler(this.btnNavDashboardClick);
             // 
             // pnlLogoDivider
             // 
@@ -618,32 +487,32 @@ namespace Cynapse
             this.dgvSearchMedicines.AllowUserToAddRows = false;
             this.dgvSearchMedicines.AllowUserToDeleteRows = false;
             this.dgvSearchMedicines.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.White;
-            this.dgvSearchMedicines.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle13.BackColor = System.Drawing.Color.White;
+            this.dgvSearchMedicines.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle13;
             this.dgvSearchMedicines.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvSearchMedicines.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle14.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle14.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvSearchMedicines.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle14;
             this.dgvSearchMedicines.ColumnHeadersHeight = 30;
             this.dgvSearchMedicines.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colSearchMed,
             this.colSearchStock,
             this.colSearchPrice,
             this.colSearchAdd});
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(249)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvSearchMedicines.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle15.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle15.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            dataGridViewCellStyle15.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(249)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvSearchMedicines.DefaultCellStyle = dataGridViewCellStyle15;
             this.dgvSearchMedicines.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.dgvSearchMedicines.Location = new System.Drawing.Point(14, 134);
             this.dgvSearchMedicines.MultiSelect = false;
@@ -667,6 +536,7 @@ namespace Cynapse
             this.dgvSearchMedicines.ThemeStyle.RowsStyle.Height = 66;
             this.dgvSearchMedicines.ThemeStyle.RowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(249)))), ((int)(((byte)(247)))));
             this.dgvSearchMedicines.ThemeStyle.RowsStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.dgvSearchMedicines.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSearchMedicinesCellClick);
             // 
             // colSearchMed
             // 
@@ -733,6 +603,7 @@ namespace Cynapse
             this.btnCatInjections.TabIndex = 7;
             this.btnCatInjections.Tag = "Injection";
             this.btnCatInjections.Text = "Injections";
+            this.btnCatInjections.Click += new System.EventHandler(this.btnCatInjectionsClick);
             // 
             // btnCatSyrups
             // 
@@ -756,6 +627,7 @@ namespace Cynapse
             this.btnCatSyrups.TabIndex = 6;
             this.btnCatSyrups.Tag = "Syrup";
             this.btnCatSyrups.Text = "Syrups";
+            this.btnCatSyrups.Click += new System.EventHandler(this.btnCatSyrupsClick);
             // 
             // btnCatCapsules
             // 
@@ -779,6 +651,7 @@ namespace Cynapse
             this.btnCatCapsules.TabIndex = 5;
             this.btnCatCapsules.Tag = "Capsule";
             this.btnCatCapsules.Text = "Capsules";
+            this.btnCatCapsules.Click += new System.EventHandler(this.btnCatCapsulesClick);
             // 
             // btnCatTablets
             // 
@@ -802,6 +675,7 @@ namespace Cynapse
             this.btnCatTablets.TabIndex = 4;
             this.btnCatTablets.Tag = "Tablet";
             this.btnCatTablets.Text = "Tablets";
+            this.btnCatTablets.Click += new System.EventHandler(this.btnCatTabletsClick);
             // 
             // btnCatAll
             // 
@@ -826,6 +700,7 @@ namespace Cynapse
             this.btnCatAll.TabIndex = 3;
             this.btnCatAll.Tag = "All";
             this.btnCatAll.Text = "All Medicines";
+            this.btnCatAll.Click += new System.EventHandler(this.btnCatAllClick);
             // 
             // txtSearchMedicine
             // 
@@ -852,6 +727,7 @@ namespace Cynapse
             this.txtSearchMedicine.SelectedText = "";
             this.txtSearchMedicine.Size = new System.Drawing.Size(418, 36);
             this.txtSearchMedicine.TabIndex = 2;
+            this.txtSearchMedicine.TextChanged += new System.EventHandler(this.txtSearchMedicineTextChanged);
             // 
             // lblSearchSubtitle
             // 
@@ -924,6 +800,7 @@ namespace Cynapse
             this.btnCartDiscount.TabIndex = 6;
             this.btnCartDiscount.Text = "Discount";
             this.btnCartDiscount.TextFormatNoPrefix = true;
+            this.btnCartDiscount.Click += new System.EventHandler(this.btnCartDiscountClick);
             // 
             // lblCartTotalsSummary
             // 
@@ -953,19 +830,19 @@ namespace Cynapse
             this.dgvCart.AllowUserToAddRows = false;
             this.dgvCart.AllowUserToDeleteRows = false;
             this.dgvCart.AllowUserToResizeRows = false;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.White;
-            this.dgvCart.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle16.BackColor = System.Drawing.Color.White;
+            this.dgvCart.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle16;
             this.dgvCart.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvCart.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle17.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle17.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle17.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            dataGridViewCellStyle17.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle17.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            dataGridViewCellStyle17.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvCart.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle17;
             this.dgvCart.ColumnHeadersHeight = 30;
             this.dgvCart.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colCartItem,
@@ -976,14 +853,14 @@ namespace Cynapse
             this.colCartDisc,
             this.colCartTotal,
             this.colCartRemove});
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvCart.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle18.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle18.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            dataGridViewCellStyle18.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle18.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
+            dataGridViewCellStyle18.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            dataGridViewCellStyle18.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvCart.DefaultCellStyle = dataGridViewCellStyle18;
             this.dgvCart.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.dgvCart.Location = new System.Drawing.Point(14, 40);
             this.dgvCart.MultiSelect = false;
@@ -1007,6 +884,7 @@ namespace Cynapse
             this.dgvCart.ThemeStyle.RowsStyle.Height = 48;
             this.dgvCart.ThemeStyle.RowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.dgvCart.ThemeStyle.RowsStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.dgvCart.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCartCellClick);
             // 
             // colCartItem
             // 
@@ -1098,8 +976,6 @@ namespace Cynapse
             this.pnlBillingCard.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(224)))), ((int)(((byte)(231)))));
             this.pnlBillingCard.BorderRadius = 8;
             this.pnlBillingCard.BorderThickness = 1;
-            this.pnlBillingCard.Controls.Add(this.chkSendSms);
-            this.pnlBillingCard.Controls.Add(this.chkAutoPrint);
             this.pnlBillingCard.Controls.Add(this.btnClearOrder);
             this.pnlBillingCard.Controls.Add(this.btnCompleteSale);
             this.pnlBillingCard.Controls.Add(this.pnlChangeDue);
@@ -1134,48 +1010,6 @@ namespace Cynapse
             this.pnlBillingCard.Size = new System.Drawing.Size(304, 598);
             this.pnlBillingCard.TabIndex = 11;
             // 
-            // chkSendSms
-            // 
-            this.chkSendSms.AutoSize = true;
-            this.chkSendSms.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(122)))), ((int)(((byte)(111)))));
-            this.chkSendSms.CheckedState.BorderRadius = 3;
-            this.chkSendSms.CheckedState.BorderThickness = 0;
-            this.chkSendSms.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(122)))), ((int)(((byte)(111)))));
-            this.chkSendSms.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.chkSendSms.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.chkSendSms.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.chkSendSms.Location = new System.Drawing.Point(156, 558);
-            this.chkSendSms.Name = "chkSendSms";
-            this.chkSendSms.Size = new System.Drawing.Size(138, 23);
-            this.chkSendSms.TabIndex = 26;
-            this.chkSendSms.Text = "Send SMS invoice";
-            this.chkSendSms.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
-            this.chkSendSms.UncheckedState.BorderRadius = 3;
-            this.chkSendSms.UncheckedState.BorderThickness = 1;
-            this.chkSendSms.UncheckedState.FillColor = System.Drawing.Color.White;
-            // 
-            // chkAutoPrint
-            // 
-            this.chkAutoPrint.AutoSize = true;
-            this.chkAutoPrint.Checked = true;
-            this.chkAutoPrint.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(122)))), ((int)(((byte)(111)))));
-            this.chkAutoPrint.CheckedState.BorderRadius = 3;
-            this.chkAutoPrint.CheckedState.BorderThickness = 0;
-            this.chkAutoPrint.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(122)))), ((int)(((byte)(111)))));
-            this.chkAutoPrint.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkAutoPrint.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.chkAutoPrint.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.chkAutoPrint.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.chkAutoPrint.Location = new System.Drawing.Point(14, 558);
-            this.chkAutoPrint.Name = "chkAutoPrint";
-            this.chkAutoPrint.Size = new System.Drawing.Size(141, 23);
-            this.chkAutoPrint.TabIndex = 25;
-            this.chkAutoPrint.Text = "Auto-print receipt";
-            this.chkAutoPrint.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
-            this.chkAutoPrint.UncheckedState.BorderRadius = 3;
-            this.chkAutoPrint.UncheckedState.BorderThickness = 1;
-            this.chkAutoPrint.UncheckedState.FillColor = System.Drawing.Color.White;
-            // 
             // btnClearOrder
             // 
             this.btnClearOrder.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(165)))), ((int)(((byte)(165)))));
@@ -1196,7 +1030,7 @@ namespace Cynapse
             this.btnClearOrder.TabIndex = 24;
             this.btnClearOrder.Text = "Clear Order";
             this.btnClearOrder.TextFormatNoPrefix = true;
-            this.btnClearOrder.Click += new System.EventHandler(this.btnClearOrder_Click);
+            this.btnClearOrder.Click += new System.EventHandler(this.btnClearOrderClick);
             // 
             // btnCompleteSale
             // 
@@ -1216,9 +1050,9 @@ namespace Cynapse
             this.btnCompleteSale.Name = "btnCompleteSale";
             this.btnCompleteSale.Size = new System.Drawing.Size(276, 40);
             this.btnCompleteSale.TabIndex = 22;
-            this.btnCompleteSale.Text = "Complete Sale & Print";
+            this.btnCompleteSale.Text = "Complete Sale";
             this.btnCompleteSale.TextFormatNoPrefix = true;
-            this.btnCompleteSale.Click += new System.EventHandler(this.btnCompleteSale_Click);
+            this.btnCompleteSale.Click += new System.EventHandler(this.btnCompleteSaleClick);
             // 
             // pnlChangeDue
             // 
@@ -1276,6 +1110,7 @@ namespace Cynapse
             this.btnQuickClear.Size = new System.Drawing.Size(62, 26);
             this.btnQuickClear.TabIndex = 20;
             this.btnQuickClear.Text = "Clear";
+            this.btnQuickClear.Click += new System.EventHandler(this.btnQuickClearClick);
             // 
             // btnQuick500
             // 
@@ -1296,6 +1131,7 @@ namespace Cynapse
             this.btnQuick500.Size = new System.Drawing.Size(66, 26);
             this.btnQuick500.TabIndex = 19;
             this.btnQuick500.Text = "+৳500";
+            this.btnQuick500.Click += new System.EventHandler(this.btnQuick500Click);
             // 
             // btnQuick100
             // 
@@ -1316,6 +1152,7 @@ namespace Cynapse
             this.btnQuick100.Size = new System.Drawing.Size(66, 26);
             this.btnQuick100.TabIndex = 18;
             this.btnQuick100.Text = "+৳100";
+            this.btnQuick100.Click += new System.EventHandler(this.btnQuick100Click);
             // 
             // btnQuick50
             // 
@@ -1336,6 +1173,7 @@ namespace Cynapse
             this.btnQuick50.Size = new System.Drawing.Size(64, 26);
             this.btnQuick50.TabIndex = 17;
             this.btnQuick50.Text = "+৳50";
+            this.btnQuick50.Click += new System.EventHandler(this.btnQuick50Click);
             // 
             // txtAmountReceived
             // 
@@ -1356,6 +1194,7 @@ namespace Cynapse
             this.txtAmountReceived.SelectedText = "";
             this.txtAmountReceived.Size = new System.Drawing.Size(276, 36);
             this.txtAmountReceived.TabIndex = 16;
+            this.txtAmountReceived.TextChanged += new System.EventHandler(this.txtAmountReceivedTextChanged);
             // 
             // lblAmountReceivedCaption
             // 
@@ -1640,21 +1479,7 @@ namespace Cynapse
             this.Name = "pos";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Cynapse POS ";
-            this.Load += new System.EventHandler(this.pos_Load);
-            this.txtSearchMedicine.TextChanged += new System.EventHandler(this.txtSearchMedicine_TextChanged);
-            this.btnCatAll.Click += new System.EventHandler(this.btnCatAll_Click);
-            this.btnCatTablets.Click += new System.EventHandler(this.btnCatTablets_Click);
-            this.btnCatCapsules.Click += new System.EventHandler(this.btnCatCapsules_Click);
-            this.btnCatSyrups.Click += new System.EventHandler(this.btnCatSyrups_Click);
-            this.btnCatInjections.Click += new System.EventHandler(this.btnCatInjections_Click);
-            this.dgvSearchMedicines.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSearchMedicines_CellClick);
-            this.dgvCart.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCart_CellClick);
-            this.btnQuick50.Click += new System.EventHandler(this.btnQuick50_Click);
-            this.btnQuick100.Click += new System.EventHandler(this.btnQuick100_Click);
-            this.btnQuick500.Click += new System.EventHandler(this.btnQuick500_Click);
-            this.btnQuickClear.Click += new System.EventHandler(this.btnQuickClear_Click);
-            this.btnCartDiscount.Click += new System.EventHandler(this.btnCartDiscount_Click);
-            this.txtAmountReceived.TextChanged += new System.EventHandler(this.txtAmountReceived_TextChanged);
+            this.Load += new System.EventHandler(this.posLoad);
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
             this.pnlTitleBar.ResumeLayout(false);
@@ -1684,7 +1509,6 @@ namespace Cynapse
 
         private Guna.UI2.WinForms.Guna2Panel pnlHeader;
         private Guna.UI2.WinForms.Guna2Button btnReturnLogin;
-        private Guna.UI2.WinForms.Guna2Button btnNotifications;
         private System.Windows.Forms.Label lblCashier;
         private System.Windows.Forms.Label lblPageTitle;
         private Guna.UI2.WinForms.Guna2Panel pnlTitleBar;
@@ -1694,9 +1518,6 @@ namespace Cynapse
         private System.Windows.Forms.Label lblAppTitle;
         private System.Windows.Forms.PictureBox picAppIcon;
         private Guna.UI2.WinForms.Guna2Panel pnlSidebar;
-        private Guna.UI2.WinForms.Guna2Button btnNavCustomers;
-        private Guna.UI2.WinForms.Guna2Button btnNavPurchases;
-        private Guna.UI2.WinForms.Guna2Button btnNavInventory;
         private Guna.UI2.WinForms.Guna2Button btnNavPos;
         private Guna.UI2.WinForms.Guna2Button btnNavDashboard;
         private Guna.UI2.WinForms.Guna2Panel pnlSearchCard;
@@ -1717,8 +1538,6 @@ namespace Cynapse
         private Guna.UI2.WinForms.Guna2DataGridView dgvCart;
         private System.Windows.Forms.Label lblCartTitle;
         private Guna.UI2.WinForms.Guna2Panel pnlBillingCard;
-        private Guna.UI2.WinForms.Guna2CheckBox chkSendSms;
-        private Guna.UI2.WinForms.Guna2CheckBox chkAutoPrint;
         private Guna.UI2.WinForms.Guna2Button btnClearOrder;
         private Guna.UI2.WinForms.Guna2Button btnCompleteSale;
         private Guna.UI2.WinForms.Guna2Panel pnlChangeDue;
@@ -1768,6 +1587,5 @@ namespace Cynapse
         private Guna.UI2.WinForms.Guna2Panel pnlActiveIndicator;
         private Guna.UI2.WinForms.Guna2Panel pnlDivider2;
         private Guna.UI2.WinForms.Guna2Button btnLogout;
-        private Guna.UI2.WinForms.Guna2Button btnSupplier;
     }
 }

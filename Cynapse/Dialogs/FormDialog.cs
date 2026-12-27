@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -59,7 +59,6 @@ namespace Cynapse
             return result;
         }
 
-        // Show an input box using FormDialog and return what the user typed
         public static string ShowInput(string message, string title)
         {
             FormDialog dialog = new FormDialog(message, title, "Info", true);
