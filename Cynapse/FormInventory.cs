@@ -15,6 +15,41 @@ namespace Cynapse
         public FormInventory()
         {
             InitializeComponent();
+            this.Da = new DataAccess();
+            this.PopulateGridView();
+        }
+
+        private DataAccess Da { get; set; }
+
+        private void PopulateGridView(string sql = "select * from UserTbl;")
+        {
+            var ds = this.Da.ExecuteQuery(sql);
+            this.dgvUser.AutoGenerateColumns = false;
+            this.dgvUser.DataSource = ds.Tables[0];
+        }
+
+        public void GetTotalMedicines()
+        {
+            string sql = "select Count(MedicineId) from MedicineTbl;";
+            var ds = this.Da.ExecuteQuery(sql);
+            int totalMedicines = Convert.ToInt32(ds.Tables[0].Rows[0][0]);
+            lblCardValueTotalMedicines.Text = $"{totalMedicines} Products";
+        }
+
+        public void GetTotalStock()
+        {
+            string sql = "select Sum(StockQuantity) from MedicineTbl;";
+            var ds = this.Da.ExecuteQuery(sql);
+            int totalStock = Convert.ToInt32(ds.Tables[0].Rows[0][0]);
+            lblCardValueTotalStock.Text = $"{totalStock} Units";
+        }
+
+        public void GetTotalCategories()
+        {
+            string sql = "select Count(UnitId) from UnitTbl;";
+            var ds = this.Da.ExecuteQuery(sql);
+            int totalCategories = Convert.ToInt32(ds.Tables[0].Rows[0][0]);
+            lblCardTotalCategories.Text = $"Across {totalCategories} Categories";
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)

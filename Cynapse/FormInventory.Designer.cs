@@ -28,20 +28,28 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormInventory));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlStatusBarAdn = new Guna.UI2.WinForms.Guna2Panel();
             this.pnlMainWorkspaceAdn = new System.Windows.Forms.Panel();
             this.pnlDashboardContentAdn = new System.Windows.Forms.Panel();
+            this.btnEdit = new Guna.UI2.WinForms.Guna2Button();
             this.btnClear = new Guna.UI2.WinForms.Guna2Button();
             this.btnDeleteMed = new Guna.UI2.WinForms.Guna2Button();
             this.btnAddMed = new Guna.UI2.WinForms.Guna2Button();
             this.txtFilterSearch = new Guna.UI2.WinForms.Guna2TextBox();
             this.pnlTransactions = new Guna.UI2.WinForms.Guna2Panel();
             this.dgvInventory = new System.Windows.Forms.DataGridView();
+            this.colMedId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMedName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDosageForm = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colManufacturer = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTotalStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSellingPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colStockStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblInventoryTitle = new System.Windows.Forms.Label();
             this.pnlLowStock = new Guna.UI2.WinForms.Guna2Panel();
             this.guna2Panel5 = new Guna.UI2.WinForms.Guna2Panel();
@@ -51,16 +59,16 @@
             this.lblCardSubtitle3 = new System.Windows.Forms.Label();
             this.pnlTotalProducts = new Guna.UI2.WinForms.Guna2Panel();
             this.guna2Panel3 = new Guna.UI2.WinForms.Guna2Panel();
-            this.label1 = new System.Windows.Forms.Label();
+            this.lblCardValueTotalStock = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
             this.lblCardSubtitle2 = new System.Windows.Forms.Label();
             this.pnlTodaySales = new Guna.UI2.WinForms.Guna2Panel();
             this.guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
-            this.lblCardValue = new System.Windows.Forms.Label();
+            this.lblCardValueTotalMedicines = new System.Windows.Forms.Label();
             this.lblCardTitle = new System.Windows.Forms.Label();
             this.picCardIcon = new Guna.UI2.WinForms.Guna2PictureBox();
-            this.lblCardSubtitle1 = new System.Windows.Forms.Label();
+            this.lblCardTotalCategories = new System.Windows.Forms.Label();
             this.pnlHeaderAdn = new Guna.UI2.WinForms.Guna2Panel();
             this.pnlHeaderDivider = new Guna.UI2.WinForms.Guna2Panel();
             this.lblUserStatus = new System.Windows.Forms.Label();
@@ -88,14 +96,6 @@
             this.btnTitleMax = new Guna.UI2.WinForms.Guna2ControlBox();
             this.btnTitleClose = new Guna.UI2.WinForms.Guna2ControlBox();
             this.pnlTitleBar = new Guna.UI2.WinForms.Guna2Panel();
-            this.colMedId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colMedName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDosageForm = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colManufacturer = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTotalStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colSellingPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colStockStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.btnEdit = new Guna.UI2.WinForms.Guna2Button();
             this.pnlMainWorkspaceAdn.SuspendLayout();
             this.pnlDashboardContentAdn.SuspendLayout();
             this.pnlTransactions.SuspendLayout();
@@ -151,6 +151,24 @@
             this.pnlDashboardContentAdn.Name = "pnlDashboardContentAdn";
             this.pnlDashboardContentAdn.Size = new System.Drawing.Size(1376, 688);
             this.pnlDashboardContentAdn.TabIndex = 1;
+            // 
+            // btnEdit
+            // 
+            this.btnEdit.Animated = true;
+            this.btnEdit.BackColor = System.Drawing.Color.Transparent;
+            this.btnEdit.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.btnEdit.BorderRadius = 10;
+            this.btnEdit.BorderThickness = 1;
+            this.btnEdit.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnEdit.FillColor = System.Drawing.Color.White;
+            this.btnEdit.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnEdit.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.btnEdit.Location = new System.Drawing.Point(1074, 335);
+            this.btnEdit.Name = "btnEdit";
+            this.btnEdit.Size = new System.Drawing.Size(94, 38);
+            this.btnEdit.TabIndex = 25;
+            this.btnEdit.Text = "Edit";
+            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
             // 
             // btnClear
             // 
@@ -271,14 +289,14 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvInventory.BackgroundColor = System.Drawing.Color.White;
             this.dgvInventory.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvInventory.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvInventory.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvInventory.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvInventory.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colMedId,
@@ -300,6 +318,68 @@
             this.dgvInventory.Size = new System.Drawing.Size(1050, 246);
             this.dgvInventory.TabIndex = 0;
             // 
+            // colMedId
+            // 
+            this.colMedId.HeaderText = "Medicine ID";
+            this.colMedId.MinimumWidth = 6;
+            this.colMedId.Name = "colMedId";
+            this.colMedId.ReadOnly = true;
+            this.colMedId.Width = 80;
+            // 
+            // colMedName
+            // 
+            this.colMedName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colMedName.HeaderText = "Medicine Name";
+            this.colMedName.MinimumWidth = 6;
+            this.colMedName.Name = "colMedName";
+            this.colMedName.ReadOnly = true;
+            // 
+            // colDosageForm
+            // 
+            this.colDosageForm.HeaderText = "Dosage Form";
+            this.colDosageForm.MinimumWidth = 6;
+            this.colDosageForm.Name = "colDosageForm";
+            this.colDosageForm.ReadOnly = true;
+            this.colDosageForm.Width = 80;
+            // 
+            // colManufacturer
+            // 
+            this.colManufacturer.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colManufacturer.HeaderText = "Manufacturer";
+            this.colManufacturer.MinimumWidth = 6;
+            this.colManufacturer.Name = "colManufacturer";
+            this.colManufacturer.ReadOnly = true;
+            // 
+            // colTotalStock
+            // 
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            this.colTotalStock.DefaultCellStyle = dataGridViewCellStyle2;
+            this.colTotalStock.HeaderText = "Total Stock";
+            this.colTotalStock.MinimumWidth = 6;
+            this.colTotalStock.Name = "colTotalStock";
+            this.colTotalStock.ReadOnly = true;
+            this.colTotalStock.Width = 65;
+            // 
+            // colSellingPrice
+            // 
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            this.colSellingPrice.DefaultCellStyle = dataGridViewCellStyle3;
+            this.colSellingPrice.HeaderText = "Selling Price";
+            this.colSellingPrice.MinimumWidth = 6;
+            this.colSellingPrice.Name = "colSellingPrice";
+            this.colSellingPrice.ReadOnly = true;
+            this.colSellingPrice.Width = 75;
+            // 
+            // colStockStatus
+            // 
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.colStockStatus.DefaultCellStyle = dataGridViewCellStyle4;
+            this.colStockStatus.HeaderText = "Stock Status";
+            this.colStockStatus.MinimumWidth = 6;
+            this.colStockStatus.Name = "colStockStatus";
+            this.colStockStatus.ReadOnly = true;
+            this.colStockStatus.Width = 85;
+            // 
             // lblInventoryTitle
             // 
             this.lblInventoryTitle.AutoSize = true;
@@ -307,7 +387,7 @@
             this.lblInventoryTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
             this.lblInventoryTitle.Location = new System.Drawing.Point(18, 12);
             this.lblInventoryTitle.Name = "lblInventoryTitle";
-            this.lblInventoryTitle.Size = new System.Drawing.Size(143, 20);
+            this.lblInventoryTitle.Size = new System.Drawing.Size(180, 25);
             this.lblInventoryTitle.TabIndex = 1;
             this.lblInventoryTitle.Text = "Medicine Inventory";
             // 
@@ -348,7 +428,7 @@
             this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
             this.label3.Location = new System.Drawing.Point(18, 48);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(147, 31);
+            this.label3.Size = new System.Drawing.Size(187, 40);
             this.label3.TabIndex = 2;
             this.label3.Text = "18 Medicines";
             // 
@@ -359,7 +439,7 @@
             this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(101)))), ((int)(((byte)(116)))));
             this.label4.Location = new System.Drawing.Point(18, 16);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(62, 15);
+            this.label4.Size = new System.Drawing.Size(77, 20);
             this.label4.TabIndex = 1;
             this.label4.Text = "Low Stock";
             // 
@@ -383,7 +463,7 @@
             this.lblCardSubtitle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(146)))), ((int)(((byte)(64)))), ((int)(((byte)(14)))));
             this.lblCardSubtitle3.Location = new System.Drawing.Point(18, 88);
             this.lblCardSubtitle3.Name = "lblCardSubtitle3";
-            this.lblCardSubtitle3.Size = new System.Drawing.Size(91, 15);
+            this.lblCardSubtitle3.Size = new System.Drawing.Size(121, 20);
             this.lblCardSubtitle3.TabIndex = 4;
             this.lblCardSubtitle3.Text = "⚠ 18 Low Stock";
             // 
@@ -396,7 +476,7 @@
             this.pnlTotalProducts.BorderRadius = 10;
             this.pnlTotalProducts.BorderThickness = 1;
             this.pnlTotalProducts.Controls.Add(this.guna2Panel3);
-            this.pnlTotalProducts.Controls.Add(this.label1);
+            this.pnlTotalProducts.Controls.Add(this.lblCardValueTotalStock);
             this.pnlTotalProducts.Controls.Add(this.label2);
             this.pnlTotalProducts.Controls.Add(this.guna2PictureBox1);
             this.pnlTotalProducts.Controls.Add(this.lblCardSubtitle2);
@@ -418,16 +498,16 @@
             this.guna2Panel3.Size = new System.Drawing.Size(312, 1);
             this.guna2Panel3.TabIndex = 3;
             // 
-            // label1
+            // lblCardValueTotalStock
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI Semibold", 17.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
-            this.label1.Location = new System.Drawing.Point(18, 48);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(140, 31);
-            this.label1.TabIndex = 2;
-            this.label1.Text = "18,450 Units";
+            this.lblCardValueTotalStock.AutoSize = true;
+            this.lblCardValueTotalStock.Font = new System.Drawing.Font("Segoe UI Semibold", 17.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCardValueTotalStock.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
+            this.lblCardValueTotalStock.Location = new System.Drawing.Point(18, 48);
+            this.lblCardValueTotalStock.Name = "lblCardValueTotalStock";
+            this.lblCardValueTotalStock.Size = new System.Drawing.Size(177, 40);
+            this.lblCardValueTotalStock.TabIndex = 2;
+            this.lblCardValueTotalStock.Text = "18,450 Units";
             // 
             // label2
             // 
@@ -436,7 +516,7 @@
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(101)))), ((int)(((byte)(116)))));
             this.label2.Location = new System.Drawing.Point(18, 16);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(96, 15);
+            this.label2.Size = new System.Drawing.Size(122, 20);
             this.label2.TabIndex = 1;
             this.label2.Text = "Total Stock Units";
             // 
@@ -460,7 +540,7 @@
             this.lblCardSubtitle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(101)))), ((int)(((byte)(116)))));
             this.lblCardSubtitle2.Location = new System.Drawing.Point(18, 88);
             this.lblCardSubtitle2.Name = "lblCardSubtitle2";
-            this.lblCardSubtitle2.Size = new System.Drawing.Size(112, 15);
+            this.lblCardSubtitle2.Size = new System.Drawing.Size(143, 20);
             this.lblCardSubtitle2.TabIndex = 4;
             this.lblCardSubtitle2.Text = "Valued at ৳1,42,850";
             // 
@@ -471,10 +551,10 @@
             this.pnlTodaySales.BorderRadius = 10;
             this.pnlTodaySales.BorderThickness = 1;
             this.pnlTodaySales.Controls.Add(this.guna2Panel1);
-            this.pnlTodaySales.Controls.Add(this.lblCardValue);
+            this.pnlTodaySales.Controls.Add(this.lblCardValueTotalMedicines);
             this.pnlTodaySales.Controls.Add(this.lblCardTitle);
             this.pnlTodaySales.Controls.Add(this.picCardIcon);
-            this.pnlTodaySales.Controls.Add(this.lblCardSubtitle1);
+            this.pnlTodaySales.Controls.Add(this.lblCardTotalCategories);
             this.pnlTodaySales.FillColor = System.Drawing.Color.White;
             this.pnlTodaySales.Location = new System.Drawing.Point(278, 100);
             this.pnlTodaySales.Name = "pnlTodaySales";
@@ -493,16 +573,16 @@
             this.guna2Panel1.Size = new System.Drawing.Size(312, 1);
             this.guna2Panel1.TabIndex = 3;
             // 
-            // lblCardValue
+            // lblCardValueTotalMedicines
             // 
-            this.lblCardValue.AutoSize = true;
-            this.lblCardValue.Font = new System.Drawing.Font("Segoe UI Semibold", 17.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCardValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
-            this.lblCardValue.Location = new System.Drawing.Point(18, 48);
-            this.lblCardValue.Name = "lblCardValue";
-            this.lblCardValue.Size = new System.Drawing.Size(166, 31);
-            this.lblCardValue.TabIndex = 2;
-            this.lblCardValue.Text = "1,248 Products";
+            this.lblCardValueTotalMedicines.AutoSize = true;
+            this.lblCardValueTotalMedicines.Font = new System.Drawing.Font("Segoe UI Semibold", 17.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCardValueTotalMedicines.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
+            this.lblCardValueTotalMedicines.Location = new System.Drawing.Point(18, 48);
+            this.lblCardValueTotalMedicines.Name = "lblCardValueTotalMedicines";
+            this.lblCardValueTotalMedicines.Size = new System.Drawing.Size(209, 40);
+            this.lblCardValueTotalMedicines.TabIndex = 2;
+            this.lblCardValueTotalMedicines.Text = "1,248 Products";
             // 
             // lblCardTitle
             // 
@@ -511,7 +591,7 @@
             this.lblCardTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(101)))), ((int)(((byte)(116)))));
             this.lblCardTitle.Location = new System.Drawing.Point(18, 16);
             this.lblCardTitle.Name = "lblCardTitle";
-            this.lblCardTitle.Size = new System.Drawing.Size(90, 15);
+            this.lblCardTitle.Size = new System.Drawing.Size(115, 20);
             this.lblCardTitle.TabIndex = 1;
             this.lblCardTitle.Text = "Total Medicines";
             // 
@@ -528,16 +608,16 @@
             this.picCardIcon.TabIndex = 0;
             this.picCardIcon.TabStop = false;
             // 
-            // lblCardSubtitle1
+            // lblCardTotalCategories
             // 
-            this.lblCardSubtitle1.AutoSize = true;
-            this.lblCardSubtitle1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCardSubtitle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(101)))), ((int)(((byte)(116)))));
-            this.lblCardSubtitle1.Location = new System.Drawing.Point(18, 88);
-            this.lblCardSubtitle1.Name = "lblCardSubtitle1";
-            this.lblCardSubtitle1.Size = new System.Drawing.Size(114, 15);
-            this.lblCardSubtitle1.TabIndex = 4;
-            this.lblCardSubtitle1.Text = "Across 14 categories";
+            this.lblCardTotalCategories.AutoSize = true;
+            this.lblCardTotalCategories.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCardTotalCategories.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(101)))), ((int)(((byte)(116)))));
+            this.lblCardTotalCategories.Location = new System.Drawing.Point(18, 88);
+            this.lblCardTotalCategories.Name = "lblCardTotalCategories";
+            this.lblCardTotalCategories.Size = new System.Drawing.Size(145, 20);
+            this.lblCardTotalCategories.TabIndex = 4;
+            this.lblCardTotalCategories.Text = "Across 14 categories";
             // 
             // pnlHeaderAdn
             // 
@@ -571,7 +651,7 @@
             this.lblUserStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(130)))));
             this.lblUserStatus.Location = new System.Drawing.Point(971, 39);
             this.lblUserStatus.Name = "lblUserStatus";
-            this.lblUserStatus.Size = new System.Drawing.Size(135, 13);
+            this.lblUserStatus.Size = new System.Drawing.Size(166, 19);
             this.lblUserStatus.TabIndex = 5;
             this.lblUserStatus.Text = "Online • Terminal POS-01";
             // 
@@ -582,7 +662,7 @@
             this.lblUserName.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUserName.Location = new System.Drawing.Point(956, 17);
             this.lblUserName.Name = "lblUserName";
-            this.lblUserName.Size = new System.Drawing.Size(168, 17);
+            this.lblUserName.Size = new System.Drawing.Size(213, 23);
             this.lblUserName.TabIndex = 4;
             this.lblUserName.Text = "S. Rahman (Administrator)";
             // 
@@ -593,7 +673,7 @@
             this.lblBreadcrumb.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(130)))));
             this.lblBreadcrumb.Location = new System.Drawing.Point(22, 44);
             this.lblBreadcrumb.Name = "lblBreadcrumb";
-            this.lblBreadcrumb.Size = new System.Drawing.Size(236, 15);
+            this.lblBreadcrumb.Size = new System.Drawing.Size(292, 20);
             this.lblBreadcrumb.TabIndex = 1;
             this.lblBreadcrumb.Text = "Monitor and manage your pharmacy stock.";
             // 
@@ -604,7 +684,7 @@
             this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(53)))));
             this.lblPageTitle.Location = new System.Drawing.Point(22, 14);
             this.lblPageTitle.Name = "lblPageTitle";
-            this.lblPageTitle.Size = new System.Drawing.Size(239, 30);
+            this.lblPageTitle.Size = new System.Drawing.Size(306, 37);
             this.lblPageTitle.TabIndex = 0;
             this.lblPageTitle.Text = "Inventory Management";
             // 
@@ -856,7 +936,7 @@
             this.lblAppSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(198)))), ((int)(((byte)(211)))));
             this.lblAppSubtitle.Location = new System.Drawing.Point(72, 51);
             this.lblAppSubtitle.Name = "lblAppSubtitle";
-            this.lblAppSubtitle.Size = new System.Drawing.Size(126, 15);
+            this.lblAppSubtitle.Size = new System.Drawing.Size(156, 20);
             this.lblAppSubtitle.TabIndex = 2;
             this.lblAppSubtitle.Text = "Pharmacy System V1.0";
             // 
@@ -868,7 +948,7 @@
             this.lblAppName.ForeColor = System.Drawing.Color.White;
             this.lblAppName.Location = new System.Drawing.Point(72, 24);
             this.lblAppName.Name = "lblAppName";
-            this.lblAppName.Size = new System.Drawing.Size(84, 25);
+            this.lblAppName.Size = new System.Drawing.Size(105, 32);
             this.lblAppName.TabIndex = 1;
             this.lblAppName.Text = "Cynapse";
             // 
@@ -903,7 +983,7 @@
             this.lblAppTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
             this.lblAppTitle.Location = new System.Drawing.Point(36, 7);
             this.lblAppTitle.Name = "lblAppTitle";
-            this.lblAppTitle.Size = new System.Drawing.Size(51, 15);
+            this.lblAppTitle.Size = new System.Drawing.Size(66, 20);
             this.lblAppTitle.TabIndex = 1;
             this.lblAppTitle.Text = "Cynapse";
             // 
@@ -964,86 +1044,6 @@
             this.pnlTitleBar.Size = new System.Drawing.Size(1376, 30);
             this.pnlTitleBar.TabIndex = 4;
             // 
-            // colMedId
-            // 
-            this.colMedId.HeaderText = "Medicine ID";
-            this.colMedId.MinimumWidth = 6;
-            this.colMedId.Name = "colMedId";
-            this.colMedId.ReadOnly = true;
-            this.colMedId.Width = 80;
-            // 
-            // colMedName
-            // 
-            this.colMedName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.colMedName.HeaderText = "Medicine Name";
-            this.colMedName.MinimumWidth = 6;
-            this.colMedName.Name = "colMedName";
-            this.colMedName.ReadOnly = true;
-            // 
-            // colDosageForm
-            // 
-            this.colDosageForm.HeaderText = "Dosage Form";
-            this.colDosageForm.MinimumWidth = 6;
-            this.colDosageForm.Name = "colDosageForm";
-            this.colDosageForm.ReadOnly = true;
-            this.colDosageForm.Width = 80;
-            // 
-            // colManufacturer
-            // 
-            this.colManufacturer.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.colManufacturer.HeaderText = "Manufacturer";
-            this.colManufacturer.MinimumWidth = 6;
-            this.colManufacturer.Name = "colManufacturer";
-            this.colManufacturer.ReadOnly = true;
-            // 
-            // colTotalStock
-            // 
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colTotalStock.DefaultCellStyle = dataGridViewCellStyle6;
-            this.colTotalStock.HeaderText = "Total Stock";
-            this.colTotalStock.MinimumWidth = 6;
-            this.colTotalStock.Name = "colTotalStock";
-            this.colTotalStock.ReadOnly = true;
-            this.colTotalStock.Width = 65;
-            // 
-            // colSellingPrice
-            // 
-            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colSellingPrice.DefaultCellStyle = dataGridViewCellStyle7;
-            this.colSellingPrice.HeaderText = "Selling Price";
-            this.colSellingPrice.MinimumWidth = 6;
-            this.colSellingPrice.Name = "colSellingPrice";
-            this.colSellingPrice.ReadOnly = true;
-            this.colSellingPrice.Width = 75;
-            // 
-            // colStockStatus
-            // 
-            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.colStockStatus.DefaultCellStyle = dataGridViewCellStyle8;
-            this.colStockStatus.HeaderText = "Stock Status";
-            this.colStockStatus.MinimumWidth = 6;
-            this.colStockStatus.Name = "colStockStatus";
-            this.colStockStatus.ReadOnly = true;
-            this.colStockStatus.Width = 85;
-            // 
-            // btnEdit
-            // 
-            this.btnEdit.Animated = true;
-            this.btnEdit.BackColor = System.Drawing.Color.Transparent;
-            this.btnEdit.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnEdit.BorderRadius = 10;
-            this.btnEdit.BorderThickness = 1;
-            this.btnEdit.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnEdit.FillColor = System.Drawing.Color.White;
-            this.btnEdit.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.btnEdit.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            this.btnEdit.Location = new System.Drawing.Point(1074, 335);
-            this.btnEdit.Name = "btnEdit";
-            this.btnEdit.Size = new System.Drawing.Size(94, 38);
-            this.btnEdit.TabIndex = 25;
-            this.btnEdit.Text = "Edit";
-            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
-            // 
             // FormInventory
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -1103,16 +1103,16 @@
         private System.Windows.Forms.Label lblCardSubtitle3;
         private Guna.UI2.WinForms.Guna2Panel pnlTotalProducts;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel3;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label lblCardValueTotalStock;
         private System.Windows.Forms.Label label2;
         private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox1;
         private System.Windows.Forms.Label lblCardSubtitle2;
         private Guna.UI2.WinForms.Guna2Panel pnlTodaySales;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel1;
-        private System.Windows.Forms.Label lblCardValue;
+        private System.Windows.Forms.Label lblCardValueTotalMedicines;
         private System.Windows.Forms.Label lblCardTitle;
         private Guna.UI2.WinForms.Guna2PictureBox picCardIcon;
-        private System.Windows.Forms.Label lblCardSubtitle1;
+        private System.Windows.Forms.Label lblCardTotalCategories;
         private Guna.UI2.WinForms.Guna2Panel pnlSidebarAdn;
         private Guna.UI2.WinForms.Guna2Panel pnlActiveIndicator;
         private Guna.UI2.WinForms.Guna2Panel pnlDivider2;

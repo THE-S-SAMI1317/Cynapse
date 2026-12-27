@@ -8,10 +8,10 @@ namespace Cynapse
 {
     public partial class pos : Form
     {
-        // Database helper object (connects dynamically using App.config inside DataAccess)
+        
         private DataAccess Da { get; set; }
 
-        // Simple class to hold one medicine row loaded from the database
+                                 // simple clas to hold meidicne data will be load from database 
         class MedicineRow
         {
             public int MedicineId;
@@ -22,7 +22,7 @@ namespace Cynapse
             public decimal SellingPrice = 0;
         }
 
-        // Simple class to hold one medicine added to the cart
+                                     // same to one medi added to cart
         class CartItem
         {
             public int MedicineId;
@@ -43,29 +43,29 @@ namespace Cynapse
         public pos()
         {
             InitializeComponent();
-            this.Da = new DataAccess(); // Create dynamic database connection
+            this.Da = new DataAccess(); 
         }
 
         // Runs when the POS form opens
         private void pos_Load(object sender, EventArgs e)
         {
             lblCashier.Text = "Cashier: " + Login.LoggedInUserName + " (" + Login.LoggedInUserRole + ")";
-            LoadNextInvoiceNumber(); // Get next invoice number from database
-            LoadMedicines();         // Load medicines from database into the table
-            ResetOrderState();       // Clear cart and set all totals to zero
+            LoadNextInvoiceNumber(); 
+            LoadMedicines();         
+            ResetOrderState();                   // set eerything to 0
             txtSearchMedicine.Focus();
         }
 
         // Load medicines dynamically from MedicineTbl, MedUnitTbl, and ManufacturerTbl
         private void LoadMedicines()
-        {
-            // WHERE 1=1 makes it easy to add AND conditions below
+        {                   // medicineid , medicine name, stock quality, selling price lagbe 
+            
             string query = @"SELECT m.MedicineId, m.MedicineName, m.StockQuantity, m.SellingPrice,
                                     u.UnitName, mf.ManufacturerName
                              FROM MedicineTbl m
                              INNER JOIN MedUnitTbl u ON m.UnitId = u.UnitId
                              INNER JOIN ManufacturerTbl mf ON m.ManufacturerId = mf.ManufacturerId
-                             WHERE 1=1";
+                             WHERE 1=1";  // it makes it easy to add (AND) conditions in down.
 
             List<SqlParameter> parameters = new List<SqlParameter>();
 
